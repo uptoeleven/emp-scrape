@@ -1,0 +1,1997 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:spry="http://ns.adobe.com/spry">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<script src="http://maps.google.com/maps?file=api&amp;v=1&amp;key=ABQIAAAAMkJ7DJTTdCy1qS-bR58RoxSaECh6Rmtai6AFuy3kG_riIE4UfxQXtY8oSsrugwzeDLgjhA5NAXlqHQ" type="text/javascript"></script>
+<title>EMP Advisers Owner Direct</title>
+	<link rel="canonical" href="https://empadvisers.com/ownerdirect-sub/fa-ola.default-tola-OLAD" />
+	<link rel="SHORTCUT ICON" href="http://ownerdirect.empadvisers.com/img/favicon.ico">
+<link rel="stylesheet" type="text/css" href="http://ownerdirect.empadvisers.com/css/styles.css"/>
+<link rel="stylesheet" type="text/css" href="http://ownerdirect.empadvisers.com/css/water.css"/>
+<!-- START COMMENT  END COMMENT -->	
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/overlib/overlib.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/overlib/overlib_fade.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/jsmx/engine.js"></script>
+<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/dojo/dojo.js"></script>
+<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/dojo/src/lfx/html.js"></script>
+<script type="text/javascript">
+	dojo.require("dojo.lang.*");	
+   	dojo.require("dojo.event.*");
+	dojo.require("dojo.io.*");
+   	//dojo.require("dojo.widget.*");
+	//dojo.require("dojo.widget.Button");
+	//dojo.require("dojo.widget.Dialog");
+	dojo.require("dojo.lfx.*");
+	//============================================================================================================
+	function lnavon(n,on){
+		var stat = document.getElementById(n+"Stat").innerHTML;
+		if (stat == "1"){
+			dojo.lfx.html.wipeOut(n, 400).play();
+			document.getElementById(n+"Stat").innerHTML = "0";
+			document.getElementById(n+"Swits").src = "img/ico_swPlus.gif";
+			document.getElementById(n+"Cont").style.backgroundColor = "#CFCCB4";
+		}else{
+			dojo.lfx.html.wipeIn(n, 400).play();
+			document.getElementById(n+"Stat").innerHTML = "1";
+			document.getElementById(n+"Swits").src = "img/ico_swMinus.gif";
+			document.getElementById(n+"Cont").style.backgroundColor = "#CFCCB4";
+		}
+	}
+	//============================================================================================================
+	function lnavoff(n){
+		dojo.lfx.html.wipeOut(n, 10).play();
+		document.getElementById(n+"Stat").innerHTML = "0";
+		document.getElementById(n+"Swits").src = "img/ico_swPlus.gif";
+		document.getElementById(n+"Cont").style.backgroundColor = "#ffffff";
+	}
+	//============================================================================================================
+	function mclcOn(n,eqpn){
+			var visi = getScrollingPosition();
+			//alert(visi[1]);
+			if (visi[1] < 415){window.scrollTo(0,415);};
+			document.getElementById("pgloading").style.visibility = "visible";
+			dojo.io.bind({	url: '/',
+							content: {eqpn: eqpn},
+							handle: function(type, data, evt){
+									if (type == "error") {
+										alert('There was a problem communicating with the server.');
+										//dojo.lfx.html.wipeIn('rsbForm', 400).play();
+										//rsbtvc.rsbFormVisi.value = "1";
+										//dojo.lfx.html.fadeIn('rsbTreeContInner', 300).play();
+									}else if(type == "load"){
+										//alert("loaded");
+										document.getElementById("pgloading").style.visibility = "hidden";
+										document.getElementById(n).innerHTML = data;
+										dojo.lfx.html.wipeIn(n, 400).play();
+										//document.getElementById("rsbLoading").style.visibility = "hidden";
+										//dojo.lfx.html.wipeIn('rsbDef', 400).play();
+									}else{						
+									}
+								}
+	    });
+	}
+	function mclcOff(n,speed){
+		dojo.lfx.html.wipeOut(n, speed).play();
+	}
+	//============================================================================================================
+	function iinqOn(n,eqpn){
+		dojo.io.bind({	url: '/',
+							content: {eqpn: eqpn},
+							handle: function(type, data, evt){
+									if (type == "error") {
+										alert('There was a problem communicating with the server.');
+									}else if(type == "load"){
+										document.getElementById(n).innerHTML = data;
+										dojo.lfx.html.wipeIn(n, 400).play();
+										//document.getElementById("rsbLoading").style.visibility = "hidden";
+										//dojo.lfx.html.wipeIn('rsbDef', 400).play();
+									}else{		
+									}
+								}
+	    });
+	}
+	function iinqOff(n,speed){
+		dojo.lfx.html.wipeOut(n, speed).play();
+	}
+	function iinqSend(){
+		document.getElementById("iinqsending").style.visibility = "visible";
+		var frm = document.forms["iinqform"];
+		var iiname = frm.inqName.value;
+		var iiemail = frm.inqFrom.value;
+		var iisubject = frm.inqSubject.value;
+		var iitext = frm.inqText.value;
+		dojo.io.bind({	url: '/',
+							content: {iiname: iiname, iifrom: iiemail, iisubject: iisubject, iitext: iitext},
+							handle: function(type, data, evt){
+									if (type == "error") {
+										alert('There was a problem communicating with the server.');
+									}else if(type == "load"){
+										document.getElementById("iinqsending").innerHTML = "Done. Your Inquiry has been sent.";
+										setTimeout(function(){
+											iinqOff('inqfcont',400);
+										},2000);
+										//document.getElementById("rsbLoading").style.visibility = "hidden";
+										//dojo.lfx.html.wipeIn('rsbDef', 400).play();
+									}else{						
+									}
+								}
+	    });
+	}
+	//============================================================================================================
+	function tinccOn(n,eqpn,tindd){
+		dojo.io.bind({	url: '/',
+							content: {eqpn: eqpn},
+							handle: function(type, data, evt){
+									if (type == "error") {
+										alert('There was a problem communicating with the server.');
+									}else if(type == "load"){
+										if (data == 1){
+											document.getElementById("tinConfCont").style.display = "block";
+											dojo.lfx.html.wipeIn(n, 300).play();
+										}else{
+											alert("Take it now is no longer enabled for this item. This page will reload.");
+											window.location = "/"+eqpn;
+										}
+									}else{						
+									}
+								}
+	    });
+	}
+	function tinccOff(n,eqpn){
+		dojo.lfx.html.wipeOut(n, 300).play();
+	}
+	function tinConfirm(eqpn,uid){
+		document.getElementById("tinConfCont").style.display = "none";
+		document.getElementById("tinSending").style.display = "block";
+		takeitnow(eqpn,uid);
+		setTimeout(function(){
+			document.getElementById("ibdpbf").style.display = "none";
+			document.getElementById("tinDone").style.display = "block";
+		},3000);
+	}
+	function tinDone2(aucid){
+		window.location = "/"+aucid;
+	}
+	//============================================================================================================
+	function itemsincat(thiscat,what) {
+ 		var thisolaid = "OLAD"
+		var thiscat = trim(thiscat);
+		var visi = getScrollingPosition();
+		if (visi[1] > 255){window.scrollTo(0,255);}
+		dojo.io.bind({	url: '_views/ola/dsp_esic.cfm?' + what + '&thiscat=' + thiscat + '&thisolaid=' + thisolaid + '&tola=' + thisolaid,
+							content: {thiscat: thiscat, thisolaid: thisolaid},
+							handle: function(type, data, evt){
+									if (type == "error") {
+										alert('There was a problem communicating with the server.');
+										//dojo.lfx.html.wipeIn('rsbForm', 400).play();
+										//rsbtvc.rsbFormVisi.value = "1";
+										//dojo.lfx.html.fadeIn('rsbTreeContInner', 300).play();
+									}else if(type == "load"){
+										//alert("loaded");
+										document.getElementById("olamc").innerHTML = data;
+										//document.getElementById("rsbLoading").style.visibility = "hidden";
+										//dojo.lfx.html.wipeIn('rsbDef', 400).play();
+									}else{						
+									}
+								}
+	    });
+	}
+	//============================================================================================================
+	function placebid1(eqpn){
+		document.getElementById("pb1").style.display = "none";
+		document.getElementById("pb2").style.display = "block";
+		document.bidform.bidamount.focus();
+		dojo.lfx.html.wipeIn('pb2', 300).play();
+	}
+	//============================================================================================================
+	function placebid2(eqpn){
+		var thisItem = eqpn;
+		var frm = document.forms["bidform"];
+		var thisBid = frm.bidamount.value;
+		var pbvarcont = document.forms["pbvarcont"];
+		var tola =  pbvarcont.tola.value;
+		var ps_ubidlim =  pbvarcont.ubidlim_ps.value;
+		var ps_minabid =  pbvarcont.minabid_ps.value;
+		var ps_currbid =  pbvarcont.currbid_ps.value;
+		var ps_bidinc =  pbvarcont.bidinc_ps.value;
+		var ps_currmaxbid =  pbvarcont.currmaxbid_ps.value;
+		//var prev_hibid =  pbvarcont.currbid_ps.value;
+		var tfvc = document.forms["luibsCont"];
+		/*var ps_ubidlim =  tfvc.ubidlim.value;
+		var ps_minabid =  tfvc.bmina.value;
+		var ps_currbid =  tfvc.icurrbid.value;
+		var ps_bidinc =  tfvc.ibidi.value;
+		var ps_currmaxbid =  tfvc.icurrmaxbid.value;*/
+		//alert(ps_minabid);
+		//PRELIMINARY CHECKS ON BIDFORM
+		if (thisBid == ""){alert("Please Enter A Bid Amount");return false}
+		var Chars = "0123456789";
+		var strbid = new String() ;
+		var re = new RegExp (',', 'gi') ;
+		for (var i = 0; i < frm.bidamount.value.length; i++) { 
+			if (Chars.indexOf(frm.bidamount.value.charAt(i)) == -1) {alert("Invalid Character(s)\n\nOnly numbers (0-9) are allowed.");return false;	}
+		}
+		strbid = frm.bidamount.value;
+		// Replace comma with nothing.
+		var newstrbid = strbid.replace(re, '') ;
+		//alert("bid:"+ Number(newstrbid)  + "| mina:" + Number(ps_minabid));
+		if ( Number(newstrbid) < Number(ps_minabid) ) {alert('Your Bid Amount must be GREATER THAN or EQUAL TO the minimun acceptable bid.');return false;}
+		var divByInc = (newstrbid-ps_currbid)/ps_bidinc;
+		var thisInt = Math.floor(divByInc);
+		var decipart = divByInc - thisInt;
+		if (decipart > 0) {alert('Please enter a bid amount by the bid increment or multiples thereof.');return false;}
+		if ( Number(newstrbid) > Number(ps_ubidlim) ){	alert('Your Bid Amount exceeds your Bid Limit.');return false;}
+		//CHECK FOR LATEST USER AND ITEM BID STATUSES
+		getLatestUIBStat(eqpn,tola);
+		setTimeout(function(){
+			dspnewdata();
+			//NEW BID DETECTED
+			//alert(ps_currbid); alert(tfvc.icurrbid.value);
+			if ((Number(ps_currbid) != Number(tfvc.icurrbid.value)) && (tfvc.icurrbid.value != "")) {
+				document.getElementById("pb3").style.display = "none";
+				document.getElementById("pb2").style.display = "block";
+				//alert(tfvc.bmina.value);
+				document.getElementById("warnbox").style.display = "block";
+				document.getElementById("warntxt").innerHTML = "Another bid was registered. Please edit you bid amount.";
+				document.getElementById("dsp_mina").innerHTML = "USD "+formatCurrency(tfvc.bmina.value);
+				document.getElementById("dsp_bidi2").innerHTML = "Bid Increment: "+formatCurrency(tfvc.ibidi.value);
+				return false;
+			}		
+			//IF USER IS STILL A BIDDER AND NO BID DETECTED SINCE ITEM PAGE LOAD
+			if (tfvc.uisbidder.value == "1"){
+				document.getElementById("warnbox").style.display = "none";
+				placebid3(eqpn);
+			}else{
+				alert("no more a bidder");
+				//redirect
+			}
+		},2000);
+	}
+	//============================================================================================================
+	function placebid3(eqpn){
+		document.getElementById("pb2").style.display = "none";
+		document.getElementById("pb3").style.display = "block";
+		var frm = document.forms["bidform"];
+		var thisBid = frm.bidamount.value;
+		document.getElementById("bidamntconf").innerHTML = "USD "+ formatCurrency(thisBid);
+		getbprem(thisBid);
+		setTimeout(function(){
+			var tfvc = document.forms["luibsCont"];
+			//alert(thisBid);
+			//alert(tfvc.bprem.value);
+			if (tfvc.bprem.value != 0){
+				document.getElementById("bpremlnk").style.display = "block";
+				document.getElementById("bpremcont").style.display = "block";
+				var estimat = Number(thisBid) + Number(tfvc.bprem.value);
+				document.getElementById("bpremcont").innerHTML = "Estimated cost with buyer premium: "+formatCurrency(estimat);
+			}
+		},2000);	
+	}
+	//============================================================================================================
+	function pbConfirm(eqpn,tuid){
+		var frm = document.forms["bidform"];
+		var thisbid = frm.bidamount.value;
+		var thisequip = eqpn;
+		var thisuser = tuid;
+		var tfvc = document.forms["luibsCont"];
+		var pbvarcont = document.forms["pbvarcont"];
+		var tola =  pbvarcont.tola.value;
+		var ps_currbid =  pbvarcont.currbid_ps.value;
+		document.getElementById("pbbtns").style.display = "none";
+		document.getElementById("placing").style.display = "block";
+		// FIRST CHECK THE LATEST USER AND ITEM BID STATISTICS
+		getLatestUIBStat(eqpn,tola);
+		setTimeout(function(){
+			//DISPLAY NEW OR OLD DATA ON DIVS OR SPANS
+			dspnewdata();
+			//NEW BID DETECTED
+			//alert(ps_currbid); alert(tfvc.icurrbid.value);
+			if ((Number(ps_currbid) != Number(tfvc.icurrbid.value)) && (tfvc.icurrbid.value != "")) {
+				document.getElementById("pb3").style.display = "none";
+				document.getElementById("pb2").style.display = "block";
+				//alert(tfvc.bmina.value);
+				document.getElementById("warnbox").style.display = "block";
+				document.getElementById("warntxt").innerHTML = "Another bid was registered. Please edit you bid amount.";
+				document.getElementById("dsp_mina").innerHTML = "USD "+formatCurrency(tfvc.bmina.value);
+				document.getElementById("dsp_bidi2").innerHTML = "Bid Increment: "+formatCurrency(tfvc.ibidi.value);
+				return false;
+			}		
+			//IF USER IS STILL A BIDDER AND NO BID DETECTED SINCE ITEM PAGE LOAD
+			if (tfvc.uisbidder.value == "1"){
+				document.getElementById("warnbox").style.display = "none";
+				var icurrbid = Number(tfvc.icurrbid.value);
+				var icurrbidder = Number(tfvc.ihibidder.value);
+				var bidinc = Number(tfvc.ibidi.value);
+				var imaxbid = Number(tfvc.icurrmaxbid.value);
+				var imaxbidder = Number(tfvc.imaxbidder.value);
+				var nrmlbidcap = Number(ps_currbid)+(bidinc*2);
+				//PLACE THE ACTUL BID
+				placeBidNow(thisuser,thisequip,thisbid,nrmlbidcap,imaxbid,imaxbidder,bidinc,icurrbid,icurrbidder);
+				setTimeout(function(){
+					document.getElementById("pb3").style.display = "none";
+					document.getElementById("pb4").style.display = "block";
+					var ppbvc = document.forms["postBidVarCont"];
+					document.getElementById("pbmtxt").innerHTML = ppbvc.placebidmess.value;
+					getLatestUIBStat(eqpn,tola);
+					setTimeout(function(){
+						dspnewdata();
+					},1000);
+					setTimeout(function(){
+						window.location = "/"+thisequip;
+					},5000);
+				},3000);
+			}else{
+				alert("no more a bidder");
+				//TODO: Redirect
+			}
+		},2000);
+		//window.location="/"+eqpn
+	}
+	function ipreload(x){
+		dojo.lfx.html.wipeOut('pb4', 400).play();
+		setTimeout(function(){
+			window.location = "/"+x;
+		},1000);
+	}
+	//============================================================================================================
+	function pbCancel(eqpn){
+		//window.location="/"+eqpn
+		var pbvarcont = document.forms["pbvarcont"];
+		var tola =  pbvarcont.tola.value;
+		var tfvc = document.forms["luibsCont"];
+		document.getElementById("pb3").style.display = "none";
+		document.getElementById("pb2").style.display = "block";
+		getLatestUIBStat(eqpn,tola);
+		setTimeout(function(){
+			dspnewdata();
+			var tfvc = document.forms["luibsCont"];
+			document.getElementById("dsp_mina").innerHTML = "USD "+formatCurrency(tfvc.bmina.value);
+			document.getElementById("dsp_bidi2").innerHTML = formatCurrency(tfvc.ibidi.value);
+			//IF USER IS STILL A BIDDER AND NO BID DETECTED SINCE ITEM PAGE LOAD
+			if (tfvc.uisbidder.value == "1"){
+			}else{
+				alert("no more a bidder");
+				//redirect
+			}
+		},2000);
+	}
+	//============================================================================================================
+	function getLatestUIBStat(en,ola){
+		var params = "uid=0&enum="+en+"&aucid="+ola;
+		http( "POST" , "/com/olaModLib.cfc?method=latestUIBStat" , getLatestUIBStat_cb, params );
+	}
+	function getLatestUIBStat_cb(obj){
+		var tfvcont = document.forms["luibsCont"];
+		tfvcont.uisbidder.value = obj.uisbidder;
+		tfvcont.ubidlim.value = obj.ubidlim;
+		tfvcont.ibidstart.value = obj.ibidstart;
+		tfvcont.ibidi.value = obj.ibidi;
+		tfvcont.inumbids.value = obj.inumbids;
+		tfvcont.icurrbid.value = obj.icurrbid;
+		tfvcont.ihibidder.value = obj.ihibidder;
+		tfvcont.icurrmaxbid.value = obj.icurrmaxbid;
+		tfvcont.imaxbidder.value = obj.imaxbidder;
+		tfvcont.ireserve.value = obj.ireserve;
+		tfvcont.ibuynow.value = obj.ibuynow;
+		tfvcont.iendcd.value = obj.iendcd;
+		tfvcont.ienddsp.value = obj.ienddsp;
+		//determine new minimum bid allowed
+		var mina = 0;
+		if (obj.icurrbid == ""){	var bam = Number(obj.ibidstart);}else{var bam = Number(obj.icurrbid);}
+		//if the user has active maxbid on the item
+		if (Number(tfvcont.uid.value) == Number(obj.imaxbidder)) {
+			mina = Number(obj.icurrmaxbid) + Number(obj.ibidi);
+		}else{
+			//if user is the current highest bidder on the item
+			if (Number(tfvcont.uid.value) == Number(obj.hibidder)) {
+				mina = bam	+ (Number(obj.ibidi) * 2);
+			}else{
+				mina = bam	+ Number(obj.ibidi);
+			}
+		}
+		tfvcont.bmina.value = mina;
+		var pbvarcont = document.forms["pbvarcont"];
+		pbvarcont.ubidlim_ps.value = obj.ubidlim;
+		pbvarcont.minabid_ps.value =  mina;
+		//alert("obj.icurrbid:"+obj.icurrbid);
+		if (obj.icurrbid == ""){
+			pbvarcont.currbid_ps.value =  obj.ibidstart;
+		}else{
+			pbvarcont.currbid_ps.value =  obj.icurrbid;
+		}
+		pbvarcont.bidinc_ps.value =  obj.bidi;
+		pbvarcont.currmaxbid_ps.value =  obj.icurrmaxbid;
+	}
+	function dspnewdata(){
+		var tfvc = document.forms["luibsCont"];
+		//CURRENT BID AND INCREMENT
+		document.getElementById("currbidcont").innerHTML = "Current Bid:";
+		if (tfvc.icurrbid.value == ""){
+			document.getElementById("dsp_currbid").innerHTML = "USD "+formatCurrency(tfvc.ibidstart.value);
+		}else{
+			document.getElementById("dsp_currbid").innerHTML = "USD "+formatCurrency(tfvc.icurrbid.value);
+		}
+		document.getElementById("dsp_bidi").innerHTML = "Bid Increment: "+formatCurrency(tfvc.ibidi.value);
+		//END TIME COUNTDOWN AND DISPLAY TEXT
+		//document.getElementById("countdown1").innerHTML = tfvc.iendcd.value;
+		//document.getElementById("dsp_edt").innerHTML = tfvc.ienddsp.value;
+		//RESERVE PRICE
+		if ((tfvc.icurrbid.value < tfvc.ireserve.value) && tfvc.ireserve.value != 0){
+			document.getElementById("rpcont").style.display = "block";
+			document.getElementById("dsp_reserve").style.display = "block";
+		}else{
+			document.getElementById("rpcont").style.display = "none";
+			document.getElementById("dsp_reserve").style.display = "none";
+		}
+		//BUY NOW PRICE
+		if (tfvc.ibuynow.value != 0){
+			//document.getElementById("bnpcont").style.display = "block";
+			//document.getElementById("dsp_bnp").style.display = "block";
+			//document.getElementById("dsp_bnp").innerHTML = "USD "+formatCurrency(tfvc.ibuynow.value);
+			//document.getElementById("bnplnk").style.display = "block";
+			alert("buy now");
+		}else{
+			//document.getElementById("bnpcont").style.display = "none";
+			//document.getElementById("dsp_bnp").style.display = "none";
+			//document.getElementById("bnplnk").style.display = "none";
+		}
+		//CURRENT NUMBER OF BIDS AND START BID
+		document.getElementById("dsp_numbids").innerHTML = tfvc.inumbids.value;
+		document.getElementById("dsp_bidstart").innerHTML = formatCurrency(tfvc.ibidstart.value);
+		CD_Init();
+	}
+	//===============================================================================================
+	function getbprem(pamnt){
+		var params = "purchaseAmnt="+pamnt;
+		http( "POST" , "/com/olaModLib.cfc?method=getBuyersPremium" , getbprem_cb, params );
+	}
+	function getbprem_cb(data){
+		var tfvcont = document.forms["luibsCont"];
+		tfvcont.bprem.value = data;
+	}
+	//===============================================================================================
+	function placeBidNow(uid,eqpn,bidamnt,nbcap,imaxb,imaxbidder,binc,icb,icbidder){
+		var params = "uid="+uid+"&enum="+eqpn+"&bidamnt="+bidamnt+"&nrmlbidcap="+nbcap+"&imaxb="+imaxb+"&imaxbidder="+imaxbidder+"&ibidinc="+binc+"&icurrbid="+icb+"&icurrbidder="+icbidder;
+		http( "POST" , "/com/olaModLib.cfc?method=placeBidNow" , placeBidNow_cb, params );
+	}
+	function placeBidNow_cb(obj){
+		var ppbvc = document.forms["postBidVarCont"];
+		ppbvc.placebidmess.value = obj.pbm;
+		//return true;
+	}
+	//===============================================================================================
+	function takeitnow(eqpn,uid){
+		var params = "uid="+uid+"&enum="+eqpn;
+		http( "POST" , "/com/olaModLib.cfc?method=takeitnow" , takeitnow_cb, params );
+	}
+	function takeitnow_cb(obj){
+		//var ppbvc = document.forms["postBidVarCont"];
+		//ppbvc.placebidmess.value = obj.pbm;
+		return true;
+	}
+	//===============================================================================================
+	function add2wl(uid,eqpn){
+		var params = "uid="+uid+"&enum="+eqpn;
+		http( "POST" , "/com/olaModLib.cfc?method=add2wl", add2wl_cb, params );
+	}
+	function add2wl_cb(data){
+		//var ppbvc = document.forms["postBidVarCont"];
+		//ppbvc.placebidmess.value = obj.pbm;
+		alert("The item has been added to your watch list.");
+		document.getElementById("wllnk").style.display = "none";
+		document.getElementById("wlic").innerHTML = data;
+		return true;
+	}
+	//===============================================================================================
+	function remfwl(uid,eqpn){
+		var params = "uid="+uid+"&enum="+eqpn;
+		http( "POST" , "/com/olaModLib.cfc?method=remfwl", remfwl_cb, params );
+	}
+	function remfwl_cb(data){
+		//var ppbvc = document.forms["postBidVarCont"];
+		//ppbvc.placebidmess.value = obj.pbm;
+	}
+//============================================================================================================
+//============================================================================================================
+// Removes leading whitespaces
+function LTrim( value ) {var re = /\s*((\S+\s*)*)/;return value.replace(re, "$1");}
+// Removes ending whitespaces
+function RTrim( value ) {	var re = /((\s*\S+)*)\s*/;return value.replace(re, "$1");}
+// Removes leading and ending whitespaces
+function trim( value ) {return LTrim(RTrim(value));}
+function getScrollingPosition()
+{
+  var position = [0, 0];
+  if (typeof window.pageYOffset != 'undefined')
+  {
+    position = [
+        window.pageXOffset,
+        window.pageYOffset
+    ];
+  }
+  else if (typeof document.documentElement.scrollTop != 'undefined'
+      && (document.documentElement.scrollTop > 0 ||
+      document.documentElement.scrollLeft > 0))
+  {
+    position = [
+        document.documentElement.scrollLeft,
+        document.documentElement.scrollTop
+    ];
+  }
+  else if (typeof document.body.scrollTop != 'undefined')
+  {
+    position = [
+        document.body.scrollLeft,
+        document.body.scrollTop
+    ];
+  }
+  return position;
+}
+function formatCurrency(num) {
+num = num.toString().replace(/\$|\,/g,'');
+if(isNaN(num))
+num = "0";
+sign = (num == (num = Math.abs(num)));
+num = Math.floor(num*100+0.50000000001);
+cents = num%100;
+num = Math.floor(num/100).toString();
+if(cents<10)
+cents = "0" + cents;
+for (var i = 0; i < Math.floor((num.length-(1+i))/3); i++)
+num = num.substring(0,num.length-(4*i+3))+','+
+num.substring(num.length-(4*i+3));
+return (((sign)?'':'-') + '$' + num + '.' + cents);
+}
+</script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/myItems.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/miscFunc.js"></script>
+	<script language="javascript">
+	function logout(){
+		document.cookie = 'tuid=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+		document.cookie = 'unam=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+		document.cookie = 'myItems=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+	}
+	</script>
+	<script language="javascript">AC_FL_RunContent = 0;</script>
+	<script src="http://ownerdirect.empadvisers.com/AC_RunActiveContent.js" language="javascript"></script>
+</head>
+<link rel="stylesheet" type="text/css" href="http://ownerdirect.empadvisers.com/css/style.css"/>
+<!-- START COMMENT  END COMMENT -->
+<body topmargin="0" rightmargin="0" topmargin="0" bottommargin="0" marginheight="0" marginwidth="0">
+<div id="overDiv" style="position:absolute; visibility:hidden; z-index:1000;"></div>
+<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" style="background-image:url(http://ownerdirect.empadvisers.com/images/bg_top2.png); background-position: top; background-repeat: repeat-x;">
+<table align="center" cellpadding="0" cellspacing="0" border="0" width="963" height="100%">
+<tr>
+<!--Left Shadow--><td style="background-image:url(http://ownerdirect.empadvisers.com/images/shadow_left.png); background-repeat:repeat-y; width:14px;">&nbsp;</td>
+<!--Main Table Starts Here-->
+<td>
+<table border="0" cellspacing="0" cellpadding="0" align="center" class="main">
+  <!--Header Starts Here-->
+  <tr>
+    <td valign="top" width="96" height="1">
+    	<table cellpadding="0" cellspacing="0" border="0" class="header">
+        	<!--Login and Search Starts Here-->
+        	<tr class="log">	
+            	<td valign="middle" style="padding-left: 6px;width:480px;" width="480" nowrap>
+						<script language="javascript">
+function request_this(showthis){
+	http_abe( "POST" , showthis , fake_callback );
+  }
+ function request_thisThere(showthis, where){
+ 	//alert(showthis);
+	//alert(where);
+	http_thisThere( "POST" , showthis , fake_callback, "", where);
+  }
+function fake_callback(obj){	
+   }
+function authenUser(){
+	//thisFa = 'secu.authenThisUser';
+	//thisParams = "login="+document.getElementById('thisLogin').value+"&pword="+document.getElementById('thisPword').value;
+	//urlDataCallPlusStem	=	urlDataCall+thisFa+'&'+thisParams;
+	//alert(urlDataCallPlusStem);
+	//http("POST",urlDataCallPlusStem, authenUser_cb);
+	var fuseac = "";
+	params = "login="+document.getElementById('thisLogin').value+"&pword="+document.getElementById('thisPword').value;
+	http( "POST" , "/com/security.cfc?method=authenticate" , authenUser_cb, params );
+  }
+function authenUser_cb(obj){
+	//alert(obj.length);
+	if (obj.userid == ""){
+		alert("Login Failed. Please try again.");
+	}
+	else
+	{
+		if (checkCookie()) {
+			var tui = getCookie("tuid");
+			//alert(cookieEx);
+			if (tui == false || tui == undefined) {
+					var cookieName = "tuid";	var cookieValue = obj.userid;
+					var theCookie = cookieName + "=" + cookieValue;
+					document.cookie = theCookie;
+					var acn = "unam";	var acv = obj.fname + " " +obj.lname;
+					var namc = acn + "=" + acv;
+					document.cookie = namc;
+					//
+					alert("Welcome back! "+obj.fname+" "+obj.lname);
+			}else{
+				alert('You are already Logged In.')
+			}
+		} else {	alert('Please enable cookies on your browser inorder to login.');}
+	}
+}
+function authenUserOLA_cb(obj){
+	//alert(obj.length);
+	if (obj.userid == ""){
+		alert("Login Failed. Please try again.");
+	}
+	else
+	{
+		if (checkCookie()) {
+			var tui = getCookie("tuid");
+			//alert(cookieEx);
+			if (tui == false || tui == undefined) {
+					var cookieName = "tuid";	var cookieValue = obj.userid;
+					var theCookie = cookieName + "=" + cookieValue;
+					document.cookie = theCookie;
+					var acn = "unam";	var acv = obj.fname + " " +obj.lname;
+					var namc = acn + "=" + acv;
+					document.cookie = namc;
+					//
+					alert("Welcome back! "+obj.fname+" "+obj.lname);
+			}else{
+				alert('You are already Logged In.')
+			}
+		} else {	alert('Please enable cookies on your browser inorder to login.');}
+	}
+}
+function saveMyList(){
+	if (isLogged()){
+		var myCurrItems = getCookie("myItems");
+		params = "list2save=" + myCurrItems;
+		http( "POST" , "/com/myEquipList.cfc?method=saveMyList" , saveMyList_cb, params );
+	}else{	
+		alert("Please login with your wwauctions.com member account.");
+	}
+ }
+function isLogged(){
+	if (getCookie("unam")){return true}else{return false}
+}  
+function saveMyList_cb(obj){
+	alert("Your list has been saved.");
+}
+//function logout(){
+//	document.cookie = 'tuid=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+//	document.cookie = 'unam=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+//	document.cookie = 'myItems=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+//	
+//}
+//====================================================================
+function getUpcomingAucs(){
+	//thisFa = 'secu.authenThisUser';
+	//thisParams = "login="+document.getElementById('thisLogin').value+"&pword="+document.getElementById('thisPword').value;
+	//urlDataCallPlusStem	=	urlDataCall+thisFa+'&'+thisParams;
+	//alert(urlDataCallPlusStem);
+	//http("POST",urlDataCallPlusStem, authenUser_cb);
+	http( "POST" , "/com/auctionListing.cfc?method=getUpcoming" , getUpcomingAucs_cb);
+  }
+function getUpcomingAucs_cb(obj){
+	alert(obj.auctionid.length);
+} 
+//====================================================================
+function checkCookie() {
+var cookieEnabled=(navigator.cookieEnabled)? true : false
+//if not IE4+ nor NS6+
+if (typeof navigator.cookieEnabled=="undefined" && !cookieEnabled){ 
+document.cookie="testcookie"
+cookieEnabled=(document.cookie.indexOf("testcookie")!=-1)? true : false
+}
+	if (cookieEnabled) {
+		return true;
+	} else {
+		return false;
+	}
+}
+function addToList(thisEnum,thisEDesc,sv){
+	if (checkCookie()) {
+		cmelc();
+		//alert(document.cookie);
+		//document.getElementById('melb').innerHTML = thisEnum;
+		params = "en2add="+thisEnum;
+		//http( "POST" , "http://localhost/emtrade/com/myEquipList.cfc?method=addItem" , addToList_cb, params );
+		//http( "POST" , "http://localhost/emtrade/com/myEquipList.cfm", addToList_cb, params );
+		//read en parse cookie
+		var myCurrItems = getCookie("myItems");
+			var iloc = myCurrItems.indexOf(thisEnum);
+			if (iloc == -1){
+				//write cookie back
+				if (myCurrItems == ""){
+					var newCookie = thisEnum;
+				}else{
+					var newCookie = myCurrItems  +  "|" + thisEnum;
+				}
+				var cookieName = "myItems";	var cookieValue = newCookie;
+				var theCookie = cookieName + "=" + cookieValue;
+				document.cookie = theCookie;
+				request_thisThere('/' + sv,'melb');
+				//document.getElementById('melb').innerHTML = newCookie;
+			}else{
+				alert('The equipment already exists in your list.');
+			}	
+	} else {	alert('please enable cookies for this to work.');}
+}
+function addToList_cb(obj){
+	//alert(obj);
+	//document.getElementById('melb').innerHTML = obj;
+} 
+//=============================================================================================================//
+function getCookie(searchName)
+{
+	var nameEQ = searchName + "=";
+	var ca = document.cookie.split(';');
+	for(var i=0;i < ca.length;i++) {
+		var c = ca[i];
+		while (c.charAt(0)==' ') c = c.substring(1,c.length);
+		if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+	}
+	return null;
+  //var cookies = document.cookie.split(";");
+//
+ // for (var i = 0; i < cookies.length; i++)
+  //{
+   // var cookieCrumbs = cookies[i].split("=");
+    //var cookieName = cookieCrumbs[0]; 
+    //var cookieValue = cookieCrumbs[1]; 
+    //if (cookieName == searchName)
+   // {
+    //  return cookieValue;
+   // }
+ // }
+  //return false;
+}
+function clearMyItems(thisCookie)
+{
+	var myCurrItems = getCookie(thisCookie);
+	var newCookie = ""; var cookieName = "myItems";	var cookieValue = newCookie;
+	var theCookie = cookieName + "=" + cookieValue;
+	document.cookie = theCookie;
+	request_thisThere('../ownerdirect-sub/_views/dsp_myItems','melb');
+}
+function removeItem(thisCookie,thisItem,sv,fl)
+{
+	var myCurrItems = getCookie(thisCookie);
+	var irem = myCurrItems.replace(thisItem,"");
+	var nC = irem.replace("||","|");
+	var cookieName = "myItems";	var cookieValue = nC;
+	var theCookie = cookieName + "=" + cookieValue;
+	document.cookie = theCookie;
+	//var newCookie = ""; var cookieName = "myItems";	var cookieValue = newCookie;
+	//var theCookie = cookieName + "=" + cookieValue;
+	//document.cookie = theCookie;
+	if (fl != 0){
+		request_thisThere('/' + sv,'melFullPage');
+	}else{
+		request_thisThere('/' + sv,'melb');
+	}
+}
+function cmelc(){
+		var cookieEx = getCookie("myItems");
+		//alert(cookieEx);
+		if (cookieEx == false || cookieEx == undefined) {
+				var cookieName = "myItems";	var cookieValue = "mel";
+				var theCookie = cookieName + "=" + cookieValue;
+				document.cookie = theCookie;
+		}
+}
+//=============================================================================================================//
+//cmelc();
+</script>
+<form action="" method="post" name="frmlogin" id="frmlogin" style="margin:0;padding:0;">
+<table border="0" cellspacing="0" cellpadding="0"><tr><td valign="middle" class="loginform"><img src="http://ownerdirect.empadvisers.com/images/log_icon.jpg" border="0" alt="" align="top"> Username: <input type="text" id="thisLogin" name="login" value="" size="18" class="loginform"> Password: <input type="password" id="thisPword" name="pword" value="" size="18" class="loginform"> <input type="image" src="http://ownerdirect.empadvisers.com/images/btn_login.jpg" alt="Submit" align="top" width="45" height="18" border="0" onclick="authenUser();return false;"></td></tr></table>
+<input type="Hidden" name="mspage" value="6">
+<input type="Hidden" name="fromLeftNav" value="true">
+<input type="Hidden" name="selind" value="#selind#">
+<input type="Hidden" name="keyword" value="#keyword#">
+<input type="Hidden" name="prevQstring" value="#prevQstring#">
+</form>
+                </td>
+                <td width="330" align="right" valign="middle" style="padding-right: 6px;width:350px;" nowrap>
+                    	<form action="../ownerdirect-sub/index_cfm" name="frmsearchcountrycity" id="frmsearchcountrycity" onsubmit="searchcitycountry();return false;" style="margin:0 0 0 0;padding:0 0 0 0;"><img src="http://ownerdirect.empadvisers.com/images/magni_icon.jpg" align="top"/> Search City or Country: <input type="text" id="searchcountrycity" class="loginform"/> <input type="image" src="http://ownerdirect.empadvisers.com/images/btn_go.jpg" height="18" width="25" border="0" alt="Submit" align="top" onclick="searchcitycountry();return false;"></form>
+								<script>
+								function searchcitycountry() {
+									+ document.getElementById("searchcountrycity").value + "#qlist";
+								}
+							</script>
+                </td>
+            </tr>
+            <!--Login and Search Ends Here-->
+            <!--Navigation 1 Starts Here-->
+            <tr class="nav1" style="height:10px;">
+            	<td class="tag" style="letter-spacing: 1px;font-size:1px;height:10px;"><a name="qlist"></a>&nbsp;</td>
+                <td align="right" style="padding-right: 6px;font-size:1px;height:10px;">&nbsp;</td>
+            </tr>
+            <!--Navigation 1 Ends Here-->
+            <tr>
+            	<td height="172" colspan="2">
+						<script language="javascript">
+							if (AC_FL_RunContent == 0) {
+								alert("This page requires AC_RunActiveContent.js.");
+							} else {
+								AC_FL_RunContent(
+									'codebase', 'http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=9,0,0,0',
+									'width', '961',
+									'height', '172',
+									'src', 'EMP_OwnerDirect_Header',
+									'quality', 'best',
+									'pluginspage', 'http://www.macromedia.com/go/getflashplayer',
+									'align', 'middle',
+									'play', 'true',
+									'loop', 'true',
+									'scale', 'showall',
+									'wmode', 'window',
+									'devicefont', 'false',
+									'id', 'EMP_OwnerDirect_Header',
+									'bgcolor', '#ffffff',
+									'name', 'EMP_OwnerDirect_Header',
+									'menu', 'true',
+									'allowFullScreen', 'false',
+									'allowScriptAccess','sameDomain',
+									'movie', 'EMP_OwnerDirect_Header',
+									'salign', ''
+									); //end AC code
+							}
+						</script>
+						<noscript>
+							<object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" codebase="../pub/shockwave/cabs/flash/swflash.cab" width="961" height="172" id="EMP_OwnerDirect_Header" align="middle">
+							<param name="allowScriptAccess" value="sameDomain"/>
+							<param name="allowFullScreen" value="false"/>
+							<param name="movie" value="EMP_OwnerDirect_Header.swf"/><param name="quality" value="best"/><param name="bgcolor" value="#ffffff"/>	<embed src="http://ownerdirect.empadvisers.com/EMP_OwnerDirect_Header.swf" quality="best" bgcolor="#ffffff" width="961" height="172" name="EMP_OwnerDirect_Header" align="middle" allowscriptaccess="sameDomain" allowfullscreen="false" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/go/getflashplayer"/>
+							</object>
+						</noscript>
+					</td>
+            </tr>
+            <!--Navigation 2 Starts Here-->
+            <tr>
+            	<td colspan="2" bgcolor="#695a9b" height="26">
+                	<table height="26" cellpadding="0" cellspacing="0" border="0" bgcolor="#695a9b" width="100%" background="http://ownerdirect.empadvisers.com/images/nav2.gif">
+                    	<tr>
+                        	<td align="center" valign="middle" nowrap><a href="../ownerdirect-sub/index_cfm" class="navb">Home</a></td>
+                        	<td align="center" valign="middle" nowrap><a href="../ownerdirect-sub/fa-np" class="navb">List Your Property</a></td>
+                        	<td align="center" valign="middle" nowrap><a href="##" class="navb">The Owner Direct Advantage</a></td>
+                        	<td align="center" valign="middle" nowrap><a href="/" class="navb">Terms and Conditions</a></td>
+                        	<td align="center" valign="middle" nowrap width="100%">&nbsp;</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <!--Navigation 2 Ends Here-->
+        </table>
+    </td>
+  </tr>
+  <!--Header Ends Here-->
+  <!--Main Contents Starts Here-->
+  <tr>
+  	<td valign="top" style="padding-top:20px;">
+    	<table cellpadding="0" cellspacing="0" border="0" width="100%"><!--Table for Main Contents-->
+        	<tr>
+            	<!--Content A Starts Here-->
+                <td width="280" valign="top">
+                	<table border="0" width="100%" cellpadding="0" cellspacing="0">
+                    	<tr>
+                        	<!--Featured Property Starts Here-->
+                        	<td align="left" style="padding-left:20px;">
+                            </td>
+                            <!--Featured Property Ends Here-->
+                        </tr>
+						<tr><td>&nbsp;</td></tr>
+                        <tr>
+                        	<!--Advertised Listings Starts Here-->
+                        	<td align="left" style="padding-left:20px;">
+                            	<table cellspacing="0" cellpadding="0" width="241" border="0">
+                                	<tr>
+                                    	<td class="head" style="background-image:url(http://ownerdirect.empadvisers.com/images/bg_title.gif);height:23px;"><img style="float:left;" src="http://ownerdirect.empadvisers.com/images/circle.jpg"/>&nbsp;Advertised Listings</td>
+                                    </tr>
+                                    <tr>
+                                    	<td valign="top" align="left" style="background-color:#d3cee8;">
+<table border="0" width="207" cellpadding="0" cellspacing="0" style="background-color:#d3cee8;">
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-15985_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title--> Anoyira, Limassol, cyprus<br/>
+	<!--Price--><span style="display:block;margin-top:5px;">Sale Price:<br>GBP       499,000.00
+	</span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-16537_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->Pissouri Limassol, cyprus<br/>
+	<!--Price--><span style="display:block;margin-top:5px;">Sale Price:<br>EUR       325,000.00
+	</span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-15718_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->Chiclana Fra., spain<br/>
+	<!--Price--><span style="display:block;margin-top:5px;">Sale Price:<br>EUR       228,385.00
+	</span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-20620_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->Bridgetown, Western Australia, australia<br/>
+	<!--Price--><span style="display:block;margin-top:5px;">Sale Price:<br>USD       220,000.00
+	</span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-17830_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->Escazu, costa rica<br/>
+	<!--Price--><span style="display:block;margin-top:5px;"></span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+</table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                    	<td align="center" style="font-family:Verdana, Arial, Helvetica, sans-serif; font-size: 9px; color: #9ea9af;background-color:#d3cee8;" valign="top">CLICK LISTINGS FOR MORE DETAILS</td>
+                                    </tr>
+									<tr><td><img src="http://ownerdirect.empadvisers.com/images/bg_tbottom.gif" width="241" height="9" alt="" border="0"></td></tr>
+                                </table>
+                            </td>
+                            <!--Advertised Listings Ends Here-->
+                        </tr>
+						<tr><td>&nbsp;</td></tr>
+                    </table>
+                </td>
+                <!--Content A Ends Here-->
+                <!--Content B Stars Here-->
+                <td width="683" valign="top">
+                	<table cellpadding="0" cellspacing="0" border="0" width="683" id="tblmain">
+						<tr>
+							<td>
+										<table width="700" border="0" cellspacing="0" cellpadding="0" style="width:700px;">
+											<tr>
+												<td valign="top" align="left">
+  												<span class="normaltxt" id="mainBodyArea">
+													<span id="gobacklink" style="display:none;margin-bottom:5px;padding-left:15px;"></span>
+														<div style="margin-left: 5px; width:100%;">
+<table style="color:#FFFFFF; background-color:#9c2f80; height:26px; font-weight:bold; border-bottom:1px solid #FFFFFF; width:670px;margin-left:8px;display:block;">
+	<tr>
+	<td width="100%" align="left"><font face="tahoma" color="white" style="font-size:16px;padding-top:5px;padding-bottom:5px;font-style:italic;padding-left:5px;margin-top:2px;display:block;"><b><span id="detailtitle">&nbsp;</span></b></font></td>
+	</tr>
+</table>
+<div id="olamc">
+<center>
+<div align="left" style="padding: 0px 8px 0px 8px; border:0px solid #999999;" id="npCont">
+	<!-- START COMMENT  END COMMENT -->
+	<div style="display:block; padding: 0px 8px 10px 8px; border-bottom:1px solid #B4B4B4; background-color:#d3cee8;width:654px">
+<span style="padding:5px; display:block;">
+<b>Search:</b><br/>
+<script>
+var qCols = [];
+qCols[0] = {aa_continent:"Europe", bb_country:"andorra ", bb_country_count:3};
+qCols[1] = {aa_continent:"North America", bb_country:"antigua and barbuda", bb_country_count:18};
+qCols[2] = {aa_continent:"South America", bb_country:"argentina", bb_country_count:12};
+qCols[3] = {aa_continent:"Asia", bb_country:"armenia", bb_country_count:3};
+qCols[4] = {aa_continent:"North America", bb_country:"aruba", bb_country_count:3};
+qCols[5] = {aa_continent:"Australia", bb_country:"australia", bb_country_count:769};
+qCols[6] = {aa_continent:"Europe", bb_country:"austria", bb_country_count:5};
+qCols[7] = {aa_continent:"North America", bb_country:"bahamas", bb_country_count:10};
+qCols[8] = {aa_continent:"Asia", bb_country:"bahrain", bb_country_count:3};
+qCols[9] = {aa_continent:"North America", bb_country:"barbados", bb_country_count:6};
+qCols[10] = {aa_continent:"Europe", bb_country:"belgium", bb_country_count:7};
+qCols[11] = {aa_continent:"North America", bb_country:"belize", bb_country_count:7};
+qCols[12] = {aa_continent:"South America", bb_country:"bolivia", bb_country_count:1};
+qCols[13] = {aa_continent:"South America", bb_country:"brazil", bb_country_count:58};
+qCols[14] = {aa_continent:"Europe", bb_country:"bulgaria", bb_country_count:124};
+qCols[15] = {aa_continent:"North America", bb_country:"cayman islands", bb_country_count:1};
+qCols[16] = {aa_continent:"South America", bb_country:"chile", bb_country_count:12};
+qCols[17] = {aa_continent:"Asia", bb_country:"china", bb_country_count:3};
+qCols[18] = {aa_continent:"South America", bb_country:"colombia", bb_country_count:3};
+qCols[19] = {aa_continent:"North America", bb_country:"costa rica", bb_country_count:330};
+qCols[20] = {aa_continent:"Europe", bb_country:"croatia", bb_country_count:17};
+qCols[21] = {aa_continent:"North America", bb_country:"cuba", bb_country_count:2};
+qCols[22] = {aa_continent:"Asia", bb_country:"cyprus", bb_country_count:233};
+qCols[23] = {aa_continent:"Europe", bb_country:"czech republic", bb_country_count:6};
+qCols[24] = {aa_continent:"North America", bb_country:"dominica", bb_country_count:2};
+qCols[25] = {aa_continent:"North America", bb_country:"dominican republic", bb_country_count:18};
+qCols[26] = {aa_continent:"South America", bb_country:"ecuador", bb_country_count:2};
+qCols[27] = {aa_continent:"Africa", bb_country:"egypt", bb_country_count:68};
+qCols[28] = {aa_continent:"North America", bb_country:"el salvador", bb_country_count:2};
+qCols[29] = {aa_continent:"Europe", bb_country:"estonia", bb_country_count:4};
+qCols[30] = {aa_continent:"Australia", bb_country:"fiji", bb_country_count:2};
+qCols[31] = {aa_continent:"Europe", bb_country:"finland ", bb_country_count:2};
+qCols[32] = {aa_continent:"Europe", bb_country:"france", bb_country_count:1689};
+qCols[33] = {aa_continent:"Europe", bb_country:"germany", bb_country_count:11};
+qCols[34] = {aa_continent:"Europe", bb_country:"gibraltar", bb_country_count:1};
+qCols[35] = {aa_continent:"Europe", bb_country:"greece", bb_country_count:108};
+qCols[36] = {aa_continent:"North America", bb_country:"grenada", bb_country_count:5};
+qCols[37] = {aa_continent:"North America", bb_country:"guatemala", bb_country_count:3};
+qCols[38] = {aa_continent:"South America", bb_country:"guyana", bb_country_count:1};
+qCols[39] = {aa_continent:"North America", bb_country:"haiti", bb_country_count:2};
+qCols[40] = {aa_continent:"North America", bb_country:"honduras", bb_country_count:2};
+qCols[41] = {aa_continent:"Asia", bb_country:"hong kong", bb_country_count:1};
+qCols[42] = {aa_continent:"Europe", bb_country:"hungary", bb_country_count:42};
+qCols[43] = {aa_continent:"Europe", bb_country:"iceland", bb_country_count:1};
+qCols[44] = {aa_continent:"Asia", bb_country:"india", bb_country_count:42};
+qCols[45] = {aa_continent:"Asia", bb_country:"indonesia", bb_country_count:21};
+qCols[46] = {aa_continent:"Asia", bb_country:"iran, islamic republic of", bb_country_count:1};
+qCols[47] = {aa_continent:"Europe", bb_country:"ireland", bb_country_count:54};
+qCols[48] = {aa_continent:"Asia", bb_country:"israel", bb_country_count:1};
+qCols[49] = {aa_continent:"Europe", bb_country:"italy", bb_country_count:134};
+qCols[50] = {aa_continent:"North America", bb_country:"jamaica", bb_country_count:7};
+qCols[51] = {aa_continent:"Europe", bb_country:"jordan", bb_country_count:5};
+qCols[52] = {aa_continent:"Asia", bb_country:"kenya", bb_country_count:4};
+qCols[53] = {aa_continent:"Asia", bb_country:"korea, republic of", bb_country_count:1};
+qCols[54] = {aa_continent:"Asia", bb_country:"lao people's democratic republic", bb_country_count:2};
+qCols[55] = {aa_continent:"Europe", bb_country:"latvia", bb_country_count:5};
+qCols[56] = {aa_continent:"Asia", bb_country:"lebanon", bb_country_count:1};
+qCols[57] = {aa_continent:"Europe", bb_country:"lithuania", bb_country_count:1};
+qCols[58] = {aa_continent:"Asia", bb_country:"malaysia", bb_country_count:42};
+qCols[59] = {aa_continent:"Europe", bb_country:"malta", bb_country_count:40};
+qCols[60] = {aa_continent:"Africa", bb_country:"mauritius", bb_country_count:1};
+qCols[61] = {aa_continent:"North America", bb_country:"mexico", bb_country_count:48};
+qCols[62] = {aa_continent:"Africa", bb_country:"morocco", bb_country_count:10};
+qCols[63] = {aa_continent:"Asia", bb_country:"nepal", bb_country_count:1};
+qCols[64] = {aa_continent:"Europe", bb_country:"netherlands antilles", bb_country_count:2};
+qCols[65] = {aa_continent:"Australia", bb_country:"new zealand", bb_country_count:45};
+qCols[66] = {aa_continent:"North America", bb_country:"nicaragua", bb_country_count:4};
+qCols[67] = {aa_continent:"Africa", bb_country:"nigeria", bb_country_count:2};
+qCols[68] = {aa_continent:"Europe", bb_country:"norway", bb_country_count:1};
+qCols[69] = {aa_continent:"Asia", bb_country:"pakistan", bb_country_count:4};
+qCols[70] = {aa_continent:"North America", bb_country:"panama", bb_country_count:21};
+qCols[71] = {aa_continent:"Australia", bb_country:"papua new guinea", bb_country_count:1};
+qCols[72] = {aa_continent:"South America", bb_country:"paraguay", bb_country_count:3};
+qCols[73] = {aa_continent:"South America", bb_country:"peru", bb_country_count:2};
+qCols[74] = {aa_continent:"Asia", bb_country:"philippines", bb_country_count:1};
+qCols[75] = {aa_continent:"Europe", bb_country:"poland", bb_country_count:35};
+qCols[76] = {aa_continent:"Europe", bb_country:"portugal", bb_country_count:114};
+qCols[77] = {aa_continent:"North America", bb_country:"puerto rico", bb_country_count:30};
+qCols[78] = {aa_continent:"Europe", bb_country:"romania", bb_country_count:42};
+qCols[79] = {aa_continent:"Europe", bb_country:"russian federation", bb_country_count:5};
+qCols[80] = {aa_continent:"North America", bb_country:"saint kitts and nevis", bb_country_count:1};
+qCols[81] = {aa_continent:"Europe", bb_country:"serbia & montenegro", bb_country_count:9};
+qCols[82] = {aa_continent:"Africa", bb_country:"seychelles", bb_country_count:2};
+qCols[83] = {aa_continent:"Asia", bb_country:"singapore", bb_country_count:15};
+qCols[84] = {aa_continent:"Europe", bb_country:"slovakia", bb_country_count:8};
+qCols[85] = {aa_continent:"Europe", bb_country:"slovenia", bb_country_count:4};
+qCols[86] = {aa_continent:"Africa", bb_country:"south africa", bb_country_count:159};
+qCols[87] = {aa_continent:"Europe", bb_country:"spain", bb_country_count:546};
+qCols[88] = {aa_continent:"Asia", bb_country:"sri lanka", bb_country_count:212};
+qCols[89] = {aa_continent:"Europe", bb_country:"sweden", bb_country_count:2};
+qCols[90] = {aa_continent:"Europe", bb_country:"switzerland", bb_country_count:5};
+qCols[91] = {aa_continent:"Africa", bb_country:"tanzania, united republic of", bb_country_count:1};
+qCols[92] = {aa_continent:"Asia", bb_country:"thailand", bb_country_count:37};
+qCols[93] = {aa_continent:"North America", bb_country:"trinidad and tobago", bb_country_count:7};
+qCols[94] = {aa_continent:"Africa", bb_country:"tunisia", bb_country_count:1};
+qCols[95] = {aa_continent:"Asia", bb_country:"turkey", bb_country_count:116};
+qCols[96] = {aa_continent:"North America", bb_country:"turks and caicos islands", bb_country_count:1};
+qCols[97] = {aa_continent:"Africa", bb_country:"uganda", bb_country_count:1};
+qCols[98] = {aa_continent:"Europe", bb_country:"ukraine", bb_country_count:5};
+qCols[99] = {aa_continent:"Asia", bb_country:"united arab emirates", bb_country_count:16};
+qCols[100] = {aa_continent:"Europe", bb_country:"united kingdom", bb_country_count:1064};
+qCols[101] = {aa_continent:"South America", bb_country:"uruguay", bb_country_count:6};
+qCols[102] = {aa_continent:"Australia", bb_country:"vanuatu", bb_country_count:1};
+qCols[103] = {aa_continent:"South America", bb_country:"venezuela", bb_country_count:2};
+qCols[104] = {aa_continent:"Australia", bb_country:"wallis and futuna", bb_country_count:1};
+qCols[105] = {aa_continent:"Africa", bb_country:"zimbabwe", bb_country_count:5};
+qColsCtr = 106;
+	function qGetColumn(which) {
+		var tmp = [];
+		var qtmp = qColsCtr - 1;
+		for (i=0; i<=qtmp; i++) {
+			tmp[i] = eval("qCols[" + i + "]." + which);
+		}
+		return tmp;
+	}
+	function qGetDistinct(which) {
+		var lasttmp = "";
+		var tmp = [];
+		var ctr = 0;
+		var qtmp = qColsCtr - 1;
+		which.sort();
+		for (i=0; i<=qtmp; i++) {
+			if (which[i] != lasttmp) {
+				tmp[ctr] = which[i];
+				ctr++;
+			}
+			lasttmp = which[i];
+		}
+		return tmp;
+	}
+	function qGetColumnFiltered(which, which2, what) {
+		var tmp = [];
+		var qtmp = qColsCtr - 1;
+		///http://alert(qtmp);
+		for (i=0; i<=qtmp; i++) {
+			///http://alert(eval("qCols[" + i + "]." + which2) + " / " + what + " / " + eval("qCols[" + i + "]." + which));
+			if (eval("qCols[" + i + "]." + which2) == what) {
+				tmp[i] = eval("qCols[" + i + "]." + which);
+			}
+		}
+		return tmp;
+	}
+	function getCount(what) {
+		var qtmp = qColsCtr - 1;
+		for (i=0; i<=qtmp; i++) {
+			if (eval("qCols[" + i + "].aa_continent") == lastchosen1 && eval("qCols[" + i + "].bb_country") == what) {
+				return eval("qCols[" + i + "].bb_country_count");
+			}
+		}
+	}
+</script>
+<table width="645" border="0" cellspacing="2" cellpadding="0" height="115" style="margin-top:5px;margin-bottom: 10px;">
+	<tr>
+		<td class="minicolheaderc">Continent</td>
+		<td class="minicolheaderc">Country</td>
+	</tr>
+	<tr>
+		<td width="20%" align="left" valign="top" class="smlrtxt" style="border: 1px solid #f4e8f0;">
+			<div id="aacol" style="overflow:auto;height:115px;">
+			<a href="##" class="colc2" onclick="setMiniCol('bb', 'aa_continent', '', this);return false;" id="anyaa" style="border:1px solid #9c2f80;"><strong>Any</strong></a>
+			<script>
+				for (ii=0; ii<qGetDistinct(qGetColumn("aa_continent")).length; ii++) {
+					document.writeln("<a href='##' class='colc2' onclick='setMiniCol(\"bb\", \"aa_continent\", \"" + qGetDistinct(qGetColumn("aa_continent"))[ii] + "\", this);return false;'>" + qGetDistinct(qGetColumn("aa_continent"))[ii] + "</a>");
+				}
+			</script>
+			</div>
+		</td>
+		<td width="80%" align="left" valign="top" class="smlrtxt" style="border: 1px solid #f4e8f0;">
+			<div id="bbcol" style="text-transform:capitalize;overflow:auto;height:115px;">
+				&nbsp;
+			</div>
+		</td>
+	</tr>
+</table>
+<script>
+var ifie = "";
+if (isIE) {
+	ifie = " onmouseover='this.style.backgroundColor=\"#ffDDff\";' onmouseout='this.style.backgroundColor=\"#D3CEE8\";'";
+}
+</script>
+<script>
+	function gofilter() {
+		var urlfilter = "";
+		urlfilter = "?country=&aa_continent=" + lastchosen1 + "&bb_country=" + lastchosen2 + "&cc_state=&dd_city=#qlist";
+		///http://
+		document.getElementById("aa_continent").value = lastchosen1;
+		document.getElementById("bb_country").value = lastchosen2;
+	}
+	function isdefined(variable) {
+		return (typeof(window[variable]) == "undefined")?  false: true;
+	}
+	var lastclicked1 = document.getElementById("anyaa");
+	var lastclicked2 = document.getElementById("anyaa");
+	var lastchosen1 = "";
+	var lastchosen2 = "";
+	function setMiniCol(which, which2, what, what2) {
+		///http://alert("which:"+which+" / which2:"+which2+" / what:"+what+" / what2:"+what2);
+		if (which == "bb") {
+			lastchosen1 = what;
+			var tmpbb = "";
+			var tmpbbcount = 0;
+			document.getElementById("bbcol").innerHTML = "";
+			document.getElementById(which + "col").innerHTML = document.getElementById(which + "col").innerHTML = "<a href='##' class='colc2' onclick='setMiniCol(\"cc\", \"bb_country\", \"\", this);return false;' id='anybb' style='border:1px solid #9c2f80;'><strong>Any</strong></a>";
+			var ctrtmp = qGetDistinct(qGetColumnFiltered("bb_country",which2,what)).length - 1;
+			///http://alert(qGetColumnFiltered("bb_country",which2,what));
+			for (iii=0; iii<ctrtmp; iii++) {
+				tmpbb = qGetDistinct(qGetColumnFiltered("bb_country",which2,what))[iii];
+				tmpbbcount = getCount(tmpbb);
+				///http://document.getelementbyid(which + "col").innerHTML = document.getElementById(which + "col").innerHTML + "<a href='##' class='colc2' onclick='setMiniCol(\"cc\", \"bb_country\", \"" + tmpbb + "\", this);return false;'>" + tmpbb + " (" + tmpbbcount + ")</a>";
+				document.getElementById(which + "col").innerHTML = document.getElementById(which + "col").innerHTML + "<input type=button class='colcbtn2' value='" + tmpbb + " (" + tmpbbcount + ")' onclick='setMiniCol(\"cc\", \"bb_country\", \"" + tmpbb + "\", this);return false;'" + ifie +">";
+			}
+			lastclicked1.style.border = "1px solid #d3cee8";
+			what2.style.border = "1px solid #9c2f80";
+			lastclicked1 = what2;
+			lastchosen2 = "";
+			lastclicked2 = document.getElementById("anybb");
+		}
+		if (which == "cc") {
+			lastchosen2 = what;
+			lastclicked2.style.border = "1px solid #d3cee8";
+			what2.style.border = "1px solid #9c2f80";
+			lastclicked2 = what2;
+			gofilter();
+		}
+		else {
+			document.getElementById(which + "col").style.height = "99px";
+		}
+		///http://alert( lastchosen1 +" / "+ lastchosen2 +" / "+ lastchosen3 +" / "+ lastchosen4);
+		what2.blur();
+	}
+</script>	
+<div align="center">
+<form action="../ownerdirect-sub/index_cfm" name="frm" id="frm" style="margin:0;padding:0;">
+<table border="0" cellspacing="5" cellpadding="0" width="600">
+<!-- START COMMENT  END COMMENT -->
+<tr>
+<td colspan="4" align="center" valign="top">Property Type: 
+<select name="v_catid" id="v_catid" style="width:150px;">
+	<option value="1">Residential</option><option value="3">Land/Lot</option><option value="2">Commercial</option>
+</select>
+<br/><br/>
+</td>
+</tr>
+<tr>
+<td colspan="4" align="center" valign="top">Lease or Sale: 
+<select name="v_leasesale" id="v_catid" style="width:150px;">
+<option value="">Both</option>
+<option value="Lease">Lease</option>
+<option value="Sale">Sale</option>
+</select>
+<br/><br/>
+</td>
+</tr>
+<tr>
+<td align="right" valign="top">
+	Minimum Price:
+</td><td align="left" valign="top">
+<select name="v_pricemin" id="v_pricemin" style="width:150px;">
+		<option value="0" selected>-Any-</option>
+		<option value="0">$           0.00</option>
+		<option value="100000">$      100,000.00</option>
+		<option value="200000">$      200,000.00</option>
+		<option value="300000">$      300,000.00</option>
+		<option value="400000">$      400,000.00</option>
+		<option value="500000">$      500,000.00</option>
+		<option value="600000">$      600,000.00</option>
+		<option value="700000">$      700,000.00</option>
+		<option value="800000">$      800,000.00</option>
+		<option value="900000">$      900,000.00</option>
+		<option value="1000000">$     1,000,000.00</option>
+		<option value="1100000">$     1,100,000.00</option>
+		<option value="1200000">$     1,200,000.00</option>
+		<option value="1300000">$     1,300,000.00</option>
+		<option value="1400000">$     1,400,000.00</option>
+		<option value="1500000">$     1,500,000.00</option>
+		<option value="1600000">$     1,600,000.00</option>
+		<option value="1700000">$     1,700,000.00</option>
+		<option value="1800000">$     1,800,000.00</option>
+		<option value="1900000">$     1,900,000.00</option>
+		<option value="2000000">$     2,000,000.00</option>
+		<option value="2100000">$     2,100,000.00</option>
+		<option value="2200000">$     2,200,000.00</option>
+		<option value="2300000">$     2,300,000.00</option>
+		<option value="2400000">$     2,400,000.00</option>
+		<option value="2500000">$     2,500,000.00</option>
+		<option value="2600000">$     2,600,000.00</option>
+		<option value="2700000">$     2,700,000.00</option>
+		<option value="2800000">$     2,800,000.00</option>
+		<option value="2900000">$     2,900,000.00</option>
+		<option value="3000000">$     3,000,000.00</option>
+		<option value="3100000">$     3,100,000.00</option>
+		<option value="3200000">$     3,200,000.00</option>
+		<option value="3300000">$     3,300,000.00</option>
+		<option value="3400000">$     3,400,000.00</option>
+		<option value="3500000">$     3,500,000.00</option>
+		<option value="3600000">$     3,600,000.00</option>
+		<option value="3700000">$     3,700,000.00</option>
+		<option value="3800000">$     3,800,000.00</option>
+		<option value="3900000">$     3,900,000.00</option>
+		<option value="4000000">$     4,000,000.00</option>
+		<option value="4100000">$     4,100,000.00</option>
+		<option value="4200000">$     4,200,000.00</option>
+		<option value="4300000">$     4,300,000.00</option>
+		<option value="4400000">$     4,400,000.00</option>
+		<option value="4500000">$     4,500,000.00</option>
+		<option value="4600000">$     4,600,000.00</option>
+		<option value="4700000">$     4,700,000.00</option>
+		<option value="4800000">$     4,800,000.00</option>
+		<option value="4900000">$     4,900,000.00</option>
+		<option value="5000000">$     5,000,000.00</option>
+		<option value="5100000">$     5,100,000.00</option>
+		<option value="5200000">$     5,200,000.00</option>
+		<option value="5300000">$     5,300,000.00</option>
+		<option value="5400000">$     5,400,000.00</option>
+		<option value="5500000">$     5,500,000.00</option>
+		<option value="5600000">$     5,600,000.00</option>
+		<option value="5700000">$     5,700,000.00</option>
+		<option value="5800000">$     5,800,000.00</option>
+		<option value="5900000">$     5,900,000.00</option>
+		<option value="6000000">$     6,000,000.00</option>
+		<option value="6100000">$     6,100,000.00</option>
+		<option value="6200000">$     6,200,000.00</option>
+		<option value="6300000">$     6,300,000.00</option>
+		<option value="6400000">$     6,400,000.00</option>
+		<option value="6500000">$     6,500,000.00</option>
+		<option value="6600000">$     6,600,000.00</option>
+		<option value="6700000">$     6,700,000.00</option>
+		<option value="6800000">$     6,800,000.00</option>
+		<option value="6900000">$     6,900,000.00</option>
+		<option value="7000000">$     7,000,000.00</option>
+		<option value="7100000">$     7,100,000.00</option>
+		<option value="7200000">$     7,200,000.00</option>
+		<option value="7300000">$     7,300,000.00</option>
+		<option value="7400000">$     7,400,000.00</option>
+		<option value="7500000">$     7,500,000.00</option>
+		<option value="7600000">$     7,600,000.00</option>
+		<option value="7700000">$     7,700,000.00</option>
+		<option value="7800000">$     7,800,000.00</option>
+		<option value="7900000">$     7,900,000.00</option>
+		<option value="8000000">$     8,000,000.00</option>
+		<option value="8100000">$     8,100,000.00</option>
+		<option value="8200000">$     8,200,000.00</option>
+		<option value="8300000">$     8,300,000.00</option>
+		<option value="8400000">$     8,400,000.00</option>
+		<option value="8500000">$     8,500,000.00</option>
+		<option value="8600000">$     8,600,000.00</option>
+		<option value="8700000">$     8,700,000.00</option>
+		<option value="8800000">$     8,800,000.00</option>
+		<option value="8900000">$     8,900,000.00</option>
+		<option value="9000000">$     9,000,000.00</option>
+		<option value="9100000">$     9,100,000.00</option>
+		<option value="9200000">$     9,200,000.00</option>
+		<option value="9300000">$     9,300,000.00</option>
+		<option value="9400000">$     9,400,000.00</option>
+		<option value="9500000">$     9,500,000.00</option>
+		<option value="9600000">$     9,600,000.00</option>
+		<option value="9700000">$     9,700,000.00</option>
+		<option value="9800000">$     9,800,000.00</option>
+		<option value="9900000">$     9,900,000.00</option>
+		<option value="10000000">$    10,000,000.00</option>
+		<option value="10100000">$    10,100,000.00</option>
+		<option value="10200000">$    10,200,000.00</option>
+		<option value="10300000">$    10,300,000.00</option>
+		<option value="10400000">$    10,400,000.00</option>
+		<option value="10500000">$    10,500,000.00</option>
+		<option value="10600000">$    10,600,000.00</option>
+		<option value="10700000">$    10,700,000.00</option>
+		<option value="10800000">$    10,800,000.00</option>
+		<option value="10900000">$    10,900,000.00</option>
+		<option value="11000000">$    11,000,000.00</option>
+		<option value="11100000">$    11,100,000.00</option>
+		<option value="11200000">$    11,200,000.00</option>
+		<option value="11300000">$    11,300,000.00</option>
+		<option value="11400000">$    11,400,000.00</option>
+		<option value="11500000">$    11,500,000.00</option>
+		<option value="11600000">$    11,600,000.00</option>
+		<option value="11700000">$    11,700,000.00</option>
+		<option value="11800000">$    11,800,000.00</option>
+		<option value="11900000">$    11,900,000.00</option>
+		<option value="12000000">$    12,000,000.00</option>
+		<option value="12100000">$    12,100,000.00</option>
+		<option value="12200000">$    12,200,000.00</option>
+		<option value="12300000">$    12,300,000.00</option>
+		<option value="12400000">$    12,400,000.00</option>
+		<option value="12500000">$    12,500,000.00</option>
+		<option value="12600000">$    12,600,000.00</option>
+		<option value="12700000">$    12,700,000.00</option>
+		<option value="12800000">$    12,800,000.00</option>
+		<option value="12900000">$    12,900,000.00</option>
+		<option value="13000000">$    13,000,000.00</option>
+		<option value="13100000">$    13,100,000.00</option>
+		<option value="13200000">$    13,200,000.00</option>
+		<option value="13300000">$    13,300,000.00</option>
+		<option value="13400000">$    13,400,000.00</option>
+		<option value="13500000">$    13,500,000.00</option>
+		<option value="13600000">$    13,600,000.00</option>
+		<option value="13700000">$    13,700,000.00</option>
+		<option value="13800000">$    13,800,000.00</option>
+		<option value="13900000">$    13,900,000.00</option>
+		<option value="14000000">$    14,000,000.00</option>
+		<option value="14100000">$    14,100,000.00</option>
+		<option value="14200000">$    14,200,000.00</option>
+		<option value="14300000">$    14,300,000.00</option>
+		<option value="14400000">$    14,400,000.00</option>
+		<option value="14500000">$    14,500,000.00</option>
+		<option value="14600000">$    14,600,000.00</option>
+		<option value="14700000">$    14,700,000.00</option>
+		<option value="14800000">$    14,800,000.00</option>
+		<option value="14900000">$    14,900,000.00</option>
+		<option value="15000000">$    15,000,000.00</option>
+		<option value="15100000">$    15,100,000.00</option>
+		<option value="15200000">$    15,200,000.00</option>
+		<option value="15300000">$    15,300,000.00</option>
+		<option value="15400000">$    15,400,000.00</option>
+		<option value="15500000">$    15,500,000.00</option>
+		<option value="15600000">$    15,600,000.00</option>
+		<option value="15700000">$    15,700,000.00</option>
+		<option value="15800000">$    15,800,000.00</option>
+		<option value="15900000">$    15,900,000.00</option>
+		<option value="16000000">$    16,000,000.00</option>
+		<option value="16100000">$    16,100,000.00</option>
+		<option value="16200000">$    16,200,000.00</option>
+		<option value="16300000">$    16,300,000.00</option>
+		<option value="16400000">$    16,400,000.00</option>
+		<option value="16500000">$    16,500,000.00</option>
+		<option value="16600000">$    16,600,000.00</option>
+		<option value="16700000">$    16,700,000.00</option>
+		<option value="16800000">$    16,800,000.00</option>
+		<option value="16900000">$    16,900,000.00</option>
+		<option value="17000000">$    17,000,000.00</option>
+		<option value="17100000">$    17,100,000.00</option>
+		<option value="17200000">$    17,200,000.00</option>
+		<option value="17300000">$    17,300,000.00</option>
+		<option value="17400000">$    17,400,000.00</option>
+		<option value="17500000">$    17,500,000.00</option>
+		<option value="17600000">$    17,600,000.00</option>
+		<option value="17700000">$    17,700,000.00</option>
+		<option value="17800000">$    17,800,000.00</option>
+		<option value="17900000">$    17,900,000.00</option>
+		<option value="18000000">$    18,000,000.00</option>
+		<option value="18100000">$    18,100,000.00</option>
+		<option value="18200000">$    18,200,000.00</option>
+		<option value="18300000">$    18,300,000.00</option>
+		<option value="18400000">$    18,400,000.00</option>
+		<option value="18500000">$    18,500,000.00</option>
+		<option value="18600000">$    18,600,000.00</option>
+		<option value="18700000">$    18,700,000.00</option>
+		<option value="18800000">$    18,800,000.00</option>
+		<option value="18900000">$    18,900,000.00</option>
+		<option value="19000000">$    19,000,000.00</option>
+		<option value="19100000">$    19,100,000.00</option>
+		<option value="19200000">$    19,200,000.00</option>
+		<option value="19300000">$    19,300,000.00</option>
+		<option value="19400000">$    19,400,000.00</option>
+		<option value="19500000">$    19,500,000.00</option>
+		<option value="19600000">$    19,600,000.00</option>
+		<option value="19700000">$    19,700,000.00</option>
+		<option value="19800000">$    19,800,000.00</option>
+		<option value="19900000">$    19,900,000.00</option>
+		<option value="20000000">$    20,000,000.00</option>
+		<option value="20100000">$    20,100,000.00</option>
+		<option value="20200000">$    20,200,000.00</option>
+		<option value="20300000">$    20,300,000.00</option>
+		<option value="20400000">$    20,400,000.00</option>
+		<option value="20500000">$    20,500,000.00</option>
+		<option value="20600000">$    20,600,000.00</option>
+		<option value="20700000">$    20,700,000.00</option>
+		<option value="20800000">$    20,800,000.00</option>
+		<option value="20900000">$    20,900,000.00</option>
+		<option value="21000000">$    21,000,000.00</option>
+		<option value="21100000">$    21,100,000.00</option>
+		<option value="21200000">$    21,200,000.00</option>
+		<option value="21300000">$    21,300,000.00</option>
+		<option value="21400000">$    21,400,000.00</option>
+		<option value="21500000">$    21,500,000.00</option>
+		<option value="21600000">$    21,600,000.00</option>
+		<option value="21700000">$    21,700,000.00</option>
+		<option value="21800000">$    21,800,000.00</option>
+		<option value="21900000">$    21,900,000.00</option>
+		<option value="22000000">$    22,000,000.00</option>
+		<option value="22100000">$    22,100,000.00</option>
+		<option value="22200000">$    22,200,000.00</option>
+		<option value="22300000">$    22,300,000.00</option>
+		<option value="22400000">$    22,400,000.00</option>
+		<option value="22500000">$    22,500,000.00</option>
+		<option value="22600000">$    22,600,000.00</option>
+		<option value="22700000">$    22,700,000.00</option>
+		<option value="22800000">$    22,800,000.00</option>
+		<option value="22900000">$    22,900,000.00</option>
+		<option value="23000000">$    23,000,000.00</option>
+		<option value="23100000">$    23,100,000.00</option>
+		<option value="23200000">$    23,200,000.00</option>
+		<option value="23300000">$    23,300,000.00</option>
+		<option value="23400000">$    23,400,000.00</option>
+		<option value="23500000">$    23,500,000.00</option>
+		<option value="23600000">$    23,600,000.00</option>
+		<option value="23700000">$    23,700,000.00</option>
+		<option value="23800000">$    23,800,000.00</option>
+		<option value="23900000">$    23,900,000.00</option>
+		<option value="24000000">$    24,000,000.00</option>
+		<option value="24100000">$    24,100,000.00</option>
+		<option value="24200000">$    24,200,000.00</option>
+		<option value="24300000">$    24,300,000.00</option>
+		<option value="24400000">$    24,400,000.00</option>
+		<option value="24500000">$    24,500,000.00</option>
+		<option value="24600000">$    24,600,000.00</option>
+		<option value="24700000">$    24,700,000.00</option>
+		<option value="24800000">$    24,800,000.00</option>
+		<option value="24900000">$    24,900,000.00</option>
+		<option value="25000000">$    25,000,000.00</option>
+		<option value="25100000">$    25,100,000.00</option>
+		<option value="25200000">$    25,200,000.00</option>
+		<option value="25300000">$    25,300,000.00</option>
+		<option value="25400000">$    25,400,000.00</option>
+		<option value="25500000">$    25,500,000.00</option>
+		<option value="25600000">$    25,600,000.00</option>
+		<option value="25700000">$    25,700,000.00</option>
+		<option value="25800000">$    25,800,000.00</option>
+		<option value="25900000">$    25,900,000.00</option>
+		<option value="26000000">$    26,000,000.00</option>
+		<option value="26100000">$    26,100,000.00</option>
+		<option value="26200000">$    26,200,000.00</option>
+		<option value="26300000">$    26,300,000.00</option>
+		<option value="26400000">$    26,400,000.00</option>
+		<option value="26500000">$    26,500,000.00</option>
+		<option value="26600000">$    26,600,000.00</option>
+		<option value="26700000">$    26,700,000.00</option>
+		<option value="26800000">$    26,800,000.00</option>
+		<option value="26900000">$    26,900,000.00</option>
+		<option value="27000000">$    27,000,000.00</option>
+		<option value="27100000">$    27,100,000.00</option>
+		<option value="27200000">$    27,200,000.00</option>
+		<option value="27300000">$    27,300,000.00</option>
+		<option value="27400000">$    27,400,000.00</option>
+		<option value="27500000">$    27,500,000.00</option>
+		<option value="27600000">$    27,600,000.00</option>
+		<option value="27700000">$    27,700,000.00</option>
+		<option value="27800000">$    27,800,000.00</option>
+		<option value="27900000">$    27,900,000.00</option>
+		<option value="28000000">$    28,000,000.00</option>
+		<option value="28100000">$    28,100,000.00</option>
+		<option value="28200000">$    28,200,000.00</option>
+		<option value="28300000">$    28,300,000.00</option>
+		<option value="28400000">$    28,400,000.00</option>
+		<option value="28500000">$    28,500,000.00</option>
+		<option value="28600000">$    28,600,000.00</option>
+		<option value="28700000">$    28,700,000.00</option>
+		<option value="28800000">$    28,800,000.00</option>
+		<option value="28900000">$    28,900,000.00</option>
+		<option value="29000000">$    29,000,000.00</option>
+		<option value="29100000">$    29,100,000.00</option>
+		<option value="29200000">$    29,200,000.00</option>
+		<option value="29300000">$    29,300,000.00</option>
+		<option value="29400000">$    29,400,000.00</option>
+		<option value="29500000">$    29,500,000.00</option>
+		<option value="29600000">$    29,600,000.00</option>
+		<option value="29700000">$    29,700,000.00</option>
+		<option value="29800000">$    29,800,000.00</option>
+		<option value="29900000">$    29,900,000.00</option>
+		<option value="30000000">$    30,000,000.00</option>
+	</select>
+</td>
+<td align="right" rowspan="2">
+	Views:
+</td>
+<td align="left" valign="top" rowspan="2">
+<select name="v_views" id="v_views" multiple size="5" style="width:150px;">
+	<option value="" selected>-All-</option>
+	<option value="Bay">Bay</option><option value="City">City</option><option value="Greenbelt">Greenbelt</option><option value="Hill/Peak/Mnt">Hill/Peak/Mnt</option><option value="Lake">Lake</option><option value="Marina">Marina</option><option value="None">None</option><option value="Ocean">Ocean</option><option value="Panoramic">Panoramic</option><option value="River/Creek/Str">River/Creek/Str</option><option value="Valley">Valley</option><option value="Wooded">Wooded</option>
+</select>
+</td>
+</tr>
+<tr>
+<td valign="top" width="80" align="right">Maximum Price:</td>
+<td valign="top" width="150">
+<select name="v_pricemax" id="v_pricemax" style="width:150px;">
+		<option value="999999999" selected>-Any-</option>
+		<option value="0">$           0.00</option>
+		<option value="100000">$      100,000.00</option>
+		<option value="200000">$      200,000.00</option>
+		<option value="300000">$      300,000.00</option>
+		<option value="400000">$      400,000.00</option>
+		<option value="500000">$      500,000.00</option>
+		<option value="600000">$      600,000.00</option>
+		<option value="700000">$      700,000.00</option>
+		<option value="800000">$      800,000.00</option>
+		<option value="900000">$      900,000.00</option>
+		<option value="1000000">$     1,000,000.00</option>
+		<option value="1100000">$     1,100,000.00</option>
+		<option value="1200000">$     1,200,000.00</option>
+		<option value="1300000">$     1,300,000.00</option>
+		<option value="1400000">$     1,400,000.00</option>
+		<option value="1500000">$     1,500,000.00</option>
+		<option value="1600000">$     1,600,000.00</option>
+		<option value="1700000">$     1,700,000.00</option>
+		<option value="1800000">$     1,800,000.00</option>
+		<option value="1900000">$     1,900,000.00</option>
+		<option value="2000000">$     2,000,000.00</option>
+		<option value="2100000">$     2,100,000.00</option>
+		<option value="2200000">$     2,200,000.00</option>
+		<option value="2300000">$     2,300,000.00</option>
+		<option value="2400000">$     2,400,000.00</option>
+		<option value="2500000">$     2,500,000.00</option>
+		<option value="2600000">$     2,600,000.00</option>
+		<option value="2700000">$     2,700,000.00</option>
+		<option value="2800000">$     2,800,000.00</option>
+		<option value="2900000">$     2,900,000.00</option>
+		<option value="3000000">$     3,000,000.00</option>
+		<option value="3100000">$     3,100,000.00</option>
+		<option value="3200000">$     3,200,000.00</option>
+		<option value="3300000">$     3,300,000.00</option>
+		<option value="3400000">$     3,400,000.00</option>
+		<option value="3500000">$     3,500,000.00</option>
+		<option value="3600000">$     3,600,000.00</option>
+		<option value="3700000">$     3,700,000.00</option>
+		<option value="3800000">$     3,800,000.00</option>
+		<option value="3900000">$     3,900,000.00</option>
+		<option value="4000000">$     4,000,000.00</option>
+		<option value="4100000">$     4,100,000.00</option>
+		<option value="4200000">$     4,200,000.00</option>
+		<option value="4300000">$     4,300,000.00</option>
+		<option value="4400000">$     4,400,000.00</option>
+		<option value="4500000">$     4,500,000.00</option>
+		<option value="4600000">$     4,600,000.00</option>
+		<option value="4700000">$     4,700,000.00</option>
+		<option value="4800000">$     4,800,000.00</option>
+		<option value="4900000">$     4,900,000.00</option>
+		<option value="5000000">$     5,000,000.00</option>
+		<option value="5100000">$     5,100,000.00</option>
+		<option value="5200000">$     5,200,000.00</option>
+		<option value="5300000">$     5,300,000.00</option>
+		<option value="5400000">$     5,400,000.00</option>
+		<option value="5500000">$     5,500,000.00</option>
+		<option value="5600000">$     5,600,000.00</option>
+		<option value="5700000">$     5,700,000.00</option>
+		<option value="5800000">$     5,800,000.00</option>
+		<option value="5900000">$     5,900,000.00</option>
+		<option value="6000000">$     6,000,000.00</option>
+		<option value="6100000">$     6,100,000.00</option>
+		<option value="6200000">$     6,200,000.00</option>
+		<option value="6300000">$     6,300,000.00</option>
+		<option value="6400000">$     6,400,000.00</option>
+		<option value="6500000">$     6,500,000.00</option>
+		<option value="6600000">$     6,600,000.00</option>
+		<option value="6700000">$     6,700,000.00</option>
+		<option value="6800000">$     6,800,000.00</option>
+		<option value="6900000">$     6,900,000.00</option>
+		<option value="7000000">$     7,000,000.00</option>
+		<option value="7100000">$     7,100,000.00</option>
+		<option value="7200000">$     7,200,000.00</option>
+		<option value="7300000">$     7,300,000.00</option>
+		<option value="7400000">$     7,400,000.00</option>
+		<option value="7500000">$     7,500,000.00</option>
+		<option value="7600000">$     7,600,000.00</option>
+		<option value="7700000">$     7,700,000.00</option>
+		<option value="7800000">$     7,800,000.00</option>
+		<option value="7900000">$     7,900,000.00</option>
+		<option value="8000000">$     8,000,000.00</option>
+		<option value="8100000">$     8,100,000.00</option>
+		<option value="8200000">$     8,200,000.00</option>
+		<option value="8300000">$     8,300,000.00</option>
+		<option value="8400000">$     8,400,000.00</option>
+		<option value="8500000">$     8,500,000.00</option>
+		<option value="8600000">$     8,600,000.00</option>
+		<option value="8700000">$     8,700,000.00</option>
+		<option value="8800000">$     8,800,000.00</option>
+		<option value="8900000">$     8,900,000.00</option>
+		<option value="9000000">$     9,000,000.00</option>
+		<option value="9100000">$     9,100,000.00</option>
+		<option value="9200000">$     9,200,000.00</option>
+		<option value="9300000">$     9,300,000.00</option>
+		<option value="9400000">$     9,400,000.00</option>
+		<option value="9500000">$     9,500,000.00</option>
+		<option value="9600000">$     9,600,000.00</option>
+		<option value="9700000">$     9,700,000.00</option>
+		<option value="9800000">$     9,800,000.00</option>
+		<option value="9900000">$     9,900,000.00</option>
+		<option value="10000000">$    10,000,000.00</option>
+		<option value="10100000">$    10,100,000.00</option>
+		<option value="10200000">$    10,200,000.00</option>
+		<option value="10300000">$    10,300,000.00</option>
+		<option value="10400000">$    10,400,000.00</option>
+		<option value="10500000">$    10,500,000.00</option>
+		<option value="10600000">$    10,600,000.00</option>
+		<option value="10700000">$    10,700,000.00</option>
+		<option value="10800000">$    10,800,000.00</option>
+		<option value="10900000">$    10,900,000.00</option>
+		<option value="11000000">$    11,000,000.00</option>
+		<option value="11100000">$    11,100,000.00</option>
+		<option value="11200000">$    11,200,000.00</option>
+		<option value="11300000">$    11,300,000.00</option>
+		<option value="11400000">$    11,400,000.00</option>
+		<option value="11500000">$    11,500,000.00</option>
+		<option value="11600000">$    11,600,000.00</option>
+		<option value="11700000">$    11,700,000.00</option>
+		<option value="11800000">$    11,800,000.00</option>
+		<option value="11900000">$    11,900,000.00</option>
+		<option value="12000000">$    12,000,000.00</option>
+		<option value="12100000">$    12,100,000.00</option>
+		<option value="12200000">$    12,200,000.00</option>
+		<option value="12300000">$    12,300,000.00</option>
+		<option value="12400000">$    12,400,000.00</option>
+		<option value="12500000">$    12,500,000.00</option>
+		<option value="12600000">$    12,600,000.00</option>
+		<option value="12700000">$    12,700,000.00</option>
+		<option value="12800000">$    12,800,000.00</option>
+		<option value="12900000">$    12,900,000.00</option>
+		<option value="13000000">$    13,000,000.00</option>
+		<option value="13100000">$    13,100,000.00</option>
+		<option value="13200000">$    13,200,000.00</option>
+		<option value="13300000">$    13,300,000.00</option>
+		<option value="13400000">$    13,400,000.00</option>
+		<option value="13500000">$    13,500,000.00</option>
+		<option value="13600000">$    13,600,000.00</option>
+		<option value="13700000">$    13,700,000.00</option>
+		<option value="13800000">$    13,800,000.00</option>
+		<option value="13900000">$    13,900,000.00</option>
+		<option value="14000000">$    14,000,000.00</option>
+		<option value="14100000">$    14,100,000.00</option>
+		<option value="14200000">$    14,200,000.00</option>
+		<option value="14300000">$    14,300,000.00</option>
+		<option value="14400000">$    14,400,000.00</option>
+		<option value="14500000">$    14,500,000.00</option>
+		<option value="14600000">$    14,600,000.00</option>
+		<option value="14700000">$    14,700,000.00</option>
+		<option value="14800000">$    14,800,000.00</option>
+		<option value="14900000">$    14,900,000.00</option>
+		<option value="15000000">$    15,000,000.00</option>
+		<option value="15100000">$    15,100,000.00</option>
+		<option value="15200000">$    15,200,000.00</option>
+		<option value="15300000">$    15,300,000.00</option>
+		<option value="15400000">$    15,400,000.00</option>
+		<option value="15500000">$    15,500,000.00</option>
+		<option value="15600000">$    15,600,000.00</option>
+		<option value="15700000">$    15,700,000.00</option>
+		<option value="15800000">$    15,800,000.00</option>
+		<option value="15900000">$    15,900,000.00</option>
+		<option value="16000000">$    16,000,000.00</option>
+		<option value="16100000">$    16,100,000.00</option>
+		<option value="16200000">$    16,200,000.00</option>
+		<option value="16300000">$    16,300,000.00</option>
+		<option value="16400000">$    16,400,000.00</option>
+		<option value="16500000">$    16,500,000.00</option>
+		<option value="16600000">$    16,600,000.00</option>
+		<option value="16700000">$    16,700,000.00</option>
+		<option value="16800000">$    16,800,000.00</option>
+		<option value="16900000">$    16,900,000.00</option>
+		<option value="17000000">$    17,000,000.00</option>
+		<option value="17100000">$    17,100,000.00</option>
+		<option value="17200000">$    17,200,000.00</option>
+		<option value="17300000">$    17,300,000.00</option>
+		<option value="17400000">$    17,400,000.00</option>
+		<option value="17500000">$    17,500,000.00</option>
+		<option value="17600000">$    17,600,000.00</option>
+		<option value="17700000">$    17,700,000.00</option>
+		<option value="17800000">$    17,800,000.00</option>
+		<option value="17900000">$    17,900,000.00</option>
+		<option value="18000000">$    18,000,000.00</option>
+		<option value="18100000">$    18,100,000.00</option>
+		<option value="18200000">$    18,200,000.00</option>
+		<option value="18300000">$    18,300,000.00</option>
+		<option value="18400000">$    18,400,000.00</option>
+		<option value="18500000">$    18,500,000.00</option>
+		<option value="18600000">$    18,600,000.00</option>
+		<option value="18700000">$    18,700,000.00</option>
+		<option value="18800000">$    18,800,000.00</option>
+		<option value="18900000">$    18,900,000.00</option>
+		<option value="19000000">$    19,000,000.00</option>
+		<option value="19100000">$    19,100,000.00</option>
+		<option value="19200000">$    19,200,000.00</option>
+		<option value="19300000">$    19,300,000.00</option>
+		<option value="19400000">$    19,400,000.00</option>
+		<option value="19500000">$    19,500,000.00</option>
+		<option value="19600000">$    19,600,000.00</option>
+		<option value="19700000">$    19,700,000.00</option>
+		<option value="19800000">$    19,800,000.00</option>
+		<option value="19900000">$    19,900,000.00</option>
+		<option value="20000000">$    20,000,000.00</option>
+		<option value="20100000">$    20,100,000.00</option>
+		<option value="20200000">$    20,200,000.00</option>
+		<option value="20300000">$    20,300,000.00</option>
+		<option value="20400000">$    20,400,000.00</option>
+		<option value="20500000">$    20,500,000.00</option>
+		<option value="20600000">$    20,600,000.00</option>
+		<option value="20700000">$    20,700,000.00</option>
+		<option value="20800000">$    20,800,000.00</option>
+		<option value="20900000">$    20,900,000.00</option>
+		<option value="21000000">$    21,000,000.00</option>
+		<option value="21100000">$    21,100,000.00</option>
+		<option value="21200000">$    21,200,000.00</option>
+		<option value="21300000">$    21,300,000.00</option>
+		<option value="21400000">$    21,400,000.00</option>
+		<option value="21500000">$    21,500,000.00</option>
+		<option value="21600000">$    21,600,000.00</option>
+		<option value="21700000">$    21,700,000.00</option>
+		<option value="21800000">$    21,800,000.00</option>
+		<option value="21900000">$    21,900,000.00</option>
+		<option value="22000000">$    22,000,000.00</option>
+		<option value="22100000">$    22,100,000.00</option>
+		<option value="22200000">$    22,200,000.00</option>
+		<option value="22300000">$    22,300,000.00</option>
+		<option value="22400000">$    22,400,000.00</option>
+		<option value="22500000">$    22,500,000.00</option>
+		<option value="22600000">$    22,600,000.00</option>
+		<option value="22700000">$    22,700,000.00</option>
+		<option value="22800000">$    22,800,000.00</option>
+		<option value="22900000">$    22,900,000.00</option>
+		<option value="23000000">$    23,000,000.00</option>
+		<option value="23100000">$    23,100,000.00</option>
+		<option value="23200000">$    23,200,000.00</option>
+		<option value="23300000">$    23,300,000.00</option>
+		<option value="23400000">$    23,400,000.00</option>
+		<option value="23500000">$    23,500,000.00</option>
+		<option value="23600000">$    23,600,000.00</option>
+		<option value="23700000">$    23,700,000.00</option>
+		<option value="23800000">$    23,800,000.00</option>
+		<option value="23900000">$    23,900,000.00</option>
+		<option value="24000000">$    24,000,000.00</option>
+		<option value="24100000">$    24,100,000.00</option>
+		<option value="24200000">$    24,200,000.00</option>
+		<option value="24300000">$    24,300,000.00</option>
+		<option value="24400000">$    24,400,000.00</option>
+		<option value="24500000">$    24,500,000.00</option>
+		<option value="24600000">$    24,600,000.00</option>
+		<option value="24700000">$    24,700,000.00</option>
+		<option value="24800000">$    24,800,000.00</option>
+		<option value="24900000">$    24,900,000.00</option>
+		<option value="25000000">$    25,000,000.00</option>
+		<option value="25100000">$    25,100,000.00</option>
+		<option value="25200000">$    25,200,000.00</option>
+		<option value="25300000">$    25,300,000.00</option>
+		<option value="25400000">$    25,400,000.00</option>
+		<option value="25500000">$    25,500,000.00</option>
+		<option value="25600000">$    25,600,000.00</option>
+		<option value="25700000">$    25,700,000.00</option>
+		<option value="25800000">$    25,800,000.00</option>
+		<option value="25900000">$    25,900,000.00</option>
+		<option value="26000000">$    26,000,000.00</option>
+		<option value="26100000">$    26,100,000.00</option>
+		<option value="26200000">$    26,200,000.00</option>
+		<option value="26300000">$    26,300,000.00</option>
+		<option value="26400000">$    26,400,000.00</option>
+		<option value="26500000">$    26,500,000.00</option>
+		<option value="26600000">$    26,600,000.00</option>
+		<option value="26700000">$    26,700,000.00</option>
+		<option value="26800000">$    26,800,000.00</option>
+		<option value="26900000">$    26,900,000.00</option>
+		<option value="27000000">$    27,000,000.00</option>
+		<option value="27100000">$    27,100,000.00</option>
+		<option value="27200000">$    27,200,000.00</option>
+		<option value="27300000">$    27,300,000.00</option>
+		<option value="27400000">$    27,400,000.00</option>
+		<option value="27500000">$    27,500,000.00</option>
+		<option value="27600000">$    27,600,000.00</option>
+		<option value="27700000">$    27,700,000.00</option>
+		<option value="27800000">$    27,800,000.00</option>
+		<option value="27900000">$    27,900,000.00</option>
+		<option value="28000000">$    28,000,000.00</option>
+		<option value="28100000">$    28,100,000.00</option>
+		<option value="28200000">$    28,200,000.00</option>
+		<option value="28300000">$    28,300,000.00</option>
+		<option value="28400000">$    28,400,000.00</option>
+		<option value="28500000">$    28,500,000.00</option>
+		<option value="28600000">$    28,600,000.00</option>
+		<option value="28700000">$    28,700,000.00</option>
+		<option value="28800000">$    28,800,000.00</option>
+		<option value="28900000">$    28,900,000.00</option>
+		<option value="29000000">$    29,000,000.00</option>
+		<option value="29100000">$    29,100,000.00</option>
+		<option value="29200000">$    29,200,000.00</option>
+		<option value="29300000">$    29,300,000.00</option>
+		<option value="29400000">$    29,400,000.00</option>
+		<option value="29500000">$    29,500,000.00</option>
+		<option value="29600000">$    29,600,000.00</option>
+		<option value="29700000">$    29,700,000.00</option>
+		<option value="29800000">$    29,800,000.00</option>
+		<option value="29900000">$    29,900,000.00</option>
+		<option value="30000000">$    30,000,000.00</option>
+	</select>
+</td>
+</tr>
+<tr>
+<td valign="top" width="80" align="right">Sq. Ft.:</td>
+<td valign="top" width="150"><select name="v_sqft" id="v_sqft" style="width:150px;">
+	<option value="" selected>-Any-</option>
+	<option value="500">500+</option><option value="600">600+</option><option value="700">700+</option><option value="800">800+</option><option value="900">900+</option><option value="1000">1000+</option><option value="1100">1100+</option><option value="1200">1200+</option><option value="1300">1300+</option><option value="1400">1400+</option><option value="1500">1500+</option><option value="1600">1600+</option><option value="1700">1700+</option><option value="1800">1800+</option><option value="1900">1900+</option><option value="2000">2000+</option>
+	<option value="2500">2500+</option><option value="3000">3000+</option><option value="3500">3500+</option><option value="4000">4000+</option><option value="4500">4500+</option><option value="5000">5000+</option><option value="5500">5500+</option>
+	<option value="6000">6000+</option><option value="7000">7000+</option><option value="8000">8000+</option><option value="9000">9000+</option><option value="10000">10000+</option>
+	<option value="10000">10000+</option><option value="15000">15000+</option><option value="20000">20000+</option><option value="25000">25000+</option><option value="30000">30000+</option><option value="35000">35000+</option><option value="40000">40000+</option><option value="45000">45000+</option><option value="50000">50000+</option><option value="55000">55000+</option><option value="60000">60000+</option><option value="65000">65000+</option><option value="70000">70000+</option><option value="75000">75000+</option><option value="80000">80000+</option><option value="85000">85000+</option><option value="90000">90000+</option><option value="95000">95000+</option><option value="100000">100000+</option>
+	<option value="100000">100000+</option><option value="200000">200000+</option><option value="300000">300000+</option>
+</select>
+</td>
+<td valign="top" width="80" align="right">Acreage:</td>
+<td valign="top" width="150"><select name="v_acreage" id="v_acreage" style="width:150px;">
+	<option value="" selected>-Any-</option>
+	<option value="0.2">0.2+</option><option value="0.4">0.4+</option><option value="0.6">0.6+</option><option value="0.8">0.8+</option><option value="1">1+</option><option value="1.2">1.2+</option><option value="1.4">1.4+</option><option value="1.6">1.6+</option><option value="1.8">1.8+</option><option value="2">2+</option><option value="2.2">2.2+</option><option value="2.4">2.4+</option><option value="2.6">2.6+</option><option value="2.8">2.8+</option>
+	<option value="3">3+</option><option value="3.5">3.5+</option><option value="4">4+</option><option value="4.5">4.5+</option><option value="5">5+</option><option value="5.5">5.5+</option><option value="6">6+</option><option value="6.5">6.5+</option><option value="7">7+</option>
+</td>
+</tr>
+<tr>
+<td valign="top" width="80" align="right">Bedrooms:</td>
+<td valign="top" width="150"><select name="v_bedrooms" id="v_bedrooms" style="width:150px;">
+	<option value="" selected>-All-</option>
+	<option value="1">1</option>
+	<option value="2">2</option>
+	<option value="3">3</option>
+	<option value="4">4</option>
+	<option value="5">5 or more</option>
+</select>
+</td>
+<td valign="top" width="80" align="right">Bathrooms:</td>
+<td valign="top" width="150"><select name="v_bathrooms" id="v_bathrooms" style="width:150px;">
+	<option value="" selected>-All-</option>
+	<option value="1">1</option>
+	<option value="2">2</option>
+	<option value="3">3</option>
+	<option value="4">4</option>
+	<option value="5">5 or more</option>
+</select>
+</td>
+</tr>
+</table>
+<center>
+<input type="hidden" name="fa" id="fa" value="ola.default">
+<input type="hidden" name="tola" id="tola" value="OLAD">
+<input type="hidden" name="aa_continent" id="aa_continent" value="">
+<input type="hidden" name="bb_country" id="bb_country" value="">
+<input type="hidden" name="cc_state" id="cc_state" value="">
+<input type="hidden" name="dd_city" id="dd_city" value="">
+<br>
+<input type="button" name="btnsubmit" id="btnsubmit" value="Submit" onclick="submitform();">
+<input type="reset" name="btnreset" id="btnreset" value="Reset">
+</center>
+</form>
+</div>
+<script>
+function submitform() {
+	document.getElementById("aa_continent").value = lastchosen1;
+	document.getElementById("bb_country").value = lastchosen2;
+	document.getElementById("frm").submit();
+}
+</script>
+</span>
+	</div>
+</center>
+</div>
+</div>
+													</span>
+												</td>
+											</tr>
+										</table>
+							</td>
+						</tr>
+                    </table>
+                </td>
+                <!--Content B Ends Here-->
+            </tr>
+        </table>
+    </td>
+  </tr>
+  <!--Main Contents Ends Here-->
+</table>
+</td>
+<!--Main Table Starts Here-->
+<!--Right Shadow--><td style="background-image:url(http://ownerdirect.empadvisers.com/images/shadow_right.png); background-repeat:repeat-y; width:14px;">&nbsp;</td>
+</tr>
+</table>
+</td></tr>
+<tr>
+<td align="center" style="background-image:url(http://ownerdirect.empadvisers.com/images/bg_bottom.png);background-position: bottom; background-repeat: repeat-x;">
+	<table width="977" border="0" cellspacing="0" cellpadding="0">
+	  <!--Bottom Starts Here-->
+	  <tr>
+	  	<td style="width:11px;">&nbsp;</td>
+	    <td class="bottom">
+	    	<table height="111" width="963" cellpadding="0" cellspacing="0" border="0" style="padding-left: 1px; padding-right: 1px;">
+	        	<tr>
+	            	<td colspan="2" height="35" style="background-color:#56468c; padding-right: 12px;" align="right">
+	                	<a class="home2" href="../ownerdirect-sub/index_cfm">Home</a>
+<!-- START COMMENT  END COMMENT -->
+                  </td>
+	            </tr>
+	            <!--Copyrights and Links-->
+	            <tr>
+	            	<td class="ltext" height="76" valign="top" colspan="2" align="left">&copy; Copyrights 2009 EMP Advisers Owner Direct<br/>&nbsp;&nbsp;&nbsp;&nbsp;Powered by&nbsp;<img src="http://ownerdirect.empadvisers.com/images/fuse_icon.jpg"/>&nbsp;Fuseworx</td>
+	                <!-- START COMMENT  END COMMENT -->
+	            </tr>
+	        </table>
+	    </td>
+		<td style="background-image:url(http://ownerdirect.empadvisers.com/images/shadow_right.png); background-repeat:repeat-y; width:14px;">&nbsp;</td>
+	  </tr>
+	  <!--Bottom Ends Here-->
+	</table>
+</td>
+</tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,79 @@
+#header .header-holder {
+	background:url(../images/header_multiply_1px.jpg);
+	background-repeat:repeat-x;
+	height:110px;
+}
+
+.top-block {
+	background:#19292E !important;
+}
+
+#footer {
+	background:#19292E url(../images/bg-footer.jpg) repeat-x !important;
+	height:280px;
+}
+#footer_bottom {
+	/*background:#111C20 url(../images/bg-footer-bottom.jpg) repeat-x !important;*/
+	background-color:#191013;
+	color: #868686 !important;
+}
+
+#menu-main-nav li strong {
+	color:#FFF !important;
+}
+#menu-main-nav a span {
+	color:#acb7ac !important;
+} /* link color parent level  */
+#menu-main-nav a:hover span, #menu-main-nav li.current_page_item a span, #menu-main-nav li.current_page_parent a span, #menu-main-nav li.current-page-ancestor a span, #menu-main-nav .drop ul li.current-menu-item a, #menu-main-nav .drop ul li.current-menu-item a span, #menu-main-nav .drop ul .drop ul li.current-menu-item a, #menu-main-nav .drop ul .drop ul li.current-menu-item a span {
+	text-decoration:none;
+	color:#FFF !important;
+} /* A. active link color parent level (see B)  */
+#menu-main-nav .drop ul li.current-menu-item a, #menu-main-nav .drop ul li.current-menu-item a span, #menu-main-nav .drop ul .drop ul li.current-menu-item a, #menu-main-nav .drop ul .drop ul li.current-menu-item a span {
+	text-decoration:none;
+	color:#7A93A1 !important;
+} /* B. active dropdown link color (if different than A)  */
+#menu-main-nav li {
+}
+#menu-main-nav .drop .c, #menu-main-nav li.parent:hover {
+	background:#333 !important;	
+}
+
+.top-block, .top-block a, #header .toolbar-left li, #header .toolbar-right li {
+	color:#B1B1B1;
+}
+.footer-holder a {
+	color:#7A93A1 !important;
+}
+.footer-holder a:hover {
+	color:#FFF !important;
+}
+#footer_bottom a {
+	color:#7A93A1 !important;
+	text-decoration:underline;
+}
+#footer_bottom a:hover {
+	color:#FFF !important;
+	text-decoration:none;
+}
+.footer_post h4 a {
+	color:#FFF !important;
+}
+#mc_signup .mc_required, .mc_required, #mc-indicates-required {
+	color:#7A93A1 !important;
+}
+#footer .blogroll a {
+	color:#CCC !important;
+	font-weight:bold;
+}
+#footer .blogroll a:hover {
+	color:#FFF !important;
+}
+#footer .blogroll li {
+	color:#7A93A1 !important;
+}
+
+.form-error{
+	width:500px;
+	margin:20px 0 0 20px;
+	padding:0px;	
+}

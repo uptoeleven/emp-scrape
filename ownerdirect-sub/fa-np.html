@@ -1,0 +1,2087 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:spry="http://ns.adobe.com/spry">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>EMP Advisers Owner Direct</title>
+	<link rel="canonical" href="https://empadvisers.com/ownerdirect-sub/fa-np" />
+	<link rel="SHORTCUT ICON" href="http://ownerdirect.empadvisers.com/img/favicon.ico">
+<link rel="stylesheet" type="text/css" href="http://ownerdirect.empadvisers.com/css/styles.css"/>
+<link rel="stylesheet" type="text/css" href="http://ownerdirect.empadvisers.com/css/water.css"/>
+<!-- START COMMENT  END COMMENT -->	
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/overlib/overlib.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/overlib/overlib_fade.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/jsmx/engine.js"></script>
+<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/spry/SpryAccordion.js"></script>
+<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/dojo/dojo.js"></script>
+<script type="text/javascript">
+   	dojo.require("dojo.event.*");
+   	dojo.require("dojo.widget.*");
+	dojo.require("dojo.widget.Button");
+	dojo.require("dojo.widget.validate");
+	//dojo.require("dojo.widget.Checkbox");
+	//dojo.require("dojo.validate");
+	//dojo.require("dojo.widget.ComboBox");
+	//dojo.lang.extend(dojo.widget.html.ComboBox, {templateCssPath: dojo.uri.dojoUri("src/widget/templates/HtmlComboBoxNew.css")})
+	//============================================================================================================
+	function emailBlur() {
+    	alert('You pressed the button');
+	}
+	//============================================================================================================
+	function makeTheSame(thisForm){
+			var frm = document.forms[thisForm];
+			frm.nlogin_disp.value = frm.cemail.value;
+			frm.nlogin.value = frm.cemail.value;
+		}
+	//============================================================================================================
+	function setCountry(val) {
+		dojo.byId('contact_country').value = val;
+	}
+	//============================================================================================================
+	function goCombo(thisccwdiv) {
+		//alert('asdgasdhgsds');
+		document.getElementById(thisccwdiv).style.visibility = "visible";document.getElementById(thisccwdiv).style.height = "35px";
+		//var ccwdiv = dojo.widget.byId('ncf');
+		//ccwdiv.style.visibility = "visible";
+		//ccwdiv.show();
+		//alert(cCombWidget.isShowing());
+	}
+	//============================================================================================================	
+	function checkDup(thisForm){
+			var frm = document.forms[thisForm];
+			var fvc = document.forms["tcVarCont"];
+			if (thisForm == "oapreregForm"){dmessd = "dupMessDiv"}else{dmessd = "dupMessDivEdit"}
+			dojo.io.bind({	url: '/',
+								//content: {fnam: dojo.byId('contact_firstname').value, lnam: dojo.byId('contact_lastname').value, thisemail: dojo.byId('emailInput').value},
+								content: {fnam: frm.contact_firstname.value, lnam: frm.contact_lastName.value, thisemail: frm.cemail.value, prevemail: fvc.cemail.value},
+								handle: function(type, data, evt) {
+									if (type == "error") {alert('There was a problem communicating with the server.')
+									}else if(type == "load") {
+										var dupfield = data.split("|");
+										frm.dupemail.value = dupfield[0];
+										if (dupfield[0] == 0){
+											document.getElementById(dmessd).style.visibility = "hidden";
+											frm.dupemail.value = 0;
+											makeTheSame(thisForm);
+										}else{
+											document.getElementById(dmessd).style.visibility = "visible";
+											document.getElementById(dmessd).innerHTML = "The email address already exists in our records. Please edit the email.";
+											frm.dupemail.value = 1;
+											//frm.cemail.focus();
+										}
+										if (dupfield[1] == 0){
+											//document.getElementById("dupMessDiv").style.visibility = "hidden";
+										}else{
+											//document.getElementById("dupMessDiv").style.visibility = "visible";
+											//document.getElementById("dupMessDiv").innerHTML = "";
+											//frm.cemail.focus();
+										}
+									}else{
+									}
+								}
+	    	});
+	}	
+	//function checkDupCB(type, data, evt){
+    //    if (type == 'error')
+    //      alert('Error when retrieving data from the server!');
+    //    else
+    //      alert(data);
+	//	  makeTheSame();
+     // }
+	//============================================================================================================	  
+	 function newCountry(thisForm, dspcfn, dspctc1, dspctc2, dspflag, dspccwdiv){
+			var frm = document.forms[thisForm];
+			var elems = frm.contact_country.value.split("-");			
+			var cfn = elems[0]; var cid2 = elems[1]; var itc = elems[2];
+			//frm.contact_country.value = cfn;
+			frm.countryFull.value = cfn;
+			frm.countryid2.value = cid2;
+			frm.phonecc.value = itc;
+			document.getElementById(dspcfn).innerHTML = cfn;
+			document.getElementById(dspctc1).innerHTML = "+" + itc;
+			document.getElementById(dspctc2).innerHTML = "+" + itc;
+			// img/flags/#userCountry.countryid2#.gif
+			document.getElementById(dspflag).src = "img/flags/" + elems[1] + ".gif";
+			document.getElementById(dspccwdiv).style.visibility = "hidden";document.getElementById(dspccwdiv).style.height = "0px";
+			//dojo.io.bind({
+             //          			url: '/',
+              //         			handler: checkNameCB,
+			//					content: {fnam: dojo.byId('contact_firstname').value, lnam: dojo.byId('contact_lastname').value}
+             //       			});
+	}
+	//============================================================================================================
+	function newCountryCB(type, data, evt)
+      {
+        if (type == 'error')
+          alert('Error when retrieving data from the server!');
+        else
+          alert(data);
+    }
+	//============================================================================================================
+	function submitForm(){
+		document.getElementById("formContainer").style.opacity = ".3";
+		document.getElementById("formContainer").style.filter = "alpha(opacity=30)";
+		var good2go = true;
+		var frm = document.forms["oapreregForm"];
+		if (frm.contact_firstname.value == "" ||
+			frm.contact_lastname.value == "" || 
+			frm.cemail.value== "" || 
+			frm.contact_streetaddress.value == "" ||
+			frm.contact_city.value == "" ||
+			frm.contact_zipcode.value == "" ||
+			frm.phonenumber.value == "" ||
+			frm.npword.value == "" ||
+			frm.cnpword.value == "")
+			{
+			alert('Please make sure all require fields (* req) are filled.');
+			good2go = false;
+		}
+		if (frm.dupemail.value == 1){
+			alert('Please edit your email. Someone, probably yourself, has already registered with that email.');
+			good2go = false;
+			frm.cemail.focus();
+		}
+		if (frm.npword.value != frm.cnpword.value){
+			alert('Please retype your password again. It does not match.');
+			good2go = false;
+			frm.cnpword.focus();
+		}
+		var isValidEmailAddress = dojo.validate.isEmailAddress(frm.cemail.value);
+		if (isValidEmailAddress){
+		}else{alert('Please enter email address in valid format');good2go = false;frm.cemail.focus();}
+		//alert(frm.formtype.value);
+		var frmt = frm.formtype.value;
+		if (good2go) {
+			dojo.io.bind({
+                       url: '/',
+                       formNode: dojo.byId('oapreregForm'),
+					   handle: function(type, data, evt) {
+									if (type == "error") {alert('There was a problem communicating with the server.')
+									}else if(type == "load") {
+										document.getElementById("formContainer").style.opacity = "1.0";
+										document.getElementById("formContainer").style.filter = "alpha(opacity=100)";
+										document.getElementById("formContainer").innerHTML = data;
+										if (frmt == "mem"){
+											var vc = document.forms["tcVarCont"];
+											vc.hasdata.value = 0;
+											toHidden("tempContMem");
+											showRegConfMem();
+										}else{
+											document.getElementById("statimg_s1").src = "img/ico_check.gif";
+												toHidden('tempCont');
+												var tempvc = document.forms["tempCont"];
+												var uid = tempvc.uid.value;
+										}
+									}else{
+									}
+								}
+        	});
+		}else{
+			document.getElementById("formContainer").style.opacity = "1.0";
+			document.getElementById("formContainer").style.filter = "alpha(opacity=100)";
+			document.getElementById("formContainer").style.visibility = "visible";
+		}
+	}
+	//============================================================================================================
+	function submitFormEdit(){
+		document.getElementById("formContainerEdit").style.opacity = ".3";
+		document.getElementById("formContainerEdit").style.filter = "alpha(opacity=30)";
+		var good2go = true;
+		var frm = document.forms["oapreregFormEdit"];
+		var vc = document.forms["tcVarCont"];
+		if (frm.contact_firstname.value == "" ||
+			frm.contact_lastname.value == "" || 
+			frm.cemail.value== "" || 
+			frm.contact_streetaddress.value == "" ||
+			frm.contact_city.value == "" ||
+			frm.contact_zipcode.value == "" ||
+			frm.phonenumber.value == "")
+			{
+			alert('incomplete form submission');
+			good2go = false;
+		}
+		//if (frm.npw.value == 1){
+		//	if (frm.npword)
+		//
+		//
+		//}
+		if (frm.dupemail.value == 1){
+			alert('Please edit your email. Someone, probably yourself, has already registered with that email.');
+			good2go = false;
+			frm.cemail.focus();
+		}
+		if (frm.npword.value != frm.cnpword.value){
+			alert('Please retype your password again. It does not match.');
+			good2go = false;
+			frm.cnpword.focus();
+		}
+		var isValidEmailAddress = dojo.validate.isEmailAddress(frm.cemail.value);
+		if (isValidEmailAddress){
+		}else{alert('Please enter email address in valid format');good2go = false;frm.cemail.focus();}
+		if (good2go) {
+			dojo.io.bind({
+                       url: '/',
+                       formNode: dojo.byId('oapreregFormEdit'),
+					   handle: function(type, data, evt) {
+									if (type == "error") {alert('There was a problem communicating with the server.')
+									}else if(type == "load") {
+										document.getElementById("formContainerEdit").style.opacity = "1.0";
+										document.getElementById("formContainerEdit").style.filter = "alpha(opacity=100)";
+										document.getElementById("statimg_s1").src = "img/ico_check.gif";
+										document.getElementById("stathelp").innerHTML = "";
+										document.getElementById("tempContEditDiv").innerHTML = data;
+										//alert(document.forms['tempContEdit'].contact_firstname.value);
+										vc.hasdata.value = 0;
+										toHidden("tempContEdit");	
+										document.getElementById("formContainerEdit").style.visibility = "hidden";
+										document.getElementById("formContainer").style.visibility = "visible";
+										document.getElementById("formContainer").style.height = "auto";
+										showRegConf(vc.whichauc.value,vc.uid.value,vc.regas.value);
+										//regas = regasfrm.regas.value;
+										//tcaccept(regas);
+										//---------------------------------------------------------------------------------------------------------
+										//alert(data);
+										//document.getElementById("formContainer").innerHTML = data;
+										//---------------------------------------------------------------------------------------------------------
+									}else{
+									}
+								}
+        	});
+		}else{
+			document.getElementById("formContainerEdit").style.opacity = "1.0";
+			document.getElementById("formContainerEdit").style.filter = "alpha(opacity=100)";
+			document.getElementById("formContainerEdit").style.visibility = "visible";
+		}
+	}
+	//============================================================================================================
+	function submitFormEditMem(){
+		document.getElementById("formContainerEdit").style.opacity = ".3";
+		document.getElementById("formContainerEdit").style.filter = "alpha(opacity=30)";
+		var good2go = true;
+		var frm = document.forms["oapreregFormEdit"];
+		var vc = document.forms["tcVarCont"];
+		if (frm.contact_firstname.value == "" ||
+			frm.contact_lastname.value == "" || 
+			frm.cemail.value== "" || 
+			frm.contact_streetaddress.value == "" ||
+			frm.contact_city.value == "" ||
+			frm.contact_zipcode.value == "" ||
+			frm.phonenumber.value == "")
+			{
+			alert('incomplete form submission');
+			good2go = false;
+		}
+		//if (frm.npw.value == 1){
+		//	if (frm.npword)
+		//
+		//
+		//}
+		if (frm.dupemail.value == 1){
+			alert('Please edit your email. Someone, probably yourself, has already registered with that email.');
+			good2go = false;
+			frm.cemail.focus();
+		}
+		if (frm.npword.value != frm.cnpword.value){
+			alert('Please retype your password again. It does not match.');
+			good2go = false;
+			frm.cnpword.focus();
+		}
+		var isValidEmailAddress = dojo.validate.isEmailAddress(frm.cemail.value);
+		if (isValidEmailAddress){
+		}else{alert('Please enter email address in valid format');good2go = false;frm.cemail.focus();}
+		if (good2go) {
+			dojo.io.bind({
+                       url: '/',
+                       formNode: dojo.byId('oapreregFormEdit'),
+					   handle: function(type, data, evt) {
+									if (type == "error") {alert('There was a problem communicating with the server.')
+									}else if(type == "load") {
+										document.getElementById("formContainerEdit").style.opacity = "1.0";
+										document.getElementById("formContainerEdit").style.filter = "alpha(opacity=100)";
+										//document.getElementById("statimg_s1").src = "img/ico_check.gif";
+										//document.getElementById("stathelp").innerHTML = "";
+										document.getElementById("tempContEditDiv").innerHTML = data;
+										//alert(document.forms['tempContEdit'].contact_firstname.value);
+										vc.hasdata.value = 0;
+										toHidden("tempContMem");	
+										document.getElementById("formContainerEdit").style.visibility = "hidden";
+										document.getElementById("formContainer").style.visibility = "visible";
+										document.getElementById("formContainer").style.height = "auto";
+										showRegConfMem();
+										//regas = regasfrm.regas.value;
+										//tcaccept(regas);
+										//---------------------------------------------------------------------------------------------------------
+										//alert(data);
+										//document.getElementById("formContainer").innerHTML = data;
+										//---------------------------------------------------------------------------------------------------------
+									}else{
+									}
+								}
+        	});
+		}else{
+			document.getElementById("formContainerEdit").style.opacity = "1.0";
+			document.getElementById("formContainerEdit").style.filter = "alpha(opacity=100)";
+			document.getElementById("formContainerEdit").style.visibility = "visible";
+		}
+	}
+	//============================================================================================================1
+	function checkPword(thisForm){
+		var frm = document.forms[thisForm];
+		if (thisForm == "oapreregForm"){pwc = "rtypepind"}else{pwc = "rtypepindEdit"; frm.npw.value=1;}
+		if (frm.npword.value == frm.cnpword.value){
+			document.getElementById(pwc).src = "img/ico_check.gif";
+		}else{
+			document.getElementById(pwc).src = "img/ico_warn.gif";
+		}
+	}
+	//============================================================================================================
+	function qrlogin(){
+		var good2go = true;
+		var frm = document.forms["qrlform"];
+		if (frm.qrl_login.value == "" || frm.qrl_pword.value == ""){
+			alert('Login and Password is required.');
+			good2go = false;
+		}
+		if (good2go) {
+		dojo.io.bind({
+      		           url: '/',
+					   formNode: dojo.byId('qrlform'),
+                       load: function(type, data, evt) {
+									if (type == "error") {alert('There was a problem communicating with the server.')
+									}else if(type == "load") {
+										//alert(data);
+										if (data == 0){
+											document.getElementById("badLoginMess").style.visibility = "visible";
+										}else{
+												document.getElementById("statimg_s1").src = "img/ico_check.gif";
+												document.getElementById("badLoginMess").style.visibility = "hidden";
+												document.getElementById("formContainer").innerHTML = data;
+												toHidden('tempCont');
+												var tempvc = document.forms["tempCont"];
+												var uid = tempvc.uid.value;
+										}
+									}else{}
+						}
+                    });
+		}
+	}
+	function loguin(uid, fname, lname){
+		var cookieName = "tuid";	var cookieValue = uid;
+		var theCookie = cookieName + "=" + cookieValue;
+		document.cookie = theCookie;
+		var acn = "unam";	var acv = fname + " " + lname;
+		var namc = acn + "=" + acv;
+		document.cookie = namc;
+	}
+	//============================================================================================================
+	function enterBidLive(){
+	}
+	//============================================================================================================
+	function showTermsCond(tc4auc,thisuid){
+		var aucPrefix = tc4auc.substring(0,3);
+		var prefixUC = aucPrefix.toUpperCase();
+		if (prefixUC == "UAE"){
+				thistc = "/"
+			}else if (prefixUC == "IND"){
+				thistc = "/"
+			}else if (prefixUC == "AUS"){
+				thistc = "/"	
+			}else if (prefixUC == "OLA"){
+				thistc = "/"	
+			}else{
+		}
+		var frmVarCont = document.forms["tcVarCont"];
+		frmVarCont.uid.value = thisuid;
+		dojo.io.bind({
+      		           url: thistc,
+                       content: {selauc: tc4auc},
+					   handle: function(type, data, evt) {
+									if (type == "error") {alert('There was a problem communicating with the server.')
+									}else if(type == "load") {
+										//alert(data);
+											document.getElementById("statimg_s3").src = "img/ico_rightArrow.gif"; document.getElementById("stattxt_s3").style.color = "black";
+											document.getElementById("stathelp").innerHTML = "Please read the Terms and Conditions, proceed by clicking <b>I Understand and Agree</b> below.";
+											document.getElementById("formContainer").innerHTML = data;
+											document.getElementById("tcaopts").style.height = "auto";
+											document.getElementById("tcaopts").style.visibility = "visible";
+									}else{
+									}
+								}
+         });
+	}
+	//============================================================================================================
+	function tcaccept(tcacc){
+		window.scrollTo(0,255);
+		var frmVarCont = document.forms["tcVarCont"];
+		var wauc = frmVarCont.whichauc.value;
+		var uid = frmVarCont.uid.value;
+		var auctxt = frmVarCont.auctxt.value;
+		if (tcacc == 1) {
+			var regas = 1;
+			frmVarCont.regas.value = 1;
+			document.getElementById("tcaopts").style.visibility = "hidden";document.getElementById("tcaopts").style.height = "0px";
+			document.getElementById("statimg_s3").src = "img/ico_check.gif";
+			document.getElementById("statimg_s4").src = "img/ico_rightArrow.gif"; document.getElementById("stattxt_s4").style.color = "black";
+			showRegConf(wauc,uid,regas);
+		}else{
+			var regas = 0;
+			frmVarCont.regas.value = 0;
+			//document.getElementById("statimg_s3").innerHTML = "img/ico_check.gif";
+			document.getElementById("tcaopts").style.visibility = "hidden";document.getElementById("tcaopts").style.height = "0px";
+			document.getElementById("statimg_s3").src = "img/ico_bullet4.gif"; document.getElementById("stattxt_s3").style.color = "#cccccc";
+			document.getElementById("stathelp").innerHTML = "You did not accept the Terms and Conditions. You may want to register as an audience.";
+			dojo.io.bind({
+      		           url: '/',
+                       content: {preaucreg4: wauc, thisuid: uid, auctxt: auctxt },
+					   handle: function(type, data, evt) {
+									if (type == "error") {alert('There was a problem communicating with the server.')
+									}else if(type == "load") {
+										//alert(data);
+										document.getElementById("formContainer").innerHTML = data;
+									}else{
+									}
+								}
+                    });
+		}
+		//alert (wauc);alert (uid);alert (regas);
+	}
+	//============================================================================================================
+	function changeRegas(){
+		var frmVarCont = document.forms["tcVarCont"];
+		var wauc = frmVarCont.whichauc.value;
+		var uid = frmVarCont.uid.value;
+		var auctxt = frmVarCont.auctxt.value;
+		//var thisu =  frmVarCont.contact_firstname + " " + frmVarCont.contact_lastname;
+		document.getElementById("confOpts").style.visibility = "hidden";document.getElementById("confOpts").style.height = "0px";
+		document.getElementById("statimg_s2").src = "img/ico_rightArrow.gif"; document.getElementById("stattxt_s2").innerHTML = "Join as _________?";
+		document.getElementById("statimg_s3").src = "img/ico_bullet4.gif"; document.getElementById("stattxt_s3").style.color = "#cccccc";
+		document.getElementById("statimg_s4").src = "img/ico_bullet4.gif"; document.getElementById("stattxt_s4").style.color = "#cccccc";
+		document.getElementById("stathelp").innerHTML = "Please change your registration type here.";
+		dojo.io.bind({
+      		           url: '/',
+                       content: {preaucreg4: wauc, thisuid: uid, auctxt: auctxt},
+					   handle: function(type, data, evt) {
+									if (type == "error") {alert('There was a problem communicating with the server.')
+									}else if(type == "load") {
+										//alert(data);
+										document.getElementById("formContainer").innerHTML = data;
+									}else{
+									}
+								}
+        });
+		//alert (wauc);alert (uid);alert (regas);
+	}
+	//============================================================================================================
+	function toHidden(thisForm){
+		var fvc = document.forms["tcVarCont"];
+		if (fvc.hasdata.value == 0){
+		var tempvc = document.forms[thisForm];
+		fvc.uid.value = tempvc.uid.value;
+		fvc.contact_firstname.value = tempvc.contact_firstname.value;
+		fvc.contact_lastname.value = tempvc.contact_lastname.value;
+		fvc.contact_title.value = tempvc.contact_title.value;
+		fvc.contact_organization.value = tempvc.contact_organization.value;
+		fvc.contact_streetaddress.value = tempvc.contact_streetaddress.value;
+		fvc.contact_address2.value = tempvc.contact_address2.value;
+		fvc.contact_city.value = tempvc.contact_city.value;
+		fvc.contact_state.value = tempvc.contact_state.value;
+		fvc.contact_zipcode.value = tempvc.contact_zipcode.value;
+		fvc.contact_country.value = tempvc.contact_country.value;
+		fvc.cid2.value = tempvc.cid2.value;
+		fvc.ctelc.value = tempvc.ctelc.value;
+		fvc.cemail.value = tempvc.cemail.value;
+		var pelems = tempvc.phone.value.split("-");			
+		var pfld1 = pelems[0]; var pfld2 = pelems[1]; var pfld3 = pelems[2];
+		fvc.phonecc.value = pfld1; fvc.phoneareacode.value = pfld2; fvc.phonenumber.value = pfld3;
+		var felems = tempvc.fax.value.split("-");			
+		var ffld1 = felems[0]; var ffld2 = felems[1]; var ffld3 = felems[2];
+		fvc.faxcc.value = ffld1; fvc.faxareacode.value = ffld2; fvc.faxnumber.value = ffld3;
+		fvc.mobileno.value = tempvc.mobileno.value;
+		fvc.vatnum.value = tempvc.vatnum.value;
+		fvc.uremarks.value = tempvc.uremarks.value;
+		fvc.login.value = tempvc.login.value;
+		if (thisForm == "tempContMem"){
+			fvc.ittip.value = tempvc.ittip.value;
+		}
+		fvc.formtype.value = tempvc.frmtyp.value;
+		fvc.hasdata.value = 1;
+		}
+	}
+	//============================================================================================================
+	function showRegConf(wauc,uid,regas){
+		//alert("name:" + document.forms["tcVarCont"].contact_firstname.value);		
+		if (regas == 1){
+			var ut = "Bidder"; document.forms["tcVarCont"].regas.value = 1;
+		}else{
+			var ut = "Audience"; document.forms["tcVarCont"].regas.value = 0;
+		}
+		document.getElementById("statimg_s4").src = "img/ico_rightArrow.gif"; document.getElementById("stattxt_s4").style.color = "black";
+		dojo.io.bind({
+      		           url: '/',
+					   formNode: dojo.byId('tcVarCont'),
+                       //content: {wauc: wauc, uid: uid, regas: regas },
+					   handle: function(type, data, evt) {
+									if (type == "error") {alert('There was a problem communicating with the server.')
+									}else if(type == "load") {
+											//alert(data);
+											document.getElementById("formContainer").innerHTML = data;
+											document.getElementById("stathelp").innerHTML = "<b>Your confirmation is needed</b>. If all information is correct, click <b>I Confirm</b> below to submit your registration.";
+											document.getElementById("confOpts").style.height = "auto";
+											document.getElementById("confOpts").style.visibility = "visible";
+									}else{
+									}
+								}
+         });
+	}
+	//============================================================================================================
+	function showRegConfMem(){
+		//alert("name:" + document.forms["tcVarCont"].contact_firstname.value);		
+		//document.forms["tcVarCont"].regas.value = 0;
+		dojo.io.bind({
+      		           url: '/',
+					   formNode: dojo.byId('tcVarCont'),
+                       //content: {wauc: wauc, uid: uid, regas: regas },
+					   handle: function(type, data, evt) {
+									if (type == "error") {alert('There was a problem communicating with the server.')
+									}else if(type == "load") {
+											document.getElementById("formContainer").innerHTML = data;
+											document.getElementById("confOpts").style.height = "auto";
+											document.getElementById("confOpts").style.visibility = "visible";
+									}else{
+									}
+								}
+         });
+	}
+	//============================================================================================================
+	function regConf(){
+		var frmVarCont = document.forms["tcVarCont"];
+		if (frmVarCont.formtype.value == "mem"){
+			regConfMem();
+		}else{
+			regConfBidLive();
+		}
+	}
+	function regConfBidLive(){
+		var frmVarCont = document.forms["tcVarCont"];
+		var wauc = frmVarCont.whichauc.value;
+		var uid = frmVarCont.uid.value;
+		document.getElementById("statimg_s4").src = "img/ico_check.gif";
+		//alert (wauc);alert (uid);alert (regas);
+		//document.getElementById("tcaopts").style.visibility = "hidden";document.getElementById("tcaopts").style.height = "0px";
+		document.getElementById("stathelp").innerHTML = "Your Registration is being processed.";
+		document.getElementById("sendFormIco").src = "img/sendForm.gif";
+		document.getElementById("sendFormTxt").style.visibility = "visible";
+		document.getElementById("sendFormIco2").src = "img/sendForm.gif";
+		document.getElementById("sendFormTxt2").style.visibility = "visible";
+		dojo.io.bind({
+						   url: '/',
+                       formNode: dojo.byId('tcVarCont'),
+					   handle: function(type, data, evt) {
+									if (type == "error") {alert('There was a problem communicating with the server.')
+									}else if(type == "load") {
+										document.getElementById("formContainer").innerHTML = data;
+										document.getElementById("confOpts").style.visibility = "hidden";document.getElementById("confOpts").style.height = "0px";
+										document.getElementById("stathelp").innerHTML = "Done. Your registration has been received.";
+										document.getElementById("sendFormIco").src = "img/spacer.gif";
+										document.getElementById("sendFormTxt").style.visibility = "hidden";
+										document.getElementById("sendFormIco2").src = "img/spacer.gif";
+										document.getElementById("sendFormTxt2").style.visibility = "hidden";
+									}else{}
+								}
+        });
+		//showRegConf(wauc,uid,regas);
+	}
+	function regConfMem(){
+		//document.getElementById("sendFormIco2").src = "img/sendForm.gif";
+		//document.getElementById("sendFormTxt2").style.visibility = "visible";
+		dojo.io.bind({
+                       url: '/',
+                       formNode: dojo.byId('tcVarCont'),
+					   handle: function(type, data, evt) {
+									if (type == "error") {alert('There was a problem communicating with the server.')
+									}else if(type == "load") {
+										document.getElementById("formContainer").innerHTML = data;
+										document.getElementById("confOpts").style.visibility = "hidden";document.getElementById("confOpts").style.height = "0px";
+									}else{}
+								}
+        });
+	}
+	//============================================================================================================
+	function editProfile(auctxt, wauc, thisu, uid, regas){
+		document.getElementById("statimg_s1").src = "img/ico_rightArrow.gif";
+		document.getElementById("statimg_s4").src = "img/ico_bullet4.gif"; document.getElementById("stattxt_s4").style.color = "#cccccc";
+		document.getElementById("confOpts").style.visibility = "hidden";document.getElementById("confOpts").style.height = "0px";
+		document.getElementById("stathelp").innerHTML = "Please edit your personal information here.";
+		editProfileForm();
+	}
+	function editProfileMem(){
+		document.getElementById("confOpts").style.visibility = "hidden";document.getElementById("confOpts").style.height = "0px";
+		editProfileForm();
+	}
+	function editProfileForm(){
+		document.getElementById("formContainer").style.visibility = "hidden"; document.getElementById("formContainer").style.height = "720px";
+		document.getElementById("formContainerEdit").style.visibility = "visible";document.getElementById("formContainerEdit").style.height = "100%";
+		var fvc = document.forms["tcVarCont"];
+		var upeForm = document.forms["oapreregFormEdit"];
+		document.getElementById("disp_cfne").innerHTML = fvc.contact_country.value; 
+		document.getElementById("cflage").src = "img/flags/"+fvc.cid2.value+".gif";
+		document.getElementById("disp_ctc1e").innerHTML = "+"+fvc.ctelc.value; 
+		document.getElementById("disp_ctc2e").innerHTML = "+"+fvc.ctelc.value;
+		upeForm.uid.value = fvc.uid.value;
+		upeForm.contact_firstname.value = fvc.contact_firstname.value;
+		upeForm.contact_lastname.value = fvc.contact_lastname.value;
+		upeForm.cemail.value = fvc.cemail.value;
+		upeForm.Contact_Title.value = fvc.contact_title.value;
+		upeForm.Contact_Organization.value = fvc.contact_organization.value;
+		upeForm.contact_streetaddress.value = fvc.contact_streetaddress.value;
+		upeForm.Contact_Address2.value = fvc.contact_address2.value; upeForm.Contact_Address2.required = "required";
+		upeForm.contact_city.value = fvc.contact_city.value;
+		upeForm.Contact_State.value = fvc.contact_state.value;
+		upeForm.contact_zipcode.value = fvc.contact_zipcode.value;
+		upeForm.countryFull.value = fvc.contact_country.value;
+		upeForm.countryid2.value = fvc.cid2.value;
+		upeForm.phonecc.value = fvc.ctelc.value;
+		upeForm.PhoneAreaCode.value = fvc.phoneareacode.value; upeForm.phonenumber.value = fvc.phonenumber.value;
+		upeForm.FAXAreaCode.value = fvc.faxareacode.value; upeForm.FAXNumber.value = fvc.faxnumber.value;
+		upeForm.mobileno.value = fvc.mobileno.value;		
+		upeForm.vatnum.value = fvc.vatnum.value;
+		upeForm.uremarks.value = fvc.uremarks.value;
+		upeForm.nlogin.value = fvc.login.value;
+		upeForm.ittip.value = fvc.ittip.value;
+		upeForm.nlogin_disp.value = fvc.login.value;
+	}
+	//============================================================================================================
+	function init()
+    {
+      //var emailInput = dojo.widget.byId('emailInput');
+      //dojo.event.connect(emailInput, 'onblur', 'checkDup("oapreregForm")');
+      //var emailInputEdit = dojo.widget.byId('emailInputEdit');
+      //dojo.event.connect(emailInputEdit, 'onblur', 'alert("asdfasdfasdf");checkDup("oapreregFormEdit")');
+	  var submitClicked = dojo.widget.byId('submitButton');
+      dojo.event.connect(submitClicked, 'onClick', 'submitForm');
+  	  var qrs = dojo.widget.byId('qrsubmit');
+      dojo.event.connect(qrs, 'onClick', 'qrlogin');
+  	  //var rtpword = dojo.byId('retypep');
+      //dojo.event.connect(rtpword, 'onblur', 'checkPword');
+	  //var bidOpt = dojo.byId('bidOpt_aud');
+      //dojo.event.connect(bidOpt, 'onclick', 'showTermsCond');
+	  //var lnamInput = dojo.widget.byId('contact_lastname');
+      //dojo.event.connect(lnamInput, 'onblur', 'checkDup')
+	 }
+	//============================================================================================================ 
+    dojo.addOnLoad(init);
+</script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/myItems.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/miscFunc.js"></script>
+	<script language="javascript">
+	function logout(){
+		document.cookie = 'tuid=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+		document.cookie = 'unam=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+		document.cookie = 'myItems=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+	}
+	</script>
+	<script language="javascript">AC_FL_RunContent = 0;</script>
+	<script src="http://ownerdirect.empadvisers.com/AC_RunActiveContent.js" language="javascript"></script>
+</head>
+<link rel="stylesheet" type="text/css" href="http://ownerdirect.empadvisers.com/css/style.css"/>
+<!-- START COMMENT  END COMMENT -->
+<body topmargin="0" rightmargin="0" topmargin="0" bottommargin="0" marginheight="0" marginwidth="0">
+<div id="overDiv" style="position:absolute; visibility:hidden; z-index:1000;"></div>
+<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" style="background-image:url(http://ownerdirect.empadvisers.com/images/bg_top2.png); background-position: top; background-repeat: repeat-x;">
+<table align="center" cellpadding="0" cellspacing="0" border="0" width="963" height="100%">
+<tr>
+<!--Left Shadow--><td style="background-image:url(http://ownerdirect.empadvisers.com/images/shadow_left.png); background-repeat:repeat-y; width:14px;">&nbsp;</td>
+<!--Main Table Starts Here-->
+<td>
+<table border="0" cellspacing="0" cellpadding="0" align="center" class="main">
+  <!--Header Starts Here-->
+  <tr>
+    <td valign="top" width="96" height="1">
+    	<table cellpadding="0" cellspacing="0" border="0" class="header">
+        	<!--Login and Search Starts Here-->
+        	<tr class="log">	
+            	<td valign="middle" style="padding-left: 6px;width:480px;" width="480" nowrap>
+						<script language="javascript">
+function request_this(showthis){
+	http_abe( "POST" , showthis , fake_callback );
+  }
+ function request_thisThere(showthis, where){
+ 	//alert(showthis);
+	//alert(where);
+	http_thisThere( "POST" , showthis , fake_callback, "", where);
+  }
+function fake_callback(obj){	
+   }
+function authenUser(){
+	//thisFa = 'secu.authenThisUser';
+	//thisParams = "login="+document.getElementById('thisLogin').value+"&pword="+document.getElementById('thisPword').value;
+	//urlDataCallPlusStem	=	urlDataCall+thisFa+'&'+thisParams;
+	//alert(urlDataCallPlusStem);
+	//http("POST",urlDataCallPlusStem, authenUser_cb);
+	var fuseac = "";
+	params = "login="+document.getElementById('thisLogin').value+"&pword="+document.getElementById('thisPword').value;
+	http( "POST" , "/com/security.cfc?method=authenticate" , authenUser_cb, params );
+  }
+function authenUser_cb(obj){
+	//alert(obj.length);
+	if (obj.userid == ""){
+		alert("Login Failed. Please try again.");
+	}
+	else
+	{
+		if (checkCookie()) {
+			var tui = getCookie("tuid");
+			//alert(cookieEx);
+			if (tui == false || tui == undefined) {
+					var cookieName = "tuid";	var cookieValue = obj.userid;
+					var theCookie = cookieName + "=" + cookieValue;
+					document.cookie = theCookie;
+					var acn = "unam";	var acv = obj.fname + " " +obj.lname;
+					var namc = acn + "=" + acv;
+					document.cookie = namc;
+					//
+					alert("Welcome back! "+obj.fname+" "+obj.lname);
+			}else{
+				alert('You are already Logged In.')
+			}
+		} else {	alert('Please enable cookies on your browser inorder to login.');}
+	}
+}
+function authenUserOLA_cb(obj){
+	//alert(obj.length);
+	if (obj.userid == ""){
+		alert("Login Failed. Please try again.");
+	}
+	else
+	{
+		if (checkCookie()) {
+			var tui = getCookie("tuid");
+			//alert(cookieEx);
+			if (tui == false || tui == undefined) {
+					var cookieName = "tuid";	var cookieValue = obj.userid;
+					var theCookie = cookieName + "=" + cookieValue;
+					document.cookie = theCookie;
+					var acn = "unam";	var acv = obj.fname + " " +obj.lname;
+					var namc = acn + "=" + acv;
+					document.cookie = namc;
+					//
+					alert("Welcome back! "+obj.fname+" "+obj.lname);
+			}else{
+				alert('You are already Logged In.')
+			}
+		} else {	alert('Please enable cookies on your browser inorder to login.');}
+	}
+}
+function saveMyList(){
+	if (isLogged()){
+		var myCurrItems = getCookie("myItems");
+		params = "list2save=" + myCurrItems;
+		http( "POST" , "/com/myEquipList.cfc?method=saveMyList" , saveMyList_cb, params );
+	}else{	
+		alert("Please login with your wwauctions.com member account.");
+	}
+ }
+function isLogged(){
+	if (getCookie("unam")){return true}else{return false}
+}  
+function saveMyList_cb(obj){
+	alert("Your list has been saved.");
+}
+//function logout(){
+//	document.cookie = 'tuid=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+//	document.cookie = 'unam=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+//	document.cookie = 'myItems=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+//	
+//}
+//====================================================================
+function getUpcomingAucs(){
+	//thisFa = 'secu.authenThisUser';
+	//thisParams = "login="+document.getElementById('thisLogin').value+"&pword="+document.getElementById('thisPword').value;
+	//urlDataCallPlusStem	=	urlDataCall+thisFa+'&'+thisParams;
+	//alert(urlDataCallPlusStem);
+	//http("POST",urlDataCallPlusStem, authenUser_cb);
+	http( "POST" , "/com/auctionListing.cfc?method=getUpcoming" , getUpcomingAucs_cb);
+  }
+function getUpcomingAucs_cb(obj){
+	alert(obj.auctionid.length);
+} 
+//====================================================================
+function checkCookie() {
+var cookieEnabled=(navigator.cookieEnabled)? true : false
+//if not IE4+ nor NS6+
+if (typeof navigator.cookieEnabled=="undefined" && !cookieEnabled){ 
+document.cookie="testcookie"
+cookieEnabled=(document.cookie.indexOf("testcookie")!=-1)? true : false
+}
+	if (cookieEnabled) {
+		return true;
+	} else {
+		return false;
+	}
+}
+function addToList(thisEnum,thisEDesc,sv){
+	if (checkCookie()) {
+		cmelc();
+		//alert(document.cookie);
+		//document.getElementById('melb').innerHTML = thisEnum;
+		params = "en2add="+thisEnum;
+		//http( "POST" , "http://localhost/emtrade/com/myEquipList.cfc?method=addItem" , addToList_cb, params );
+		//http( "POST" , "http://localhost/emtrade/com/myEquipList.cfm", addToList_cb, params );
+		//read en parse cookie
+		var myCurrItems = getCookie("myItems");
+			var iloc = myCurrItems.indexOf(thisEnum);
+			if (iloc == -1){
+				//write cookie back
+				if (myCurrItems == ""){
+					var newCookie = thisEnum;
+				}else{
+					var newCookie = myCurrItems  +  "|" + thisEnum;
+				}
+				var cookieName = "myItems";	var cookieValue = newCookie;
+				var theCookie = cookieName + "=" + cookieValue;
+				document.cookie = theCookie;
+				request_thisThere('/' + sv,'melb');
+				//document.getElementById('melb').innerHTML = newCookie;
+			}else{
+				alert('The equipment already exists in your list.');
+			}	
+	} else {	alert('please enable cookies for this to work.');}
+}
+function addToList_cb(obj){
+	//alert(obj);
+	//document.getElementById('melb').innerHTML = obj;
+} 
+//=============================================================================================================//
+function getCookie(searchName)
+{
+	var nameEQ = searchName + "=";
+	var ca = document.cookie.split(';');
+	for(var i=0;i < ca.length;i++) {
+		var c = ca[i];
+		while (c.charAt(0)==' ') c = c.substring(1,c.length);
+		if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+	}
+	return null;
+  //var cookies = document.cookie.split(";");
+//
+ // for (var i = 0; i < cookies.length; i++)
+  //{
+   // var cookieCrumbs = cookies[i].split("=");
+    //var cookieName = cookieCrumbs[0]; 
+    //var cookieValue = cookieCrumbs[1]; 
+    //if (cookieName == searchName)
+   // {
+    //  return cookieValue;
+   // }
+ // }
+  //return false;
+}
+function clearMyItems(thisCookie)
+{
+	var myCurrItems = getCookie(thisCookie);
+	var newCookie = ""; var cookieName = "myItems";	var cookieValue = newCookie;
+	var theCookie = cookieName + "=" + cookieValue;
+	document.cookie = theCookie;
+	request_thisThere('../ownerdirect-sub/_views/dsp_myItems','melb');
+}
+function removeItem(thisCookie,thisItem,sv,fl)
+{
+	var myCurrItems = getCookie(thisCookie);
+	var irem = myCurrItems.replace(thisItem,"");
+	var nC = irem.replace("||","|");
+	var cookieName = "myItems";	var cookieValue = nC;
+	var theCookie = cookieName + "=" + cookieValue;
+	document.cookie = theCookie;
+	//var newCookie = ""; var cookieName = "myItems";	var cookieValue = newCookie;
+	//var theCookie = cookieName + "=" + cookieValue;
+	//document.cookie = theCookie;
+	if (fl != 0){
+		request_thisThere('/' + sv,'melFullPage');
+	}else{
+		request_thisThere('/' + sv,'melb');
+	}
+}
+function cmelc(){
+		var cookieEx = getCookie("myItems");
+		//alert(cookieEx);
+		if (cookieEx == false || cookieEx == undefined) {
+				var cookieName = "myItems";	var cookieValue = "mel";
+				var theCookie = cookieName + "=" + cookieValue;
+				document.cookie = theCookie;
+		}
+}
+//=============================================================================================================//
+//cmelc();
+</script>
+<form action="" method="post" name="frmlogin" id="frmlogin" style="margin:0;padding:0;">
+<table border="0" cellspacing="0" cellpadding="0"><tr><td valign="middle" class="loginform"><img src="http://ownerdirect.empadvisers.com/images/log_icon.jpg" border="0" alt="" align="top"> Username: <input type="text" id="thisLogin" name="login" value="" size="18" class="loginform"> Password: <input type="password" id="thisPword" name="pword" value="" size="18" class="loginform"> <input type="image" src="http://ownerdirect.empadvisers.com/images/btn_login.jpg" alt="Submit" align="top" width="45" height="18" border="0" onclick="authenUser();return false;"></td></tr></table>
+<input type="Hidden" name="mspage" value="6">
+<input type="Hidden" name="fromLeftNav" value="true">
+<input type="Hidden" name="selind" value="#selind#">
+<input type="Hidden" name="keyword" value="#keyword#">
+<input type="Hidden" name="prevQstring" value="#prevQstring#">
+</form>
+                </td>
+                <td width="330" align="right" valign="middle" style="padding-right: 6px;width:350px;" nowrap>
+                    	<form action="../ownerdirect-sub/index_cfm" name="frmsearchcountrycity" id="frmsearchcountrycity" onsubmit="searchcitycountry();return false;" style="margin:0 0 0 0;padding:0 0 0 0;"><img src="http://ownerdirect.empadvisers.com/images/magni_icon.jpg" align="top"/> Search City or Country: <input type="text" id="searchcountrycity" class="loginform"/> <input type="image" src="http://ownerdirect.empadvisers.com/images/btn_go.jpg" height="18" width="25" border="0" alt="Submit" align="top" onclick="searchcitycountry();return false;"></form>
+								<script>
+								function searchcitycountry() {
+									+ document.getElementById("searchcountrycity").value + "#qlist";
+								}
+							</script>
+                </td>
+            </tr>
+            <!--Login and Search Ends Here-->
+            <!--Navigation 1 Starts Here-->
+            <tr class="nav1" style="height:10px;">
+            	<td class="tag" style="letter-spacing: 1px;font-size:1px;height:10px;"><a name="qlist"></a>&nbsp;</td>
+                <td align="right" style="padding-right: 6px;font-size:1px;height:10px;">&nbsp;</td>
+            </tr>
+            <!--Navigation 1 Ends Here-->
+            <tr>
+            	<td height="172" colspan="2">
+						<script language="javascript">
+							if (AC_FL_RunContent == 0) {
+								alert("This page requires AC_RunActiveContent.js.");
+							} else {
+								AC_FL_RunContent(
+									'codebase', 'http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=9,0,0,0',
+									'width', '961',
+									'height', '172',
+									'src', 'EMP_OwnerDirect_Header',
+									'quality', 'best',
+									'pluginspage', 'http://www.macromedia.com/go/getflashplayer',
+									'align', 'middle',
+									'play', 'true',
+									'loop', 'true',
+									'scale', 'showall',
+									'wmode', 'window',
+									'devicefont', 'false',
+									'id', 'EMP_OwnerDirect_Header',
+									'bgcolor', '#ffffff',
+									'name', 'EMP_OwnerDirect_Header',
+									'menu', 'true',
+									'allowFullScreen', 'false',
+									'allowScriptAccess','sameDomain',
+									'movie', 'EMP_OwnerDirect_Header',
+									'salign', ''
+									); //end AC code
+							}
+						</script>
+						<noscript>
+							<object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" codebase="../pub/shockwave/cabs/flash/swflash.cab" width="961" height="172" id="EMP_OwnerDirect_Header" align="middle">
+							<param name="allowScriptAccess" value="sameDomain"/>
+							<param name="allowFullScreen" value="false"/>
+							<param name="movie" value="EMP_OwnerDirect_Header.swf"/><param name="quality" value="best"/><param name="bgcolor" value="#ffffff"/>	<embed src="http://ownerdirect.empadvisers.com/EMP_OwnerDirect_Header.swf" quality="best" bgcolor="#ffffff" width="961" height="172" name="EMP_OwnerDirect_Header" align="middle" allowscriptaccess="sameDomain" allowfullscreen="false" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/go/getflashplayer"/>
+							</object>
+						</noscript>
+					</td>
+            </tr>
+            <!--Navigation 2 Starts Here-->
+            <tr>
+            	<td colspan="2" bgcolor="#695a9b" height="26">
+                	<table height="26" cellpadding="0" cellspacing="0" border="0" bgcolor="#695a9b" width="100%" background="http://ownerdirect.empadvisers.com/images/nav2.gif">
+                    	<tr>
+                        	<td align="center" valign="middle" nowrap><a href="../ownerdirect-sub/index_cfm" class="navb">Home</a></td>
+                        	<td align="center" valign="middle" nowrap><a href="../ownerdirect-sub/fa-np" class="navb">List Your Property</a></td>
+                        	<td align="center" valign="middle" nowrap><a href="##" class="navb">The Owner Direct Advantage</a></td>
+                        	<td align="center" valign="middle" nowrap><a href="/" class="navb">Terms and Conditions</a></td>
+                        	<td align="center" valign="middle" nowrap width="100%">&nbsp;</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <!--Navigation 2 Ends Here-->
+        </table>
+    </td>
+  </tr>
+  <!--Header Ends Here-->
+  <!--Main Contents Starts Here-->
+  <tr>
+  	<td valign="top" style="padding-top:20px;">
+    	<table cellpadding="0" cellspacing="0" border="0" width="100%"><!--Table for Main Contents-->
+        	<tr>
+            	<!--Content A Starts Here-->
+                <td width="280" valign="top">
+                	<table border="0" width="100%" cellpadding="0" cellspacing="0">
+                    	<tr>
+                        	<!--Featured Property Starts Here-->
+                        	<td align="left" style="padding-left:20px;">
+                            </td>
+                            <!--Featured Property Ends Here-->
+                        </tr>
+						<tr><td>&nbsp;</td></tr>
+                        <tr>
+                        	<!--Advertised Listings Starts Here-->
+                        	<td align="left" style="padding-left:20px;">
+                            	<table cellspacing="0" cellpadding="0" width="241" border="0">
+                                	<tr>
+                                    	<td class="head" style="background-image:url(http://ownerdirect.empadvisers.com/images/bg_title.gif);height:23px;"><img style="float:left;" src="http://ownerdirect.empadvisers.com/images/circle.jpg"/>&nbsp;Advertised Listings</td>
+                                    </tr>
+                                    <tr>
+                                    	<td valign="top" align="left" style="background-color:#d3cee8;">
+<table border="0" width="207" cellpadding="0" cellspacing="0" style="background-color:#d3cee8;">
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-18106_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->Mojacar, spain<br/>
+	<!--Price--><span style="display:block;margin-top:5px;">Sale Price:<br>GBP        52,000.00
+	</span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-18658_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->Pleven, bulgaria<br/>
+	<!--Price--><span style="display:block;margin-top:5px;">Sale Price:<br>EUR        75,000.00
+	</span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-18499_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->Montigny Sur Vence, france<br/>
+	<!--Price--><span style="display:block;margin-top:5px;">Sale Price:<br>EUR       320,000.00
+	</span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-15371_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->Gympie, QLD, australia<br/>
+	<!--Price--><span style="display:block;margin-top:5px;">Sale Price:<br>AUD       625,000.00
+	</span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-18660_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->Erin, france<br/>
+	<!--Price--><span style="display:block;margin-top:5px;">Sale Price:<br>EUR       350,000.00
+	</span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+</table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                    	<td align="center" style="font-family:Verdana, Arial, Helvetica, sans-serif; font-size: 9px; color: #9ea9af;background-color:#d3cee8;" valign="top">CLICK LISTINGS FOR MORE DETAILS</td>
+                                    </tr>
+									<tr><td><img src="http://ownerdirect.empadvisers.com/images/bg_tbottom.gif" width="241" height="9" alt="" border="0"></td></tr>
+                                </table>
+                            </td>
+                            <!--Advertised Listings Ends Here-->
+                        </tr>
+						<tr><td>&nbsp;</td></tr>
+                    </table>
+                </td>
+                <!--Content A Ends Here-->
+                <!--Content B Stars Here-->
+                <td width="683" valign="top">
+                	<table cellpadding="0" cellspacing="0" border="0" width="683" id="tblmain">
+						<tr>
+							<td>
+										<table width="700" border="0" cellspacing="0" cellpadding="0" style="width:700px;">
+											<tr>
+												<td valign="top" align="left">
+  												<span class="normaltxt" id="mainBodyArea">
+													<span id="gobacklink" style="display:none;margin-bottom:5px;padding-left:15px;"></span>
+														<div style="margin-left: 5px; width:100%;">
+			<table width="664" border="0" cellpadding="0" cellspacing="0" style="margin-left:12px;margin-top:-10px;">
+				<tr><td colspan="0" width="100%"><img src="http://ownerdirect.empadvisers.com/img/spacer.gif" width="1" height="10"></td></tr>
+				<tr>
+					<td align="left" valign="top" class="mainContNP">
+<div style="padding: 2px;">
+<div id="npTitle" style="background-color:#9c2f80; color:#FFFFFF; padding: 2px; border-bottom:1px solid #ffffff; font-weight:bold;padding-left:5px;">
+		Owner Direct Registration
+</div>
+<div style="width:100%; padding: 10px 8px 0px 8px;" id="npCont">
+<div id="formContainerEdit" style=" position:absolute; width:475px; height:0%; visibility:hidden; clear:both; z-index:50">
+	<strong>Please edit your personal information here:</strong><br/><br/>
+<form method="POST" name="oapreregFormEdit" id="oapreregFormEdit">
+        <table border="0" align="left">
+			<tr><td valign="top" colspan="2" height="1" style="border-bottom:1px dotted #ccc;"></td></tr>
+			<tr>
+              <td align="left" colspan="2">
+			  <input type="hidden" name="uid" value="">
+					<input type="hidden" name="preaucreg4" value="none">
+					<input type="hidden" name="formtype" value="mem">
+					<input type="hidden" name="frmtyp" value="mem">
+			  </td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="2">First Name</font></td>
+	              <td class="reqField">
+				  <input type="text" name="contact_firstname" id="contact_firstname" size="30" class="txtbox_w2norm" dojotype="ValidationTextBox" ucfirst="true" trim="true"/>
+				</td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="2">Last Name</font></td>
+              <td class="reqField">
+			  	<input type="text" name="contact_lastName" widgetid="contact_lastname" size="30" class="txtbox_w2norm" dojotype="ValidationTextBox" ucfirst="true" trim="true"/>
+			  </td>
+            </tr>
+			<tr>
+              <td align="left" valign="top"><font face="verdana" size="2">E-mail</font></td>
+    	        	<td valign="top" class="reqField">
+				  		<input type="TEXT" name="cemail" size="30" class="txtbox_w2norm" dojotype="EmailTextbox" widgetid="emailInputEdit" trim="true" invalidmessage="valid email is required" onblur="checkDup('oapreregFormEdit');">
+					</td>
+            </tr>
+			<tr>
+              <td align="left" valign="bottom"><font face="verdana" size="2">&nbsp;</font></td>
+              <td valign="top">
+			  	<span class="formNotes">
+				<font color="Red"><strong>Note:</strong></font><font color="black">Your email address will be your member login.<br/> If you edit or change your email address, your login will change too.</font>
+				</span>
+			  	</td>
+            </tr>
+			<tr><td valign="top" colspan="2" height="1" style="border-bottom:1px dotted #ccc;">
+				<div id="dupMessDivEdit" style="visibility:hidden; font-size:10px; font-weight:bold; color:#CC0000">&nbsp;</div>
+				<input type="hidden" name="dupemail" value="0"/>
+			</td></tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">Title</font></td>
+              <td><input type="TEXT" name="Contact_Title" size="30" value="" class="txtbox_w2norm" dojotype="ValidationTextBox"></td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">Company</font></td>
+              <td><input type="TEXT" name="Contact_Organization" size="30" value="" class="txtbox_w2norm" dojotype="ValidationTextBox"></td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">Street Address</font></td>
+              <td class="reqField"><input type="text" name="contact_streetaddress" size="30" class="txtbox_w2norm" dojotype="ValidationTextBox" ucfirst="true" trim="true"/></td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="2"><font size="-2">address cont.</font></font></td>
+              <td><input type="TEXT" name="Contact_Address2" size="30" value="" class="txtbox_w2norm" dojotype="ValidationTextBox"></td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">City</font></td>
+              <td class="reqField"><input type="text" name="contact_city" size="30" class="txtbox_w2norm" dojotype="ValidationTextBox" ucfirst="true" trim="true"/></td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">State/Province</font></td>
+              <td><input type="TEXT" name="Contact_State" size="30" value="" class="txtbox_w2norm" dojotype="ValidationTextBox"></td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">Postal Code</font></td>
+              <td class="reqField"><input type="text" name="contact_zipcode" size="15" class="txtbox_w2norm" dojotype="ValidationTextBox" ucfirst="true" trim="true"/></td>
+            </tr>
+            <tr>
+              <td align="left" valign="top"><font face="verdana" size="-2">Country</font></td>
+			   <td>
+				 <div id="countryField">
+				 	 <span class="txtbox_w" id="disp_cfne"></span>&nbsp;<img src="http://ownerdirect.empadvisers.com/img/flags/.gif" id="cflage" align="absmiddle"/>
+				 	<span class="formNotesLnk"><a href="javascript:;" onclick="goCombo('ccwdivedit');" class="formNotesLnk">change</a></span>
+				 </div>
+				 <div id="ccwdivedit" style="visibility:hidden; height: 0px;">
+					 <span class="formNotes">Choose your country from the list below.</span>
+				<select name="contact_country" size="1" class="txtboxCombo" onchange="newCountry('oapreregFormEdit', 'disp_cfne','disp_ctc1e','disp_ctc2e','cflage','ccwdivedit');" id="acdd">
+					 <option value="">Pull down to select
+						<option value="AFGHANISTAN-AF-93">AFGHANISTAN
+						<option value="ALBANIA-AL-355">ALBANIA
+						<option value="ALGERIA-DZ-213">ALGERIA
+						<option value="AMERICAN SAMOA-AS-684">AMERICAN SAMOA
+						<option value="ANDORRA-AD-376">ANDORRA
+						<option value="ANGOLA-AO-244">ANGOLA
+						<option value="ANGUILLA-AI-809">ANGUILLA
+						<option value="ANTARCTICA-AQ-672">ANTARCTICA
+						<option value="ANTIGUA AND BARBUDA-AG-1 268">ANTIGUA AND BARBUDA
+						<option value="ARGENTINA-AR-54">ARGENTINA
+						<option value="ARMENIA-AM-374">ARMENIA
+						<option value="ARUBA-AW-297">ARUBA
+						<option value="AUSTRALIA-AU-61">AUSTRALIA
+						<option value="AUSTRIA-AT-43">AUSTRIA
+						<option value="AZERBAIJAN-AZ-994">AZERBAIJAN
+						<option value="BAHAMAS-BS-1 242">BAHAMAS
+						<option value="BAHRAIN-BH-973">BAHRAIN
+						<option value="BANGLADESH-BD-880">BANGLADESH
+						<option value="BARBADOS-BB-1 246">BARBADOS
+						<option value="BELARUS-BY-375">BELARUS
+						<option value="BELGIUM-BE-32">BELGIUM
+						<option value="BELIZE-BZ-501">BELIZE
+						<option value="BENIN-BJ-229">BENIN
+						<option value="BERMUDA-BM-809">BERMUDA
+						<option value="BHUTAN-BT-975">BHUTAN
+						<option value="BOLIVIA-BO-591">BOLIVIA
+						<option value="BOSNIA AND HERZEGOVINA-BA-387">BOSNIA AND HERZEGOVINA
+						<option value="BOTSWANA-BW-267">BOTSWANA
+						<option value="BRAZIL-BR-55">BRAZIL
+						<option value="BRITISH INDIAN OCEAN TERRITORY-IO-246">BRITISH INDIAN OCEAN TERRITORY
+						<option value="BRUNEI DARUSSALAM-BN-673">BRUNEI DARUSSALAM
+						<option value="BULGARIA-BG-359">BULGARIA
+						<option value="BURKINA FASO-BF-226">BURKINA FASO
+						<option value="BURUNDI-BI-257">BURUNDI
+						<option value="CAMBODIA-KH-855">CAMBODIA
+						<option value="CAMEROON-CM-237">CAMEROON
+						<option value="CANADA-CA-1">CANADA
+						<option value="CAPE VERDE-CV-238">CAPE VERDE
+						<option value="CAYMAN ISLANDS-KY-996">CAYMAN ISLANDS
+						<option value="CENTRAL AFRICAN REPUBLIC-CF-236">CENTRAL AFRICAN REPUBLIC
+						<option value="CHAD-TD-235">CHAD
+						<option value="CHILE-CL-56">CHILE
+						<option value="CHINA-CN-86">CHINA
+						<option value="COLOMBIA-CO-57">COLOMBIA
+						<option value="COMOROS-KM-269">COMOROS
+						<option value="CONGO-CG-242">CONGO
+						<option value="COOK ISLANDS-CK-682">COOK ISLANDS
+						<option value="COSTA RICA-CR-506">COSTA RICA
+						<option value="COTE D'IVOIRE-CI-225">COTE D'IVOIRE
+						<option value="CROATIA-HR-385">CROATIA
+						<option value="CUBA-CU-53">CUBA
+						<option value="CYPRUS-CY-357">CYPRUS
+						<option value="CZECH REPUBLIC-CZ-420">CZECH REPUBLIC
+						<option value="DENMARK-DK-45">DENMARK
+						<option value="DJIBOUTI-DJ-253">DJIBOUTI
+						<option value="DOMINICA-DM-767">DOMINICA
+						<option value="DOMINICAN REPUBLIC-DO-809">DOMINICAN REPUBLIC
+						<option value="ECUADOR-EC-593">ECUADOR
+						<option value="EGYPT-EG-20">EGYPT
+						<option value="EL SALVADOR-SV-503">EL SALVADOR
+						<option value="EQUATORIAL GUINEA-GQ-240">EQUATORIAL GUINEA
+						<option value="ERITREA-ER-291">ERITREA
+						<option value="ESTONIA-EE-372">ESTONIA
+						<option value="ETHIOPIA-ET-251">ETHIOPIA
+						<option value="FALKLAND ISLANDS (MALVINAS)-FK-500">FALKLAND ISLANDS (MALVINAS)
+						<option value="FAROE ISLANDS-FO-298">FAROE ISLANDS
+						<option value="FEDERATED STATES OF MICRONESIA-FM-691">FEDERATED STATES OF MICRONESIA
+						<option value="FIJI-FJ-679">FIJI
+						<option value="FINLAND-FI-358">FINLAND
+						<option value="FRANCE-FR-33">FRANCE
+						<option value="FRENCH GUIANA-GF-594">FRENCH GUIANA
+						<option value="FRENCH POLYNESIA-PF-689">FRENCH POLYNESIA
+						<option value="GABON-GA-241">GABON
+						<option value="GAMBIA-GM-220">GAMBIA
+						<option value="GEORGIA-GE-995">GEORGIA
+						<option value="GERMANY-DE-49">GERMANY
+						<option value="GHANA-GH-233">GHANA
+						<option value="GIBRALTAR-GI-350">GIBRALTAR
+						<option value="GREECE-GR-30">GREECE
+						<option value="GREENLAND-GL-299">GREENLAND
+						<option value="GRENADA-GD-473">GRENADA
+						<option value="GUADELOUPE-GP-590">GUADELOUPE
+						<option value="GUAM-GU-671">GUAM
+						<option value="GUATEMALA-GT-502">GUATEMALA
+						<option value="GUINEA-GN-224">GUINEA
+						<option value="GUINEA-BISSAU-GW-245">GUINEA-BISSAU
+						<option value="GUYANA-GY-592">GUYANA
+						<option value="HAITI-HT-509">HAITI
+						<option value="HOLY SEE (VATICAN CITY STATE)-VA-379">HOLY SEE (VATICAN CITY STATE)
+						<option value="HONDURAS-HN-504">HONDURAS
+						<option value="HONG KONG-HK-852">HONG KONG
+						<option value="HUNGARY-HU-36">HUNGARY
+						<option value="ICELAND-IS-354">ICELAND
+						<option value="INDIA-IN-91">INDIA
+						<option value="INDONESIA-ID-62">INDONESIA
+						<option value="IRAQ-IQ-964">IRAQ
+						<option value="IRELAND-IE-353">IRELAND
+						<option value="ISLAMIC REPUBLIC OF IRAN-IR-98">ISLAMIC REPUBLIC OF IRAN
+						<option value="ISRAEL-IL-972">ISRAEL
+						<option value="ITALY-IT-39">ITALY
+						<option value="JAMAICA-JM-876">JAMAICA
+						<option value="JAPAN-JP-81">JAPAN
+						<option value="JORDAN-JO-962">JORDAN
+						<option value="KAZAKHSTAN-KZ-7">KAZAKHSTAN
+						<option value="KENYA-KE-254">KENYA
+						<option value="KIRIBATI-KI-686">KIRIBATI
+						<option value="KUWAIT-KW-965">KUWAIT
+						<option value="KYRGYZSTAN-KG-996">KYRGYZSTAN
+						<option value="LAO PEOPLE'S DEMOCRATIC REPUBLIC-LA-856">LAO PEOPLE'S DEMOCRATIC REPUBLIC
+						<option value="LATVIA-LV-371">LATVIA
+						<option value="LEBANON-LB-961">LEBANON
+						<option value="LESOTHO-LS-266">LESOTHO
+						<option value="LIBERIA-LR-231">LIBERIA
+						<option value="LIBYAN ARAB JAMAHIRIYA-LY-218">LIBYAN ARAB JAMAHIRIYA
+						<option value="LIECHTENSTEIN-LI-423">LIECHTENSTEIN
+						<option value="LITHUANIA-LT-370">LITHUANIA
+						<option value="LUXEMBOURG-LU-352">LUXEMBOURG
+						<option value="MACAO-MO-853">MACAO
+						<option value="MADAGASCAR-MG-261">MADAGASCAR
+						<option value="MALAWI-MW-265">MALAWI
+						<option value="MALAYSIA-MY-60">MALAYSIA
+						<option value="MALDIVES-MV-960">MALDIVES
+						<option value="MALI-ML-223">MALI
+						<option value="MALTA-MT-356">MALTA
+						<option value="MARSHALL ISLANDS-MH-692">MARSHALL ISLANDS
+						<option value="MARTINIQUE-MQ-596">MARTINIQUE
+						<option value="MAURITANIA-MR-222">MAURITANIA
+						<option value="MAURITIUS-MU-230">MAURITIUS
+						<option value="MAYOTTE-YT-269">MAYOTTE
+						<option value="MEXICO-MX-52">MEXICO
+						<option value="MONACO-MC-377">MONACO
+						<option value="MONGOLIA-MN-976">MONGOLIA
+						<option value="MOROCCO-MA-212">MOROCCO
+						<option value="MOZAMBIQUE-MZ-258">MOZAMBIQUE
+						<option value="MYANMAR-MM-95">MYANMAR
+						<option value="NAMIBIA-NA-264">NAMIBIA
+						<option value="NAURU-NR-674">NAURU
+						<option value="NEPAL-NP-977">NEPAL
+						<option value="NETHERLANDS-NL-31">NETHERLANDS
+						<option value="NETHERLANDS ANTILLES-AN-599">NETHERLANDS ANTILLES
+						<option value="NEW CALEDONIA-NC-687">NEW CALEDONIA
+						<option value="NEW ZEALAND-NZ-64">NEW ZEALAND
+						<option value="NICARAGUA-NI-505">NICARAGUA
+						<option value="NIGER-NE-227">NIGER
+						<option value="NIGERIA-NG-234">NIGERIA
+						<option value="NIUE-NU-683">NIUE
+						<option value="NORFOLK ISLAND-NF-672">NORFOLK ISLAND
+						<option value="NORTHERN MARIANA ISLANDS-MP-1 670">NORTHERN MARIANA ISLANDS
+						<option value="NORWAY-NO-47">NORWAY
+						<option value="OMAN-OM-968">OMAN
+						<option value="PAKISTAN-PK-92">PAKISTAN
+						<option value="PALAU-PW-680">PALAU
+						<option value="PALESTINIAN TERRITORY, OCCUPIED-PS-970">PALESTINIAN TERRITORY, OCCUPIED
+						<option value="PANAMA-PA-507">PANAMA
+						<option value="PAPUA NEW GUINEA-PG-675">PAPUA NEW GUINEA
+						<option value="PARAGUAY-PY-595">PARAGUAY
+						<option value="PERU-PE-51">PERU
+						<option value="PHILIPPINES-PH-63">PHILIPPINES
+						<option value="POLAND-PL-48">POLAND
+						<option value="PORTUGAL-PT-351">PORTUGAL
+						<option value="PUERTO RICO-PR-1 787">PUERTO RICO
+						<option value="QATAR-QA-974">QATAR
+						<option value="REPUBLIC OF KOREA-KR-82">REPUBLIC OF KOREA
+						<option value="REPUBLIC OF MOLDOVA-MD-373">REPUBLIC OF MOLDOVA
+						<option value="REUNION-RE-262">REUNION
+						<option value="ROMANIA-RO-40">ROMANIA
+						<option value="RUSSIAN FEDERATION-RU-7">RUSSIAN FEDERATION
+						<option value="RWANDA-RW-250">RWANDA
+						<option value="SAINT KITTS AND NEVIS-KN-869">SAINT KITTS AND NEVIS
+						<option value="SAINT LUCIA-LC-758">SAINT LUCIA
+						<option value="SAINT VINCENT AND THE GRENADINES-VC-784">SAINT VINCENT AND THE GRENADINES
+						<option value="SAMOA-WS-685">SAMOA
+						<option value="SAN MARINO-SM-378">SAN MARINO
+						<option value="SAO TOME AND PRINCIPE-ST-239">SAO TOME AND PRINCIPE
+						<option value="SAUDI ARABIA-SA-966">SAUDI ARABIA
+						<option value="SENEGAL-SN-221">SENEGAL
+						<option value="SERBIA AND MONTENEGRO-CS-381">SERBIA AND MONTENEGRO
+						<option value="SEYCHELLES-SC-248">SEYCHELLES
+						<option value="SIERRA LEONE-SL-232">SIERRA LEONE
+						<option value="SINGAPORE-SG-65">SINGAPORE
+						<option value="SLOVAKIA-SK-421">SLOVAKIA
+						<option value="SLOVENIA-SI-386">SLOVENIA
+						<option value="SOLOMON ISLANDS-SB-677">SOLOMON ISLANDS
+						<option value="SOMALIA-SO-252">SOMALIA
+						<option value="SOUTH AFRICA-ZA-27">SOUTH AFRICA
+						<option value="SOUTH GEORGIA AND THE SOUTH SANDWICH ISLANDS-GS-500">SOUTH GEORGIA AND THE SOUTH SANDWICH ISLANDS
+						<option value="SPAIN-ES-34">SPAIN
+						<option value="SRI LANKA-LK-94">SRI LANKA
+						<option value="SUDAN-SD-249">SUDAN
+						<option value="SURINAME-SR-597">SURINAME
+						<option value="SWAZILAND-SZ-268">SWAZILAND
+						<option value="SWEDEN-SE-46">SWEDEN
+						<option value="SWITZERLAND-CH-41">SWITZERLAND
+						<option value="SYRIAN ARAB REPUBLIC-SY-963">SYRIAN ARAB REPUBLIC
+						<option value="TAIWAN-TW-886">TAIWAN
+						<option value="TAJIKISTAN-TJ-992">TAJIKISTAN
+						<option value="THAILAND-TH-66">THAILAND
+						<option value="THE DEMOCRATIC REPUBLIC OF THE CONGO-CD-243">THE DEMOCRATIC REPUBLIC OF THE CONGO
+						<option value="THE FORMER YUGOSLAV REPUBLIC OF MACEDONIA-MK-389">THE FORMER YUGOSLAV REPUBLIC OF MACEDONIA
+						<option value="TIMOR-LESTE-TL-670">TIMOR-LESTE
+						<option value="TOGO-TG-228">TOGO
+						<option value="TOKELAU-TK-690">TOKELAU
+						<option value="TONGA-TO-676">TONGA
+						<option value="TRINIDAD AND TOBAGO-TT-868">TRINIDAD AND TOBAGO
+						<option value="TUNISIA-TN-216">TUNISIA
+						<option value="TURKEY-TR-90">TURKEY
+						<option value="TURKMENISTAN-TM-993">TURKMENISTAN
+						<option value="TUVALU-TV-688">TUVALU
+						<option value="UGANDA-UG-256">UGANDA
+						<option value="UKRAINE-UA-380">UKRAINE
+						<option value="UNITED ARAB EMIRATES-AE-971">UNITED ARAB EMIRATES
+						<option value="UNITED KINGDOM-GB-44">UNITED KINGDOM
+						<option value="UNITED REPUBLIC OF TANZANIA-TZ-255">UNITED REPUBLIC OF TANZANIA
+						<option value="UNITED STATES-US-1">UNITED STATES
+						<option value="UNITED STATES MINOR OUTLYING ISLANDS-UM-1">UNITED STATES MINOR OUTLYING ISLANDS
+						<option value="URUGUAY-UY-598">URUGUAY
+						<option value="UZBEKISTAN-UZ-998">UZBEKISTAN
+						<option value="VANUATU-VU-678">VANUATU
+						<option value="VENEZUELA-VE-58">VENEZUELA
+						<option value="VIET NAM-VN-84">VIET NAM
+						<option value="VIRGIN ISLANDS, BRITISH-VG-284">VIRGIN ISLANDS, BRITISH
+						<option value="VIRGIN ISLANDS, U.S.-VI-1 340">VIRGIN ISLANDS, U.S.
+						<option value="YEMEN-YE-967">YEMEN
+						<option value="ZAMBIA-ZM-260">ZAMBIA
+						<option value="ZIMBABWE-ZW-263">ZIMBABWE
+				</select>
+				</div>
+				<input type="hidden" name="countryFull" value="" id="val_cfn"/>
+				<input type="hidden" name="countryid2" value="" id="val_cid2">
+				<input type="hidden" name="phonecc" value="" id="val_itc">
+			</td>
+			<tr><td valign="top" colspan="2" height="1" style="border-top:1px dotted #ccc;"><img src="http://ownerdirect.empadvisers.com/img/spacer.gif" height="1"/></td></tr>
+            </tr>
+          	<tr>
+              <td align="left"><font face="verdana" size="2">&nbsp;</td>
+              <td>
+                <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                  <tr>
+                    <td width="30" align="left">&nbsp;</td>
+                    <td width="60" align="center" class="formNotes">area code</td>
+					<td width="200" align="left" class="formNotes">phone number</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">Work Phone</font></td>
+              <td>
+                <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                  <tr>
+                    <td width="30" align="left">
+						<span id="disp_ctc1e">+</span>
+					</td>
+                    <td width="60" align="center"><input name="PhoneAreaCode" value="" size="6" maxlength="25" class="txtbox_w2norm" dojotype="ValidationTextBox"></td>
+                    <td width="200" align="left" class="reqField"><input name="phonenumber" size="14" maxlength="25" class="txtbox_w2norm" dojotype="ValidationTextBox" trim="true" invalidmessage="numeric"></td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">FAX</font></td>
+              <td>
+                <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                  <tr>
+                    <td width="30" align="left">
+						<span id="disp_ctc2e">+</span>
+					</td>
+                    <td width="60" align="center"><input name="FAXAreaCode" value="" size="6" maxlength="25" class="txtbox_w2norm" dojotype="ValidationTextBox"></td>
+                    <td width="200" align="left"><input name="FAXNumber" value="" size="14" maxlength="25" class="txtbox_w2norm" dojotype="ValidationTextBox"></td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+			<tr>
+              <td align="left"><font face="verdana" size="-2">Mobile Phone</font></td>
+			  <td valign="top"><input type="TEXT" name="mobileno" size="30" class="txtbox_w2norm" dojotype="ValidationTextBox"></td>	
+            </tr>
+			<tr style="display:none;">
+              <td align="left"><font face="verdana" size="-2">VAT Number</font></td>
+              <td><input type="TEXT" name="vatnum" size="30" class="txtbox_w2norm" dojotype="ValidationTextBox"></td>
+            </tr>
+			<tr>
+              <td align="left"><font face="verdana" size="-2">Remarks</font></td>
+              <td><textarea cols="20" rows="5" name="uremarks" id="uremarks" class="txtbox" style="width:199px;"></textarea>
+				  </td>
+            </tr>
+			<tr><td valign="top" colspan="2" height="1" style="border-bottom:1px dotted #ccc;"><br/></td></tr>
+			<tr>
+              <td align="left" valign="top"><font face="verdana" size="2">Your Login</font></td>
+              <td valign="top">
+			  	<input type="TEXT" name="nlogin_disp" id="nlogin_disp" size="30" required="Yes" class="txtbox_w2d" value="" disabled>
+				<input type="hidden" name="nlogin" id="nlogin" value=""><br>
+			  </td>
+            </tr>
+			<tr>
+              <td align="left" width="300" valign="bottom"><font face="verdana" size="2">New Password</font></td>
+              <td class="reqField">
+				  <span class="formNotes"><font color="Red"><strong>Note:</strong></font><font color="black">If you need to change your password, create a new one below:</font></span>
+			  	<input type="password" name="npword" size="30" class="txtbox_w2norm" dojotype="ValidationTextBox" ucfirst="false" trim="true"/>
+				<input type="hidden" name="ittip" value=""/>
+				</td>
+            </tr>
+			<tr>
+              <td align="left"><font face="verdana" size="-2">retype password</font></td>
+              <td class="reqField">
+			  	<input type="password" name="cnpword" widgetid="retypep" size="30" class="txtbox_w2norm" dojotype="ValidationTextBox" ucfirst="false" trim="true" onblur="checkPword('oapreregFormEdit')"/>
+				<img id="rtypepindEdit" src="http://ownerdirect.empadvisers.com/img/spacer.gif" height="15" width="16" align="absbottom"/>
+				</td>
+            </tr>
+			<tr><td align="right" valign="top"><br></td><td valign="top"><input type="hidden" name="npw" id="npw" value="0"><br></td></tr>
+			<tr>
+				<td align="right" valign="top"><br></td>
+				<td valign="top">
+					<table border="0">
+							<tr>	
+									<td valign="top"><button dojotype="Button" widgetid="cancelButton">&nbsp;&nbsp;<strong>Cancel</strong>&nbsp;<img src="http://ownerdirect.empadvisers.com/img/spacer.gif" height="20" width="1"/><img src="http://ownerdirect.empadvisers.com/img/ico_cancel.gif"/></button></td>
+									<td valign="top">
+														<button dojotype="Button" widgetid="submitButtonEdit" onclick="submitFormEditMem();">	
+											&nbsp;&nbsp;<strong>Submit Changes</strong>&nbsp;<img src="http://ownerdirect.empadvisers.com/img/spacer.gif" height="20" width="1"/><img src="http://ownerdirect.empadvisers.com/img/ico_submit.gif"/>
+										</button>
+									</td>
+									<td valign="center">
+										<img id="sendFormIco" src="http://ownerdirect.empadvisers.com/img/spacer.gif" align="top"><span id="sendFormTxt" style="visibility:hidden;">&nbsp;&nbsp;processing...</span>
+									</td>
+							</tr>
+						</table>
+				</td>
+			</tr>
+			<tr><td align="right" valign="top"><br></td><td valign="top"><br></td></tr>
+			<tr><td align="left" colspan="2" valign="top"><br>
+				<br/>
+				<strong>***</strong> All information supplied will remain strictly confidential. LSA will not give or sell information supplied here to any other Company, Individual, or Organization without your prior approval.
+			</td></tr>
+          </table> 
+</form>
+</div>
+<div id="tempContEditDiv" style=" position:absolute; width:640px; height:0%; visibility:hidden; clear:both; z-index:49">&nbsp;</div>
+<div id="formContainer" style="opacity:1.0; filter:alpha(opacity=100); width:640px;">
+<form method="POST" name="oapreregForm" id="oapreregForm">
+        <table border="0" style="width:640px;">
+			<tr>
+              <td align="left" colspan="2">
+			  <input type="hidden" name="uid" value="">
+					<input type="hidden" name="preaucreg4" value="none">
+					<input type="hidden" name="formtype" value="mem">
+					<img src="http://ownerdirect.empadvisers.com/images/signupimage.jpg" border="0" alt="" align="right" style="margin-top:20px;margin-left:40px;">
+					<em><h1>Are you selling property?</h1></em>
+					<li class="signupli">Our database includes over 45,000 pre-qualified buyers</li>
+					<li class="signupli">You negotiate directly with buyers, without expensive brokers or agents</li>
+					<li class="signupli">Flexible system allows sale, long term or vacation rental, fractional ownership or even trades</li>
+					<li class="signupli">Minimal one-time listing fee, no commissions</li>
+					<li class="signupli">We have too many buyers and not enough sellers!</li>
+					Owner Direct is looking for investment-grade properties to sell.  The process is simple: just click for the registration form, supply the details… and your property will be promoted to a global database of property investors!<br/>
+					<br>
+					<img src="http://ownerdirect.empadvisers.com/images/registrationprice.jpg" width="300" height="50" alt="" border="0"><br>
+					<li class="signupli2">Email Campaign (42,000+ property investors)</li>
+					<li class="signupli2">Email Campaign (20,000+ real estate professionals)</li>
+					<li class="signupli2">2 Price changes allowed updated on email campaign</li>
+					<li class="signupli2">Listing on international property portals – 2 months</li>
+					<li class="signupli2">Listing on EMP Advisers websites – 4 months (Listing for Vacation Rentals 12 months)</li>
+					<li class="signupli2">Promotion and Marketing at relevant property shows around the world</li>
+					<br/>
+					Please provide the following information so we can process your membership registration:<br/><br/>
+			  </td>
+            </tr>
+            <tr>
+              <td align="left" width="30%"><font face="verdana" size="2">First Name</font></td>
+	              <td class="reqField" width="70%">
+				  <input type="text" name="contact_firstname" id="contact_firstname" size="30" class="txtbox" dojotype="ValidationTextBox" required="true" ucfirst="true" trim="true"/>
+				</td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="2">Last Name</font></td>
+              <td class="reqField">
+			  	<input type="text" name="contact_lastName" widgetid="contact_lastname" size="30" class="txtbox" dojotype="ValidationTextBox" required="true" ucfirst="true" trim="true"/>
+			  </td>
+            </tr>
+			<tr>
+              <td align="left" valign="top"><font face="verdana" size="2">E-mail</font></td>
+    	        	<td valign="top" class="reqField">
+				  		<input type="TEXT" name="cemail" size="30" class="txtbox" dojotype="EmailTextbox" widgetid="emailInput" trim="true" required="true" invalidmessage="valid email is required" onblur="checkDup('oapreregForm');">
+					</td>
+            </tr>
+			<tr><td valign="top" colspan="2" height="1" style="border-bottom:1px dotted #ccc;">
+				<div id="dupMessDiv" style="visibility:hidden; font-size:10px; font-weight:bold; color:#CC0000">&nbsp;</div>
+				<input type="hidden" name="dupemail" value="0"/>
+			</td></tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">Title</font></td>
+              <td><input type="TEXT" name="Contact_Title" size="30" value="" class="txtbox" dojotype="ValidationTextBox"></td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">Company</font></td>
+              <td><input type="TEXT" name="Contact_Organization" size="30" value="" class="txtbox" dojotype="ValidationTextBox"></td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">Street Address</font></td>
+              <td class="reqField"><input type="text" name="contact_streetaddress" size="30" class="txtbox" dojotype="ValidationTextBox" required="true" ucfirst="true" trim="true"/></td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="2"><font size="-2">address cont.</font></font></td>
+              <td><input type="TEXT" name="Contact_Address2" size="30" value="" class="txtbox" dojotype="ValidationTextBox"></td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">City</font></td>
+              <td class="reqField"><input type="text" name="contact_city" size="30" class="txtbox" dojotype="ValidationTextBox" required="true" ucfirst="true" trim="true"/></td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">State/Province</font></td>
+              <td><input type="TEXT" name="Contact_State" size="30" value="" class="txtbox" dojotype="ValidationTextBox"></td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">Postal Code</font></td>
+              <td class="reqField"><input type="text" name="contact_zipcode" size="15" class="txtbox" dojotype="ValidationTextBox" required="true" ucfirst="true" trim="true"/></td>
+            </tr>
+            <tr>
+              <td align="left" valign="top"><font face="verdana" size="-2">Country</font></td>
+			   <td>
+				 <div id="countryField">
+				 	 <span class="txtbox_w" id="disp_cfn"></span>&nbsp;<img src="http://ownerdirect.empadvisers.com/img/flags/.gif" id="cflag" align="absmiddle"/>
+				 	<span class="formNotesLnk"><a href="javascript:;" onclick="goCombo('ccwdiv');" class="formNotesLnk">change</a></span>
+				 </div>
+				 <script>document.getElementById("cflag").src = "images/blank.gif";</script>
+				 <div id="ccwdiv" style="visibility:hidden; height: 0px;">
+					 <span class="formNotes">Choose your country from the list below.</span>
+				<select name="contact_country" size="1" class="txtboxCombo" onchange="newCountry('oapreregForm', 'disp_cfn','disp_ctc1','disp_ctc2','cflag','ccwdiv');" id="acdd">
+					 <option value="">Pull down to select
+						<option value="AFGHANISTAN-AF-93">AFGHANISTAN
+						<option value="ALBANIA-AL-355">ALBANIA
+						<option value="ALGERIA-DZ-213">ALGERIA
+						<option value="AMERICAN SAMOA-AS-684">AMERICAN SAMOA
+						<option value="ANDORRA-AD-376">ANDORRA
+						<option value="ANGOLA-AO-244">ANGOLA
+						<option value="ANGUILLA-AI-809">ANGUILLA
+						<option value="ANTARCTICA-AQ-672">ANTARCTICA
+						<option value="ANTIGUA AND BARBUDA-AG-1 268">ANTIGUA AND BARBUDA
+						<option value="ARGENTINA-AR-54">ARGENTINA
+						<option value="ARMENIA-AM-374">ARMENIA
+						<option value="ARUBA-AW-297">ARUBA
+						<option value="AUSTRALIA-AU-61">AUSTRALIA
+						<option value="AUSTRIA-AT-43">AUSTRIA
+						<option value="AZERBAIJAN-AZ-994">AZERBAIJAN
+						<option value="BAHAMAS-BS-1 242">BAHAMAS
+						<option value="BAHRAIN-BH-973">BAHRAIN
+						<option value="BANGLADESH-BD-880">BANGLADESH
+						<option value="BARBADOS-BB-1 246">BARBADOS
+						<option value="BELARUS-BY-375">BELARUS
+						<option value="BELGIUM-BE-32">BELGIUM
+						<option value="BELIZE-BZ-501">BELIZE
+						<option value="BENIN-BJ-229">BENIN
+						<option value="BERMUDA-BM-809">BERMUDA
+						<option value="BHUTAN-BT-975">BHUTAN
+						<option value="BOLIVIA-BO-591">BOLIVIA
+						<option value="BOSNIA AND HERZEGOVINA-BA-387">BOSNIA AND HERZEGOVINA
+						<option value="BOTSWANA-BW-267">BOTSWANA
+						<option value="BRAZIL-BR-55">BRAZIL
+						<option value="BRITISH INDIAN OCEAN TERRITORY-IO-246">BRITISH INDIAN OCEAN TERRITORY
+						<option value="BRUNEI DARUSSALAM-BN-673">BRUNEI DARUSSALAM
+						<option value="BULGARIA-BG-359">BULGARIA
+						<option value="BURKINA FASO-BF-226">BURKINA FASO
+						<option value="BURUNDI-BI-257">BURUNDI
+						<option value="CAMBODIA-KH-855">CAMBODIA
+						<option value="CAMEROON-CM-237">CAMEROON
+						<option value="CANADA-CA-1">CANADA
+						<option value="CAPE VERDE-CV-238">CAPE VERDE
+						<option value="CAYMAN ISLANDS-KY-996">CAYMAN ISLANDS
+						<option value="CENTRAL AFRICAN REPUBLIC-CF-236">CENTRAL AFRICAN REPUBLIC
+						<option value="CHAD-TD-235">CHAD
+						<option value="CHILE-CL-56">CHILE
+						<option value="CHINA-CN-86">CHINA
+						<option value="COLOMBIA-CO-57">COLOMBIA
+						<option value="COMOROS-KM-269">COMOROS
+						<option value="CONGO-CG-242">CONGO
+						<option value="COOK ISLANDS-CK-682">COOK ISLANDS
+						<option value="COSTA RICA-CR-506">COSTA RICA
+						<option value="COTE D'IVOIRE-CI-225">COTE D'IVOIRE
+						<option value="CROATIA-HR-385">CROATIA
+						<option value="CUBA-CU-53">CUBA
+						<option value="CYPRUS-CY-357">CYPRUS
+						<option value="CZECH REPUBLIC-CZ-420">CZECH REPUBLIC
+						<option value="DENMARK-DK-45">DENMARK
+						<option value="DJIBOUTI-DJ-253">DJIBOUTI
+						<option value="DOMINICA-DM-767">DOMINICA
+						<option value="DOMINICAN REPUBLIC-DO-809">DOMINICAN REPUBLIC
+						<option value="ECUADOR-EC-593">ECUADOR
+						<option value="EGYPT-EG-20">EGYPT
+						<option value="EL SALVADOR-SV-503">EL SALVADOR
+						<option value="EQUATORIAL GUINEA-GQ-240">EQUATORIAL GUINEA
+						<option value="ERITREA-ER-291">ERITREA
+						<option value="ESTONIA-EE-372">ESTONIA
+						<option value="ETHIOPIA-ET-251">ETHIOPIA
+						<option value="FALKLAND ISLANDS (MALVINAS)-FK-500">FALKLAND ISLANDS (MALVINAS)
+						<option value="FAROE ISLANDS-FO-298">FAROE ISLANDS
+						<option value="FEDERATED STATES OF MICRONESIA-FM-691">FEDERATED STATES OF MICRONESIA
+						<option value="FIJI-FJ-679">FIJI
+						<option value="FINLAND-FI-358">FINLAND
+						<option value="FRANCE-FR-33">FRANCE
+						<option value="FRENCH GUIANA-GF-594">FRENCH GUIANA
+						<option value="FRENCH POLYNESIA-PF-689">FRENCH POLYNESIA
+						<option value="GABON-GA-241">GABON
+						<option value="GAMBIA-GM-220">GAMBIA
+						<option value="GEORGIA-GE-995">GEORGIA
+						<option value="GERMANY-DE-49">GERMANY
+						<option value="GHANA-GH-233">GHANA
+						<option value="GIBRALTAR-GI-350">GIBRALTAR
+						<option value="GREECE-GR-30">GREECE
+						<option value="GREENLAND-GL-299">GREENLAND
+						<option value="GRENADA-GD-473">GRENADA
+						<option value="GUADELOUPE-GP-590">GUADELOUPE
+						<option value="GUAM-GU-671">GUAM
+						<option value="GUATEMALA-GT-502">GUATEMALA
+						<option value="GUINEA-GN-224">GUINEA
+						<option value="GUINEA-BISSAU-GW-245">GUINEA-BISSAU
+						<option value="GUYANA-GY-592">GUYANA
+						<option value="HAITI-HT-509">HAITI
+						<option value="HOLY SEE (VATICAN CITY STATE)-VA-379">HOLY SEE (VATICAN CITY STATE)
+						<option value="HONDURAS-HN-504">HONDURAS
+						<option value="HONG KONG-HK-852">HONG KONG
+						<option value="HUNGARY-HU-36">HUNGARY
+						<option value="ICELAND-IS-354">ICELAND
+						<option value="INDIA-IN-91">INDIA
+						<option value="INDONESIA-ID-62">INDONESIA
+						<option value="IRAQ-IQ-964">IRAQ
+						<option value="IRELAND-IE-353">IRELAND
+						<option value="ISLAMIC REPUBLIC OF IRAN-IR-98">ISLAMIC REPUBLIC OF IRAN
+						<option value="ISRAEL-IL-972">ISRAEL
+						<option value="ITALY-IT-39">ITALY
+						<option value="JAMAICA-JM-876">JAMAICA
+						<option value="JAPAN-JP-81">JAPAN
+						<option value="JORDAN-JO-962">JORDAN
+						<option value="KAZAKHSTAN-KZ-7">KAZAKHSTAN
+						<option value="KENYA-KE-254">KENYA
+						<option value="KIRIBATI-KI-686">KIRIBATI
+						<option value="KUWAIT-KW-965">KUWAIT
+						<option value="KYRGYZSTAN-KG-996">KYRGYZSTAN
+						<option value="LAO PEOPLE'S DEMOCRATIC REPUBLIC-LA-856">LAO PEOPLE'S DEMOCRATIC REPUBLIC
+						<option value="LATVIA-LV-371">LATVIA
+						<option value="LEBANON-LB-961">LEBANON
+						<option value="LESOTHO-LS-266">LESOTHO
+						<option value="LIBERIA-LR-231">LIBERIA
+						<option value="LIBYAN ARAB JAMAHIRIYA-LY-218">LIBYAN ARAB JAMAHIRIYA
+						<option value="LIECHTENSTEIN-LI-423">LIECHTENSTEIN
+						<option value="LITHUANIA-LT-370">LITHUANIA
+						<option value="LUXEMBOURG-LU-352">LUXEMBOURG
+						<option value="MACAO-MO-853">MACAO
+						<option value="MADAGASCAR-MG-261">MADAGASCAR
+						<option value="MALAWI-MW-265">MALAWI
+						<option value="MALAYSIA-MY-60">MALAYSIA
+						<option value="MALDIVES-MV-960">MALDIVES
+						<option value="MALI-ML-223">MALI
+						<option value="MALTA-MT-356">MALTA
+						<option value="MARSHALL ISLANDS-MH-692">MARSHALL ISLANDS
+						<option value="MARTINIQUE-MQ-596">MARTINIQUE
+						<option value="MAURITANIA-MR-222">MAURITANIA
+						<option value="MAURITIUS-MU-230">MAURITIUS
+						<option value="MAYOTTE-YT-269">MAYOTTE
+						<option value="MEXICO-MX-52">MEXICO
+						<option value="MONACO-MC-377">MONACO
+						<option value="MONGOLIA-MN-976">MONGOLIA
+						<option value="MOROCCO-MA-212">MOROCCO
+						<option value="MOZAMBIQUE-MZ-258">MOZAMBIQUE
+						<option value="MYANMAR-MM-95">MYANMAR
+						<option value="NAMIBIA-NA-264">NAMIBIA
+						<option value="NAURU-NR-674">NAURU
+						<option value="NEPAL-NP-977">NEPAL
+						<option value="NETHERLANDS-NL-31">NETHERLANDS
+						<option value="NETHERLANDS ANTILLES-AN-599">NETHERLANDS ANTILLES
+						<option value="NEW CALEDONIA-NC-687">NEW CALEDONIA
+						<option value="NEW ZEALAND-NZ-64">NEW ZEALAND
+						<option value="NICARAGUA-NI-505">NICARAGUA
+						<option value="NIGER-NE-227">NIGER
+						<option value="NIGERIA-NG-234">NIGERIA
+						<option value="NIUE-NU-683">NIUE
+						<option value="NORFOLK ISLAND-NF-672">NORFOLK ISLAND
+						<option value="NORTHERN MARIANA ISLANDS-MP-1 670">NORTHERN MARIANA ISLANDS
+						<option value="NORWAY-NO-47">NORWAY
+						<option value="OMAN-OM-968">OMAN
+						<option value="PAKISTAN-PK-92">PAKISTAN
+						<option value="PALAU-PW-680">PALAU
+						<option value="PALESTINIAN TERRITORY, OCCUPIED-PS-970">PALESTINIAN TERRITORY, OCCUPIED
+						<option value="PANAMA-PA-507">PANAMA
+						<option value="PAPUA NEW GUINEA-PG-675">PAPUA NEW GUINEA
+						<option value="PARAGUAY-PY-595">PARAGUAY
+						<option value="PERU-PE-51">PERU
+						<option value="PHILIPPINES-PH-63">PHILIPPINES
+						<option value="POLAND-PL-48">POLAND
+						<option value="PORTUGAL-PT-351">PORTUGAL
+						<option value="PUERTO RICO-PR-1 787">PUERTO RICO
+						<option value="QATAR-QA-974">QATAR
+						<option value="REPUBLIC OF KOREA-KR-82">REPUBLIC OF KOREA
+						<option value="REPUBLIC OF MOLDOVA-MD-373">REPUBLIC OF MOLDOVA
+						<option value="REUNION-RE-262">REUNION
+						<option value="ROMANIA-RO-40">ROMANIA
+						<option value="RUSSIAN FEDERATION-RU-7">RUSSIAN FEDERATION
+						<option value="RWANDA-RW-250">RWANDA
+						<option value="SAINT KITTS AND NEVIS-KN-869">SAINT KITTS AND NEVIS
+						<option value="SAINT LUCIA-LC-758">SAINT LUCIA
+						<option value="SAINT VINCENT AND THE GRENADINES-VC-784">SAINT VINCENT AND THE GRENADINES
+						<option value="SAMOA-WS-685">SAMOA
+						<option value="SAN MARINO-SM-378">SAN MARINO
+						<option value="SAO TOME AND PRINCIPE-ST-239">SAO TOME AND PRINCIPE
+						<option value="SAUDI ARABIA-SA-966">SAUDI ARABIA
+						<option value="SENEGAL-SN-221">SENEGAL
+						<option value="SERBIA AND MONTENEGRO-CS-381">SERBIA AND MONTENEGRO
+						<option value="SEYCHELLES-SC-248">SEYCHELLES
+						<option value="SIERRA LEONE-SL-232">SIERRA LEONE
+						<option value="SINGAPORE-SG-65">SINGAPORE
+						<option value="SLOVAKIA-SK-421">SLOVAKIA
+						<option value="SLOVENIA-SI-386">SLOVENIA
+						<option value="SOLOMON ISLANDS-SB-677">SOLOMON ISLANDS
+						<option value="SOMALIA-SO-252">SOMALIA
+						<option value="SOUTH AFRICA-ZA-27">SOUTH AFRICA
+						<option value="SOUTH GEORGIA AND THE SOUTH SANDWICH ISLANDS-GS-500">SOUTH GEORGIA AND THE SOUTH SANDWICH ISLANDS
+						<option value="SPAIN-ES-34">SPAIN
+						<option value="SRI LANKA-LK-94">SRI LANKA
+						<option value="SUDAN-SD-249">SUDAN
+						<option value="SURINAME-SR-597">SURINAME
+						<option value="SWAZILAND-SZ-268">SWAZILAND
+						<option value="SWEDEN-SE-46">SWEDEN
+						<option value="SWITZERLAND-CH-41">SWITZERLAND
+						<option value="SYRIAN ARAB REPUBLIC-SY-963">SYRIAN ARAB REPUBLIC
+						<option value="TAIWAN-TW-886">TAIWAN
+						<option value="TAJIKISTAN-TJ-992">TAJIKISTAN
+						<option value="THAILAND-TH-66">THAILAND
+						<option value="THE DEMOCRATIC REPUBLIC OF THE CONGO-CD-243">THE DEMOCRATIC REPUBLIC OF THE CONGO
+						<option value="THE FORMER YUGOSLAV REPUBLIC OF MACEDONIA-MK-389">THE FORMER YUGOSLAV REPUBLIC OF MACEDONIA
+						<option value="TIMOR-LESTE-TL-670">TIMOR-LESTE
+						<option value="TOGO-TG-228">TOGO
+						<option value="TOKELAU-TK-690">TOKELAU
+						<option value="TONGA-TO-676">TONGA
+						<option value="TRINIDAD AND TOBAGO-TT-868">TRINIDAD AND TOBAGO
+						<option value="TUNISIA-TN-216">TUNISIA
+						<option value="TURKEY-TR-90">TURKEY
+						<option value="TURKMENISTAN-TM-993">TURKMENISTAN
+						<option value="TUVALU-TV-688">TUVALU
+						<option value="UGANDA-UG-256">UGANDA
+						<option value="UKRAINE-UA-380">UKRAINE
+						<option value="UNITED ARAB EMIRATES-AE-971">UNITED ARAB EMIRATES
+						<option value="UNITED KINGDOM-GB-44">UNITED KINGDOM
+						<option value="UNITED REPUBLIC OF TANZANIA-TZ-255">UNITED REPUBLIC OF TANZANIA
+						<option value="UNITED STATES-US-1">UNITED STATES
+						<option value="UNITED STATES MINOR OUTLYING ISLANDS-UM-1">UNITED STATES MINOR OUTLYING ISLANDS
+						<option value="URUGUAY-UY-598">URUGUAY
+						<option value="UZBEKISTAN-UZ-998">UZBEKISTAN
+						<option value="VANUATU-VU-678">VANUATU
+						<option value="VENEZUELA-VE-58">VENEZUELA
+						<option value="VIET NAM-VN-84">VIET NAM
+						<option value="VIRGIN ISLANDS, BRITISH-VG-284">VIRGIN ISLANDS, BRITISH
+						<option value="VIRGIN ISLANDS, U.S.-VI-1 340">VIRGIN ISLANDS, U.S.
+						<option value="YEMEN-YE-967">YEMEN
+						<option value="ZAMBIA-ZM-260">ZAMBIA
+						<option value="ZIMBABWE-ZW-263">ZIMBABWE
+				</select>
+				</div>
+					<input type="hidden" name="countryFull" value="" id="val_cfn"/>
+					<input type="hidden" name="countryid2" value="" id="val_cid2">
+					<input type="hidden" name="phonecc" value="" id="val_itc">
+			</td>
+			<tr><td valign="top" colspan="2" height="1" style="border-top:1px dotted #ccc;"><img src="http://ownerdirect.empadvisers.com/img/spacer.gif" height="1"/></td></tr>
+            </tr>
+          	<tr>
+              <td align="left"><font face="verdana" size="2">&nbsp;</font></td>
+              <td>
+                <table border="0" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td width="15" align="left">&nbsp;</td>
+                    <td width="70" align="center" class="formNotes">area code</td>
+					<td width="90" align="center" class="formNotes">phone number</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">Work Phone</font></td>
+              <td>
+                <table border="0" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td align="left" valign="middle" style="width:36px;">
+						<span id="disp_ctc1">+</span>
+					</td>
+                    <td width="60" align="center" valign="bottom"><input name="PhoneAreaCode" value="" size="6" maxlength="25" class="txtbox" dojotype="ValidationTextBox"></td>
+                    <td width="200" align="left" class="reqField" valign="bottom" style="line-height:9px;"><input name="phonenumber" size="14" maxlength="25" class="txtbox" dojotype="ValidationTextBox" trim="true" required="true" invalidmessage="numeric"></td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td align="left"><font face="verdana" size="-2">FAX</font></td>
+              <td>
+                <table border="0" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td align="left" valign="middle" style="width:36px;">
+						<span id="disp_ctc2">+</span>
+					</td>
+                    <td width="60" align="center" valign="middle"><input name="FAXAreaCode" value="" size="6" maxlength="25" class="txtbox" dojotype="ValidationTextBox"></td>
+                    <td width="200" align="left" valign="middle"><input name="FAXNumber" value="" size="14" maxlength="25" class="txtbox" dojotype="ValidationTextBox"></td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+			<tr>
+              <td align="left"><font face="verdana" size="-2">Mobile Phone</font></td>
+			  <td valign="top"><input type="TEXT" name="mobileno" size="30" class="txtbox" dojotype="ValidationTextBox"></td>	
+            </tr>
+			<tr style="display:none;">
+              <td align="left"><font face="verdana" size="-2">VAT Number</font></td>
+              <td><input type="TEXT" name="vatnum" size="30" class="txtbox" dojotype="ValidationTextBox"></td>
+            </tr>
+			<tr><td valign="top" colspan="2" height="1" style="border-bottom:1px dotted #ccc;"><br/></td></tr>
+			<tr style="display:none;">
+              <td align="left" valign="bottom"><font face="verdana" size="2">Your Login</font></td>
+              <td valign="top">
+			  	<span class="formNotes">
+				<font color="Red">Note: </font><font color="black">Your login will be your email address.</font><br/>
+				</span>
+			  	<input type="TEXT" name="nlogin_disp" id="nlogin_disp" size="30" class="txtbox_w2d" value="" disabled>
+				<input type="hidden" name="nlogin" id="nlogin" value=""><br>
+			  </td>
+            </tr>
+			<tr style="display:none;">
+              <td align="left" width="300"><font face="verdana" size="2">Password</font></td>
+              <td class="reqField">
+				<input type="hidden" name="npword" id="npword" value="defaultpassword">
+				</td>
+            </tr>
+			<tr style="display:none;">
+              <td align="left"><font face="verdana" size="-2">retype password</font></td>
+              <td class="reqField">
+				<input type="hidden" name="cnpword" id="cnpword" value="defaultpassword">
+				<img id="rtypepind" src="http://ownerdirect.empadvisers.com/img/spacer.gif" height="15" width="16" align="absbottom"/>
+				</td>
+            </tr>
+			<tr>
+              <td align="left"><font face="verdana" size="-2">Remarks</font></td>
+              <td><textarea cols="20" rows="5" name="uremarks" id="uremarks" class="txtbox" style="width:199px;"></textarea>
+				  </td>
+            </tr>
+			<tr><td align="right" valign="top"><br></td><td valign="top"><br></td></tr>
+			<tr>
+				<td align="right" valign="top"><br></td>
+				<td valign="top">
+					<table border="0">
+							<tr>	
+									<td valign="top"><button dojotype="Button" widgetid="cancelButton" onclick="location.href='../ownerdirect-sub/index_cfm';">&nbsp;&nbsp;<strong>Cancel</strong>&nbsp;<img src="http://ownerdirect.empadvisers.com/img/spacer.gif" height="20" width="1"/><img src="http://ownerdirect.empadvisers.com/img/ico_cancel.gif"/></button></td>
+									<td valign="top">
+										<button dojotype="Button" widgetid="submitButton">
+											&nbsp;&nbsp;<strong>Submit</strong>&nbsp;<img src="http://ownerdirect.empadvisers.com/img/spacer.gif" height="20" width="1"/><img src="http://ownerdirect.empadvisers.com/img/ico_submit.gif"/>
+										</button>
+									</td>
+									<td valign="center">
+										<img id="sendFormIco" src="http://ownerdirect.empadvisers.com/img/spacer.gif" align="top"><span id="sendFormTxt" style="visibility:hidden;">&nbsp;&nbsp;processing...</span>
+									</td>
+							</tr>
+						</table>
+				</td>
+			</tr>
+			<tr><td align="right" valign="top"><br></td><td valign="top"><br></td></tr>
+			<tr><td align="left" colspan="2" valign="top"><br>
+				<strong>***</strong> All information supplied will remain strictly confidential.<br/>
+				Owner Direct will not give or sell information supplied here to any<br>
+				other Company, Individual, or Organization without your prior approval.
+			</td></tr>
+          </table> 
+</form>
+</div>
+<div id="tcaopts" align="left" style="position: inherit; padding:10px; visibility:hidden; height:0px;">
+	<div style="position: absolute">
+				<table border="0">
+							<tr>	
+									<td valign="top"><button dojotype="Button" widgetid="tcano" onclick="tcaccept(0);">&nbsp;&nbsp;<strong>I don't Agree</strong>&nbsp;<img src="http://ownerdirect.empadvisers.com/img/spacer.gif" height="20" width="1"/><img src="http://ownerdirect.empadvisers.com/img/ico_cancel.gif"/></button></td>
+									<td valign="top">
+										<button dojotype="Button" widgetid="tcayes" onclick="tcaccept(1);">
+											&nbsp;&nbsp;<strong>I UNDERSTAND AND AGREE</strong>&nbsp;<img src="http://ownerdirect.empadvisers.com/img/spacer.gif" height="20" width="1"/><img src="http://ownerdirect.empadvisers.com/img/ico_submit.gif"/>
+										</button>
+									</td>
+							</tr>
+						</table>
+		</div>				
+</div>
+<div id="confOpts" align="left" style="position: inherit; padding:10px; visibility:hidden; height:0px;">
+	<div style="position: absolute">
+				<table border="0">
+							<tr>	
+									<td valign="top">
+										<button dojotype="Button" widgetid="tcayes" onclick="regConf(1);">
+											<strong>I Confirm. Submit my registration now.</strong>&nbsp;<img src="http://ownerdirect.empadvisers.com/img/spacer.gif" height="20" width="1"/><img src="http://ownerdirect.empadvisers.com/img/ico_submit.gif"/>
+										</button>
+									</td>
+									<td valign="center">
+										<img id="sendFormIco2" src="http://ownerdirect.empadvisers.com/img/spacer.gif" align="top"><span id="sendFormTxt2" style="visibility:hidden;">&nbsp;&nbsp;Processing...</span>
+									</td>
+							</tr>
+						</table>
+		</div>				
+</div>
+<br/><br/><br/>
+</div>
+</div>
+						<br/>
+					</td>
+				</tr>
+			</table></div>
+													</span>
+												</td>
+											</tr>
+										</table>
+							</td>
+						</tr>
+                    </table>
+                </td>
+                <!--Content B Ends Here-->
+            </tr>
+        </table>
+    </td>
+  </tr>
+  <!--Main Contents Ends Here-->
+</table>
+</td>
+<!--Main Table Starts Here-->
+<!--Right Shadow--><td style="background-image:url(http://ownerdirect.empadvisers.com/images/shadow_right.png); background-repeat:repeat-y; width:14px;">&nbsp;</td>
+</tr>
+</table>
+</td></tr>
+<tr>
+<td align="center" style="background-image:url(http://ownerdirect.empadvisers.com/images/bg_bottom.png);background-position: bottom; background-repeat: repeat-x;">
+	<table width="977" border="0" cellspacing="0" cellpadding="0">
+	  <!--Bottom Starts Here-->
+	  <tr>
+	  	<td style="width:11px;">&nbsp;</td>
+	    <td class="bottom">
+	    	<table height="111" width="963" cellpadding="0" cellspacing="0" border="0" style="padding-left: 1px; padding-right: 1px;">
+	        	<tr>
+	            	<td colspan="2" height="35" style="background-color:#56468c; padding-right: 12px;" align="right">
+	                	<a class="home2" href="../ownerdirect-sub/index_cfm">Home</a>
+<!-- START COMMENT  END COMMENT -->
+                  </td>
+	            </tr>
+	            <!--Copyrights and Links-->
+	            <tr>
+	            	<td class="ltext" height="76" valign="top" colspan="2" align="left">&copy; Copyrights 2009 EMP Advisers Owner Direct<br/>&nbsp;&nbsp;&nbsp;&nbsp;Powered by&nbsp;<img src="http://ownerdirect.empadvisers.com/images/fuse_icon.jpg"/>&nbsp;Fuseworx</td>
+	                <!-- START COMMENT  END COMMENT -->
+	            </tr>
+	        </table>
+	    </td>
+		<td style="background-image:url(http://ownerdirect.empadvisers.com/images/shadow_right.png); background-repeat:repeat-y; width:14px;">&nbsp;</td>
+	  </tr>
+	  <!--Bottom Ends Here-->
+	</table>
+</td>
+</tr>
+</table>
+		<form id="tcVarCont" name="tcVarCont" method="post">
+			<input type="hidden" name="uid" value="0"/>
+			<input type="hidden" name="contact_firstname" value="">
+			<input type="hidden" name="contact_lastname" value="">
+			<input type="hidden" name="contact_title" value="">
+			<input type="hidden" name="contact_organization" value="">
+			<input type="hidden" name="contact_streetaddress" value="">
+			<input type="hidden" name="contact_address2" value="">
+			<input type="hidden" name="contact_city" value="">
+			<input type="hidden" name="contact_state" value="">
+			<input type="hidden" name="contact_zipcode" value="">
+			<input type="hidden" name="contact_country" value="">
+			<input type="hidden" name="cid2" value="">
+			<input type="hidden" name="ctelc" value="">
+			<input type="hidden" name="cemail" value="">
+			<input type="hidden" name="phonecc" value="">
+			<input type="hidden" name="phoneareacode" value="">
+			<input type="hidden" name="phonenumber" value="">
+			<input type="hidden" name="faxcc" value="">
+			<input type="hidden" name="faxareacode" value="">
+			<input type="hidden" name="faxnumber" value="">
+			<input type="hidden" name="mobileno" value="">
+			<input type="hidden" name="vatnum" value="">
+			<input type="hidden" name="uremarks" value="">
+			<input type="hidden" name="login" value="">
+			<input type="hidden" name="ittip" value="">			
+			<input type="hidden" name="preaucreg4" value="">
+			<input type="hidden" name="formtype" value="">
+			<input type="hidden" name="hasdata" value="0"/>
+		</form>
+</body>
+</html>

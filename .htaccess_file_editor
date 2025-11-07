@@ -1,0 +1,747 @@
+# invoke rewrite engine
+RewriteEngine On
+RewriteBase /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/
+
+Options -Indexes
+<IfModule mod_negotiation.c>
+	Options -MultiViews
+</IfModule>
+
+# Specific redirections
+RewriteRule ^index\.html$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/ [L,R=301]
+RewriteCond %{QUERY_STRING} ^var=/country_reports\.php$
+RewriteRule ^_include_login_cr\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/_include_login_cr_var-_country_reports_php [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^var=/alnoor\.php$
+RewriteRule ^_include_login_lead\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/_include_login_lead_var-_alnoor_php [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=3ac29cd061922c4d9ca89128cd4e9b75$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-3ac29cd061922c4d9ca89128cd4e9b75 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=82df408e88393b02c17400b0871d6f36$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-82df408e88393b02c17400b0871d6f36 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=bee5340b19f93717338bbbda5bd7eee9$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-bee5340b19f93717338bbbda5bd7eee9 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=73d5c6db381f7c5b0c2d5df64ce899bb$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-73d5c6db381f7c5b0c2d5df64ce899bb [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=34d57e8765046344fb796395ce684be7$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-34d57e8765046344fb796395ce684be7 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=ffb99286b865623de95b8bb4c48b41fe$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-ffb99286b865623de95b8bb4c48b41fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=14e664de0c7cdb827e3438ab331802d6$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-14e664de0c7cdb827e3438ab331802d6 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=33d384a6821f361b2cf3a68725e4178d$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-33d384a6821f361b2cf3a68725e4178d [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=78be20d047997a18ab21fb650d4d6cc4$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-78be20d047997a18ab21fb650d4d6cc4 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=6aafeb87e9dce8098fb09ecb92f0ff20$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-6aafeb87e9dce8098fb09ecb92f0ff20 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mark=forums&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_mark-forums-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=3ac29cd061922c4d9ca89128cd4e9b75$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-3ac29cd061922c4d9ca89128cd4e9b75 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=ffb99286b865623de95b8bb4c48b41fe$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-ffb99286b865623de95b8bb4c48b41fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^redirect=privmsg\.php&folder=inbox$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_redirect-privmsg_php-folder-inbox [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^redirect=profile\.php&mode=editprofile$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_redirect-profile_php-mode-editprofile [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=3ac29cd061922c4d9ca89128cd4e9b75$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-3ac29cd061922c4d9ca89128cd4e9b75 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=ffb99286b865623de95b8bb4c48b41fe$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-ffb99286b865623de95b8bb4c48b41fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=sendpassword&sid=ffb99286b865623de95b8bb4c48b41fe$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-sendpassword-sid-ffb99286b865623de95b8bb4c48b41fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=102&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-102-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=106&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-106-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=107&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-107-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=2&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-2-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=51&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-51-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=96&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-96-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=99&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-99-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=3ac29cd061922c4d9ca89128cd4e9b75$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-3ac29cd061922c4d9ca89128cd4e9b75 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=ffb99286b865623de95b8bb4c48b41fe$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-ffb99286b865623de95b8bb4c48b41fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^search_id=unanswered&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_search_id-unanswered-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=1&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-1-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=10&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-10-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=11&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-11-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=12&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-12-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=13&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-13-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=14&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-14-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=15&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-15-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=16&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-16-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=17&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-17-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=2&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-2-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=3&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-3-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=4&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-4-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=5&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-5-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=6&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-6-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=7&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-7-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=8&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-8-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=9&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-9-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=11&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-11-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=12&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-12-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=125&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-125-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=146&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-146-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=15&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-15-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=159&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-159-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=16&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-16-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=162&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-162-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=163&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-163-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=164&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-164-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=7&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-7-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=73&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-73-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=93&sid=158fbb22fd4a270a29b2a12d7bf3f881$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-93-sid-158fbb22fd4a270a29b2a12d7bf3f881 [L,R=301,QSD]
+
+RewriteCond %{QUERY_STRING} ^user_id=2&show_event_month=true&$
+RewriteRule ^pages/event_detail\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/pages/event_detail_user_id-2-show_event_month-true- [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^user_id=2&show_event=true$
+RewriteRule ^pages/event_detail\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/pages/event_detail_user_id-2-show_event-true [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^search_id=unanswered&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_search_id-unanswered-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=1&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-1-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=2&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-2-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=107&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-107-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=164&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-164-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=5&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-5-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=6&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-6-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=96&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-96-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=7&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-7-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=106&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-106-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=159&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-159-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=8&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-8-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=3&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-3-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=4&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-4-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=9&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-9-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=10&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-10-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=2&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-2-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=7&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-7-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=11&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-11-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=12&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-12-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=12&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-12-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=13&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-13-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=16&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-16-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=16&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-16-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=51&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-51-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=73&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-73-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=14&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-14-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=15&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-15-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=17&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-17-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=93&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-93-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mark=forums&sid=85763d70673f4d02818e76245db23729$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_mark-forums-sid-85763d70673f4d02818e76245db23729 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^search_id=unanswered&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_search_id-unanswered-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=1&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-1-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=2&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-2-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=5&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-5-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=6&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-6-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=96&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-96-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=7&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-7-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=106&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-106-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=159&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-159-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=8&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-8-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=3&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-3-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=4&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-4-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=9&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-9-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=10&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-10-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=2&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-2-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=7&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-7-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=11&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-11-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=12&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-12-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=13&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-13-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=16&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-16-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=51&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-51-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=73&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-73-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=14&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-14-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=15&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-15-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=17&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-17-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=93&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-93-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mark=forums&sid=57d27990073bd2394f4f663fbfb837b1$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_mark-forums-sid-57d27990073bd2394f4f663fbfb837b1 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^search_id=unanswered&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_search_id-unanswered-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=1&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-1-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=96&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-96-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=2&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-2-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=5&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-5-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=6&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-6-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=7&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-7-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=8&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-8-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=3&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-3-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=2&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-2-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=15&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-15-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=4&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-4-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=9&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-9-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=10&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-10-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=7&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-7-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=11&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-11-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=12&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-12-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=12&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-12-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=13&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-13-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=16&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-16-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=16&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-16-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=51&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-51-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=73&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-73-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=14&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-14-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=11&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-11-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=15&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-15-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=17&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-17-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=93&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-93-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mark=forums&sid=05aa9a871706a0d17703d907cbd45408$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_mark-forums-sid-05aa9a871706a0d17703d907cbd45408 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^search_id=unanswered&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_search_id-unanswered-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=1&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-1-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=2&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-2-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=107&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-107-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=164&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-164-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=5&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-5-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=6&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-6-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=96&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-96-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=7&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-7-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=106&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-106-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=159&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-159-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=8&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-8-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=3&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-3-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=4&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-4-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=9&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-9-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=10&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-10-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=2&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-2-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=7&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-7-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=11&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-11-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=12&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-12-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=13&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-13-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=16&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-16-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=51&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-51-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=73&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-73-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=14&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-14-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=15&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-15-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=17&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-17-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=93&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-93-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mark=forums&sid=d1e4aac0c8fc866f36cb4daadc9bcabd$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_mark-forums-sid-d1e4aac0c8fc866f36cb4daadc9bcabd [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^search_id=unanswered&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_search_id-unanswered-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=1&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-1-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=2&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-2-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=5&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-5-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=6&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-6-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=96&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-96-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=7&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-7-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=106&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-106-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=159&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-159-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=8&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-8-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=3&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-3-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=4&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-4-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=9&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-9-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=10&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-10-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=2&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-2-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=7&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-7-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=11&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-11-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=12&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-12-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=13&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-13-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=16&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-16-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=viewprofile&u=51&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-viewprofile-u-51-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=73&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-73-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=14&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-14-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=15&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-15-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^f=17&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_f-17-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^p=93&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/viewtopic\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewtopic_p-93-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mark=forums&sid=2976aa83e614720e582cd02219f1400c$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_mark-forums-sid-2976aa83e614720e582cd02219f1400c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=a7b07d8bc445539166c530ac62cec109$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-a7b07d8bc445539166c530ac62cec109 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=a7b07d8bc445539166c530ac62cec109$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-a7b07d8bc445539166c530ac62cec109 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=a7b07d8bc445539166c530ac62cec109$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-a7b07d8bc445539166c530ac62cec109 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=a7b07d8bc445539166c530ac62cec109$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-a7b07d8bc445539166c530ac62cec109 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=a7b07d8bc445539166c530ac62cec109$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-a7b07d8bc445539166c530ac62cec109 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=a7b07d8bc445539166c530ac62cec109$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-a7b07d8bc445539166c530ac62cec109 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=d0a86780d2f22cbd2400652ef8cf34ef$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-d0a86780d2f22cbd2400652ef8cf34ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=d0a86780d2f22cbd2400652ef8cf34ef$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-d0a86780d2f22cbd2400652ef8cf34ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=d0a86780d2f22cbd2400652ef8cf34ef$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-d0a86780d2f22cbd2400652ef8cf34ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=d0a86780d2f22cbd2400652ef8cf34ef$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-d0a86780d2f22cbd2400652ef8cf34ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=d0a86780d2f22cbd2400652ef8cf34ef$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-d0a86780d2f22cbd2400652ef8cf34ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=d0a86780d2f22cbd2400652ef8cf34ef$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-d0a86780d2f22cbd2400652ef8cf34ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=sendpassword&sid=d0a86780d2f22cbd2400652ef8cf34ef$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-sendpassword-sid-d0a86780d2f22cbd2400652ef8cf34ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=abe2187dfd0c19e91c852fa4f7ca19e6$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-abe2187dfd0c19e91c852fa4f7ca19e6 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=abe2187dfd0c19e91c852fa4f7ca19e6$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-abe2187dfd0c19e91c852fa4f7ca19e6 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=abe2187dfd0c19e91c852fa4f7ca19e6$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-abe2187dfd0c19e91c852fa4f7ca19e6 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=abe2187dfd0c19e91c852fa4f7ca19e6$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-abe2187dfd0c19e91c852fa4f7ca19e6 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=abe2187dfd0c19e91c852fa4f7ca19e6$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-abe2187dfd0c19e91c852fa4f7ca19e6 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=abe2187dfd0c19e91c852fa4f7ca19e6$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-abe2187dfd0c19e91c852fa4f7ca19e6 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=sendpassword&sid=abe2187dfd0c19e91c852fa4f7ca19e6$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-sendpassword-sid-abe2187dfd0c19e91c852fa4f7ca19e6 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=ffb99286b865623de95b8bb4c48b41fe$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-ffb99286b865623de95b8bb4c48b41fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=ffb99286b865623de95b8bb4c48b41fe$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-ffb99286b865623de95b8bb4c48b41fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=535ad5e8ab627eb3440ff46558d645ef$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-535ad5e8ab627eb3440ff46558d645ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=535ad5e8ab627eb3440ff46558d645ef$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-535ad5e8ab627eb3440ff46558d645ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=535ad5e8ab627eb3440ff46558d645ef$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-535ad5e8ab627eb3440ff46558d645ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=535ad5e8ab627eb3440ff46558d645ef$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-535ad5e8ab627eb3440ff46558d645ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=535ad5e8ab627eb3440ff46558d645ef$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-535ad5e8ab627eb3440ff46558d645ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=535ad5e8ab627eb3440ff46558d645ef$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-535ad5e8ab627eb3440ff46558d645ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=e1a663a73585dda995922303184ddd6b$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-e1a663a73585dda995922303184ddd6b [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=e1a663a73585dda995922303184ddd6b$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-e1a663a73585dda995922303184ddd6b [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=e1a663a73585dda995922303184ddd6b$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-e1a663a73585dda995922303184ddd6b [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=e1a663a73585dda995922303184ddd6b$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-e1a663a73585dda995922303184ddd6b [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=e1a663a73585dda995922303184ddd6b$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-e1a663a73585dda995922303184ddd6b [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=e1a663a73585dda995922303184ddd6b$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-e1a663a73585dda995922303184ddd6b [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=e1a663a73585dda995922303184ddd6b$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_sid-e1a663a73585dda995922303184ddd6b [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=0262d0d8f6e771f889b22bc88ab49058$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-0262d0d8f6e771f889b22bc88ab49058 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=0262d0d8f6e771f889b22bc88ab49058$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-0262d0d8f6e771f889b22bc88ab49058 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=0262d0d8f6e771f889b22bc88ab49058$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-0262d0d8f6e771f889b22bc88ab49058 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=0262d0d8f6e771f889b22bc88ab49058$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-0262d0d8f6e771f889b22bc88ab49058 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=0262d0d8f6e771f889b22bc88ab49058$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-0262d0d8f6e771f889b22bc88ab49058 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=0262d0d8f6e771f889b22bc88ab49058$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-0262d0d8f6e771f889b22bc88ab49058 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=0262d0d8f6e771f889b22bc88ab49058$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_sid-0262d0d8f6e771f889b22bc88ab49058 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=aa012b6f8b1a362e65740bfceb45b922$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-aa012b6f8b1a362e65740bfceb45b922 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=aa012b6f8b1a362e65740bfceb45b922$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-aa012b6f8b1a362e65740bfceb45b922 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=aa012b6f8b1a362e65740bfceb45b922$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-aa012b6f8b1a362e65740bfceb45b922 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=aa012b6f8b1a362e65740bfceb45b922$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-aa012b6f8b1a362e65740bfceb45b922 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=aa012b6f8b1a362e65740bfceb45b922$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-aa012b6f8b1a362e65740bfceb45b922 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=aa012b6f8b1a362e65740bfceb45b922$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-aa012b6f8b1a362e65740bfceb45b922 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=aa012b6f8b1a362e65740bfceb45b922$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_sid-aa012b6f8b1a362e65740bfceb45b922 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=3b7cca8db1ac0887404427f1cf2bd538$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-3b7cca8db1ac0887404427f1cf2bd538 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=3b7cca8db1ac0887404427f1cf2bd538$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-3b7cca8db1ac0887404427f1cf2bd538 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=3b7cca8db1ac0887404427f1cf2bd538$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-3b7cca8db1ac0887404427f1cf2bd538 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=3b7cca8db1ac0887404427f1cf2bd538$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-3b7cca8db1ac0887404427f1cf2bd538 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=3b7cca8db1ac0887404427f1cf2bd538$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-3b7cca8db1ac0887404427f1cf2bd538 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=3b7cca8db1ac0887404427f1cf2bd538$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-3b7cca8db1ac0887404427f1cf2bd538 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=3ff78545e696fa5fe780cbbe5564df1b$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-3ff78545e696fa5fe780cbbe5564df1b [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=3ff78545e696fa5fe780cbbe5564df1b$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-3ff78545e696fa5fe780cbbe5564df1b [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=3ff78545e696fa5fe780cbbe5564df1b$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-3ff78545e696fa5fe780cbbe5564df1b [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=3ff78545e696fa5fe780cbbe5564df1b$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-3ff78545e696fa5fe780cbbe5564df1b [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=3ff78545e696fa5fe780cbbe5564df1b$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-3ff78545e696fa5fe780cbbe5564df1b [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=3ff78545e696fa5fe780cbbe5564df1b$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-3ff78545e696fa5fe780cbbe5564df1b [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=T1otTlpfUmVwb3J0X0VNUC5wZGY=&fileName=OZ-NZ-Report-EMP\.pdf$
+RewriteRule ^download_reg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/download_reg_sid-T1otTlpfUmVwb3J0X0VNUC5wZGY--fileName-OZ-NZ-Report-EMP_pdf [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=RU1QX1VBRV9yZXBvcnQucGRm&fileName=EMP-UAE-report\.pdf$
+RewriteRule ^download_reg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/download_reg_sid-RU1QX1VBRV9yZXBvcnQucGRm-fileName-EMP-UAE-report_pdf [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=U2NhbmRpbmF2aWFfRU1QLnBkZg==&fileName=Scandinavia_EMP\.pdf$
+RewriteRule ^download_reg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/download_reg_sid-U2NhbmRpbmF2aWFfRU1QLnBkZg---fileName-Scandinavia_EMP_pdf [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=7d99f0c0df5976d30cf1eab241eaa4fe$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-7d99f0c0df5976d30cf1eab241eaa4fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=7d99f0c0df5976d30cf1eab241eaa4fe$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-7d99f0c0df5976d30cf1eab241eaa4fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=7d99f0c0df5976d30cf1eab241eaa4fe$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-7d99f0c0df5976d30cf1eab241eaa4fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=7d99f0c0df5976d30cf1eab241eaa4fe$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-7d99f0c0df5976d30cf1eab241eaa4fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=7d99f0c0df5976d30cf1eab241eaa4fe$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-7d99f0c0df5976d30cf1eab241eaa4fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=7d99f0c0df5976d30cf1eab241eaa4fe$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-7d99f0c0df5976d30cf1eab241eaa4fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=sendpassword&sid=7d99f0c0df5976d30cf1eab241eaa4fe$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-sendpassword-sid-7d99f0c0df5976d30cf1eab241eaa4fe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=7175aad2aafe28056e791cf23e1e3e84$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-7175aad2aafe28056e791cf23e1e3e84 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=7175aad2aafe28056e791cf23e1e3e84$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-7175aad2aafe28056e791cf23e1e3e84 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=7175aad2aafe28056e791cf23e1e3e84$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-7175aad2aafe28056e791cf23e1e3e84 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=7175aad2aafe28056e791cf23e1e3e84$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-7175aad2aafe28056e791cf23e1e3e84 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=7175aad2aafe28056e791cf23e1e3e84$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-7175aad2aafe28056e791cf23e1e3e84 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=7175aad2aafe28056e791cf23e1e3e84$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-7175aad2aafe28056e791cf23e1e3e84 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=sendpassword&sid=7175aad2aafe28056e791cf23e1e3e84$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-sendpassword-sid-7175aad2aafe28056e791cf23e1e3e84 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=0842fe7d1190502846947ce93d1af58c$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-0842fe7d1190502846947ce93d1af58c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=0842fe7d1190502846947ce93d1af58c$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-0842fe7d1190502846947ce93d1af58c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=0842fe7d1190502846947ce93d1af58c$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-0842fe7d1190502846947ce93d1af58c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=0842fe7d1190502846947ce93d1af58c$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-0842fe7d1190502846947ce93d1af58c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=0842fe7d1190502846947ce93d1af58c$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-0842fe7d1190502846947ce93d1af58c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=0842fe7d1190502846947ce93d1af58c$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-0842fe7d1190502846947ce93d1af58c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=0842fe7d1190502846947ce93d1af58c$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_sid-0842fe7d1190502846947ce93d1af58c [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=55f2272a1a736131ba48838b4e0daebe$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-55f2272a1a736131ba48838b4e0daebe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=55f2272a1a736131ba48838b4e0daebe$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-55f2272a1a736131ba48838b4e0daebe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=55f2272a1a736131ba48838b4e0daebe$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-55f2272a1a736131ba48838b4e0daebe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=55f2272a1a736131ba48838b4e0daebe$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-55f2272a1a736131ba48838b4e0daebe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=55f2272a1a736131ba48838b4e0daebe$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-55f2272a1a736131ba48838b4e0daebe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=55f2272a1a736131ba48838b4e0daebe$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-55f2272a1a736131ba48838b4e0daebe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=55f2272a1a736131ba48838b4e0daebe$
+RewriteRule ^forum/viewforum\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/viewforum_sid-55f2272a1a736131ba48838b4e0daebe [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=18685204209eb0032d5908ff36da98ef$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-18685204209eb0032d5908ff36da98ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=18685204209eb0032d5908ff36da98ef$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-18685204209eb0032d5908ff36da98ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=18685204209eb0032d5908ff36da98ef$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-18685204209eb0032d5908ff36da98ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=18685204209eb0032d5908ff36da98ef$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-18685204209eb0032d5908ff36da98ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=18685204209eb0032d5908ff36da98ef$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-18685204209eb0032d5908ff36da98ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=18685204209eb0032d5908ff36da98ef$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-18685204209eb0032d5908ff36da98ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=sendpassword&sid=18685204209eb0032d5908ff36da98ef$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-sendpassword-sid-18685204209eb0032d5908ff36da98ef [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=a1d6cd5a6b18f16b0d63e2d25ed81e30$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-a1d6cd5a6b18f16b0d63e2d25ed81e30 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=a1d6cd5a6b18f16b0d63e2d25ed81e30$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-a1d6cd5a6b18f16b0d63e2d25ed81e30 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=a1d6cd5a6b18f16b0d63e2d25ed81e30$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-a1d6cd5a6b18f16b0d63e2d25ed81e30 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=a1d6cd5a6b18f16b0d63e2d25ed81e30$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-a1d6cd5a6b18f16b0d63e2d25ed81e30 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=a1d6cd5a6b18f16b0d63e2d25ed81e30$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-a1d6cd5a6b18f16b0d63e2d25ed81e30 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=a1d6cd5a6b18f16b0d63e2d25ed81e30$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-a1d6cd5a6b18f16b0d63e2d25ed81e30 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=3934a992cf63421ab749ffa2d153cd29$
+RewriteRule ^forum/index\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/index_sid-3934a992cf63421ab749ffa2d153cd29 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=3934a992cf63421ab749ffa2d153cd29$
+RewriteRule ^forum/search\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/search_sid-3934a992cf63421ab749ffa2d153cd29 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=register&sid=3934a992cf63421ab749ffa2d153cd29$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-register-sid-3934a992cf63421ab749ffa2d153cd29 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^sid=3934a992cf63421ab749ffa2d153cd29$
+RewriteRule ^forum/login\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/login_sid-3934a992cf63421ab749ffa2d153cd29 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^mode=editprofile&sid=3934a992cf63421ab749ffa2d153cd29$
+RewriteRule ^forum/profile\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/profile_mode-editprofile-sid-3934a992cf63421ab749ffa2d153cd29 [L,R=301,QSD]
+RewriteCond %{QUERY_STRING} ^folder=inbox&sid=3934a992cf63421ab749ffa2d153cd29$
+RewriteRule ^forum/privmsg\.php$ /scraping/files/live/empadvisers.com_simon_hedgefundhippy.com_f2c11hoh7s/forum/privmsg_folder-inbox-sid-3934a992cf63421ab749ffa2d153cd29 [L,R=301,QSD]
+
+# Create pretty URLs
+DirectorySlash Off
+
+RewriteCond %{THE_REQUEST} /([^.]+)\.html [NC]
+RewriteRule ^ %1 [NC,L,R=301]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} (.*)/$
+RewriteRule ^(.*)/$ $1 [NC,L,R=301]
+
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^ %{REQUEST_URI}.html [NC,L]
+# End: Create pretty URLs
+
+# Redirect all extensions to html
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^(.*)\.shtml$ $1.html [L,NC,R=301]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^(.*)\.phtml$ $1.html [L,NC,R=301]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^(.*)\.jhtml$ $1.html [L,NC,R=301]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^(.*)\.htm$ $1.html [L,NC,R=301]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^(.*)\.php$ $1.html [L,NC,R=301]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^(.*)\.aspx$ $1.html [L,NC,R=301]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^(.*)\.asp$ $1.html [L,NC,R=301]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^(.*)\.jsp$ $1.html [L,NC,R=301]
+RewriteCond %{QUERY_STRING} ^$
+RewriteRule ^(.*)\.apk$ $1.html [L,NC,R=301]
+# End: Redirect all extensions to html

@@ -1,0 +1,923 @@
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+	<script src="http://maps.google.com/maps?file=api&amp;v=1&amp;key=ABQIAAAAMkJ7DJTTdCy1qS-bR58RoxSaECh6Rmtai6AFuy3kG_riIE4UfxQXtY8oSsrugwzeDLgjhA5NAXlqHQ" type="text/javascript"></script>
+<title>EMP Advisers Owner Direct</title>
+	<link rel="canonical" href="https://empadvisers.com/ownerdirect-sub/index_cfm" />
+	<link rel="SHORTCUT ICON" href="http://ownerdirect.empadvisers.com/img/favicon.ico">
+	<style type="text/css">
+	<!--
+		@import url("http://ownerdirect.empadvisers.com/css/style.css");
+		@import url("http://ownerdirect.empadvisers.com/css/styles.css");
+		@import url("http://ownerdirect.empadvisers.com/css/water.css");
+	-->
+	</style>
+<!-- START COMMENT  END COMMENT -->	
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/overlib/overlib.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/overlib/overlib_fade.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/jsmx/engine.js"></script>
+<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/spry/SpryAccordion.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/myItems.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/miscFunc.js"></script>
+	<script language="javascript">
+	function logout(){
+		document.cookie = 'tuid=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+		document.cookie = 'unam=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+		document.cookie = 'myItems=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+	}
+	</script>
+	<script language="javascript">AC_FL_RunContent = 0;</script>
+	<script src="http://ownerdirect.empadvisers.com/AC_RunActiveContent.js" language="javascript"></script>
+	<script language="javascript"> AC_FL_RunContent = 0; </script>
+	<script language="javascript"> DetectFlashVer = 0; </script>
+	<script src="http://ownerdirect.empadvisers.com/AC_RunActiveContent.js" language="javascript"></script>
+	<script language="JavaScript" type="text/javascript">
+	<!--
+	// -----------------------------------------------------------------------------
+	// Globals
+	// Major version of Flash required
+	var requiredMajorVersion = 9;
+	// Minor version of Flash required
+	var requiredMinorVersion = 0;
+	// Revision of Flash required
+	var requiredRevision = 45;
+	// -----------------------------------------------------------------------------
+	// -->
+	</script>
+</head>
+<body topmargin="0" rightmargin="0" topmargin="0" bottommargin="0" marginheight="0" marginwidth="0">
+<div id="overDiv" style="position:absolute; visibility:hidden; z-index:1000;"></div>
+<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" style="background-image:url(http://ownerdirect.empadvisers.com/images/bg_top2.png); background-position: top; background-repeat: repeat-x;">
+<table align="center" cellpadding="0" cellspacing="0" border="0" width="963">
+<tr>
+<!--Left Shadow--><td style="background-image:url(http://ownerdirect.empadvisers.com/images/shadow_left.png); background-repeat:repeat-y; width:14px;">&nbsp;</td>
+<!--Main Table Starts Here-->
+<td>
+<table border="0" cellspacing="0" cellpadding="0" align="center" class="main">
+  <!--Header Starts Here-->
+  <tr>
+    <td valign="top" width="96" height="1">
+    	<table cellpadding="0" cellspacing="0" border="0" class="header">
+        	<!--Login and Search Starts Here-->
+        	<tr class="log">	
+            	<td valign="middle" style="padding-left: 6px;width:480px;" width="480" nowrap>
+						<script language="javascript">
+function request_this(showthis){
+	http_abe( "POST" , showthis , fake_callback );
+  }
+ function request_thisThere(showthis, where){
+ 	//alert(showthis);
+	//alert(where);
+	http_thisThere( "POST" , showthis , fake_callback, "", where);
+  }
+function fake_callback(obj){	
+   }
+function authenUser(){
+	//thisFa = 'secu.authenThisUser';
+	//thisParams = "login="+document.getElementById('thisLogin').value+"&pword="+document.getElementById('thisPword').value;
+	//urlDataCallPlusStem	=	urlDataCall+thisFa+'&'+thisParams;
+	//alert(urlDataCallPlusStem);
+	//http("POST",urlDataCallPlusStem, authenUser_cb);
+	var fuseac = "";
+	params = "login="+document.getElementById('thisLogin').value+"&pword="+document.getElementById('thisPword').value;
+	http( "POST" , "/com/security.cfc?method=authenticate" , authenUser_cb, params );
+  }
+function authenUser_cb(obj){
+	//alert(obj.length);
+	if (obj.userid == ""){
+		alert("Login Failed. Please try again.");
+	}
+	else
+	{
+		if (checkCookie()) {
+			var tui = getCookie("tuid");
+			//alert(cookieEx);
+			if (tui == false || tui == undefined) {
+					var cookieName = "tuid";	var cookieValue = obj.userid;
+					var theCookie = cookieName + "=" + cookieValue;
+					document.cookie = theCookie;
+					var acn = "unam";	var acv = obj.fname + " " +obj.lname;
+					var namc = acn + "=" + acv;
+					document.cookie = namc;
+					//
+					alert("Welcome back! "+obj.fname+" "+obj.lname);
+			}else{
+				alert('You are already Logged In.')
+			}
+		} else {	alert('Please enable cookies on your browser inorder to login.');}
+	}
+}
+function authenUserOLA_cb(obj){
+	//alert(obj.length);
+	if (obj.userid == ""){
+		alert("Login Failed. Please try again.");
+	}
+	else
+	{
+		if (checkCookie()) {
+			var tui = getCookie("tuid");
+			//alert(cookieEx);
+			if (tui == false || tui == undefined) {
+					var cookieName = "tuid";	var cookieValue = obj.userid;
+					var theCookie = cookieName + "=" + cookieValue;
+					document.cookie = theCookie;
+					var acn = "unam";	var acv = obj.fname + " " +obj.lname;
+					var namc = acn + "=" + acv;
+					document.cookie = namc;
+					//
+					alert("Welcome back! "+obj.fname+" "+obj.lname);
+			}else{
+				alert('You are already Logged In.')
+			}
+		} else {	alert('Please enable cookies on your browser inorder to login.');}
+	}
+}
+function saveMyList(){
+	if (isLogged()){
+		var myCurrItems = getCookie("myItems");
+		params = "list2save=" + myCurrItems;
+		http( "POST" , "/com/myEquipList.cfc?method=saveMyList" , saveMyList_cb, params );
+	}else{	
+		alert("Please login with your wwauctions.com member account.");
+	}
+ }
+function isLogged(){
+	if (getCookie("unam")){return true}else{return false}
+}  
+function saveMyList_cb(obj){
+	alert("Your list has been saved.");
+}
+//function logout(){
+//	document.cookie = 'tuid=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+//	document.cookie = 'unam=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+//	document.cookie = 'myItems=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+//	
+//}
+//====================================================================
+function getUpcomingAucs(){
+	//thisFa = 'secu.authenThisUser';
+	//thisParams = "login="+document.getElementById('thisLogin').value+"&pword="+document.getElementById('thisPword').value;
+	//urlDataCallPlusStem	=	urlDataCall+thisFa+'&'+thisParams;
+	//alert(urlDataCallPlusStem);
+	//http("POST",urlDataCallPlusStem, authenUser_cb);
+	http( "POST" , "/com/auctionListing.cfc?method=getUpcoming" , getUpcomingAucs_cb);
+  }
+function getUpcomingAucs_cb(obj){
+	alert(obj.auctionid.length);
+} 
+//====================================================================
+function checkCookie() {
+var cookieEnabled=(navigator.cookieEnabled)? true : false
+//if not IE4+ nor NS6+
+if (typeof navigator.cookieEnabled=="undefined" && !cookieEnabled){ 
+document.cookie="testcookie"
+cookieEnabled=(document.cookie.indexOf("testcookie")!=-1)? true : false
+}
+	if (cookieEnabled) {
+		return true;
+	} else {
+		return false;
+	}
+}
+function addToList(thisEnum,thisEDesc,sv){
+	if (checkCookie()) {
+		cmelc();
+		//alert(document.cookie);
+		//document.getElementById('melb').innerHTML = thisEnum;
+		params = "en2add="+thisEnum;
+		//http( "POST" , "http://localhost/emtrade/com/myEquipList.cfc?method=addItem" , addToList_cb, params );
+		//http( "POST" , "http://localhost/emtrade/com/myEquipList.cfm", addToList_cb, params );
+		//read en parse cookie
+		var myCurrItems = getCookie("myItems");
+			var iloc = myCurrItems.indexOf(thisEnum);
+			if (iloc == -1){
+				//write cookie back
+				if (myCurrItems == ""){
+					var newCookie = thisEnum;
+				}else{
+					var newCookie = myCurrItems  +  "|" + thisEnum;
+				}
+				var cookieName = "myItems";	var cookieValue = newCookie;
+				var theCookie = cookieName + "=" + cookieValue;
+				document.cookie = theCookie;
+				request_thisThere('/' + sv,'melb');
+				//document.getElementById('melb').innerHTML = newCookie;
+			}else{
+				alert('The equipment already exists in your list.');
+			}	
+	} else {	alert('please enable cookies for this to work.');}
+}
+function addToList_cb(obj){
+	//alert(obj);
+	//document.getElementById('melb').innerHTML = obj;
+} 
+//=============================================================================================================//
+function getCookie(searchName)
+{
+	var nameEQ = searchName + "=";
+	var ca = document.cookie.split(';');
+	for(var i=0;i < ca.length;i++) {
+		var c = ca[i];
+		while (c.charAt(0)==' ') c = c.substring(1,c.length);
+		if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+	}
+	return null;
+  //var cookies = document.cookie.split(";");
+//
+ // for (var i = 0; i < cookies.length; i++)
+  //{
+   // var cookieCrumbs = cookies[i].split("=");
+    //var cookieName = cookieCrumbs[0]; 
+    //var cookieValue = cookieCrumbs[1]; 
+    //if (cookieName == searchName)
+   // {
+    //  return cookieValue;
+   // }
+ // }
+  //return false;
+}
+function clearMyItems(thisCookie)
+{
+	var myCurrItems = getCookie(thisCookie);
+	var newCookie = ""; var cookieName = "myItems";	var cookieValue = newCookie;
+	var theCookie = cookieName + "=" + cookieValue;
+	document.cookie = theCookie;
+	request_thisThere('../ownerdirect-sub/_views/dsp_myItems','melb');
+}
+function removeItem(thisCookie,thisItem,sv,fl)
+{
+	var myCurrItems = getCookie(thisCookie);
+	var irem = myCurrItems.replace(thisItem,"");
+	var nC = irem.replace("||","|");
+	var cookieName = "myItems";	var cookieValue = nC;
+	var theCookie = cookieName + "=" + cookieValue;
+	document.cookie = theCookie;
+	//var newCookie = ""; var cookieName = "myItems";	var cookieValue = newCookie;
+	//var theCookie = cookieName + "=" + cookieValue;
+	//document.cookie = theCookie;
+	if (fl != 0){
+		request_thisThere('/' + sv,'melFullPage');
+	}else{
+		request_thisThere('/' + sv,'melb');
+	}
+}
+function cmelc(){
+		var cookieEx = getCookie("myItems");
+		//alert(cookieEx);
+		if (cookieEx == false || cookieEx == undefined) {
+				var cookieName = "myItems";	var cookieValue = "mel";
+				var theCookie = cookieName + "=" + cookieValue;
+				document.cookie = theCookie;
+		}
+}
+//=============================================================================================================//
+//cmelc();
+</script>
+<form action="" method="post" name="frmlogin" id="frmlogin" style="margin:0;padding:0;">
+<table border="0" cellspacing="0" cellpadding="0"><tr><td valign="middle" class="loginform"><img src="http://ownerdirect.empadvisers.com/images/log_icon.jpg" border="0" alt="" align="top"> Username: <input type="text" id="thisLogin" name="login" value="" size="18" class="loginform"> Password: <input type="password" id="thisPword" name="pword" value="" size="18" class="loginform"> <input type="image" src="http://ownerdirect.empadvisers.com/images/btn_login.jpg" alt="Submit" align="top" width="45" height="18" border="0" onclick="authenUser();return false;"></td></tr></table>
+<input type="Hidden" name="mspage" value="6">
+<input type="Hidden" name="fromLeftNav" value="true">
+<input type="Hidden" name="selind" value="#selind#">
+<input type="Hidden" name="keyword" value="#keyword#">
+<input type="Hidden" name="prevQstring" value="#prevQstring#">
+</form>
+                </td>
+                <td width="300" align="right" valign="middle" style="padding-right: 6px;width:350px;" nowrap>
+                    	<form action="../ownerdirect-sub/index_cfm" name="frmsearchcountrycity" id="frmsearchcountrycity" onsubmit="searchcitycountry();return false;" style="margin:0 0 0 0;padding:0 0 0 0;"><img src="http://ownerdirect.empadvisers.com/images/magni_icon.jpg" align="top"/> Search City or Country: <input type="text" id="searchcountrycity" class="loginform"/> <input type="image" src="http://ownerdirect.empadvisers.com/images/btn_go.jpg" height="18" width="25" border="0" alt="Submit" align="top" onclick="searchcitycountry();return false;"></form>
+								<script>
+								function searchcitycountry() {
+									+ document.getElementById("searchcountrycity").value + "#qlist";
+								}
+							</script>
+                </td>
+            </tr>
+            <!--Login and Search Ends Here-->
+            <!--Navigation 1 Starts Here-->
+            <tr class="nav1" style="height:10px;">
+            	<td class="tag" style="letter-spacing: 1px;font-size:1px;height:10px;"><a name="qlist"></a>&nbsp;</td>
+                <td align="right" style="padding-right: 6px;font-size:1px;height:10px;">&nbsp;</td>
+            </tr>
+            <!--Navigation 1 Ends Here-->
+            <tr>
+            	<td colspan="2">
+						<script language="javascript">
+							if (AC_FL_RunContent == 0) {
+								alert("This page requires AC_RunActiveContent.js.");
+							} else {
+								AC_FL_RunContent(
+									'codebase', 'http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=9,0,0,0',
+									'width', '961',
+									'height', '172',
+									'src', 'EMP_OwnerDirect_Header',
+									'quality', 'best',
+									'pluginspage', 'http://www.macromedia.com/go/getflashplayer',
+									'align', 'middle',
+									'play', 'true',
+									'loop', 'true',
+									'scale', 'showall',
+									'wmode', 'window',
+									'devicefont', 'false',
+									'id', 'EMP_OwnerDirect_Header',
+									'bgcolor', '#ffffff',
+									'name', 'EMP_OwnerDirect_Header',
+									'menu', 'true',
+									'allowFullScreen', 'false',
+									'allowScriptAccess','sameDomain',
+									'movie', 'EMP_OwnerDirect_Header',
+									'salign', ''
+									); //end AC code
+							}
+						</script>
+						<noscript>
+							<object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" codebase="../pub/shockwave/cabs/flash/swflash.cab" width="961" height="172" id="EMP_OwnerDirect_Header" align="middle">
+							<param name="allowScriptAccess" value="sameDomain"/>
+							<param name="allowFullScreen" value="false"/>
+							<param name="movie" value="EMP_OwnerDirect_Header.swf"/><param name="quality" value="best"/><param name="bgcolor" value="#ffffff"/>	<embed src="http://ownerdirect.empadvisers.com/EMP_OwnerDirect_Header.swf" quality="best" bgcolor="#ffffff" width="961" height="172" name="EMP_OwnerDirect_Header" align="middle" allowscriptaccess="sameDomain" allowfullscreen="false" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/go/getflashplayer"/>
+							</object>
+						</noscript>
+					</td>
+            </tr>
+            <!--Navigation 2 Starts Here-->
+            <tr>
+            	<td colspan="2" bgcolor="#695a9b" height="26">
+                	<table height="26" cellpadding="0" cellspacing="0" border="0" bgcolor="#695a9b" width="100%" background="http://ownerdirect.empadvisers.com/images/nav2.gif">
+                    	<tr>
+                        	<td align="center" valign="middle" nowrap><a href="../ownerdirect-sub/index_cfm" class="navb">Home</a></td>
+                        	<td align="center" valign="middle" nowrap><a href="/" class="navb">List Your Property</a></td>
+                        	<td align="center" valign="middle" nowrap><a href="##" class="navb">The Owner Direct Advantage</a></td>
+                        	<td align="center" valign="middle" nowrap><a href="##" class="navb" onclick="showtermsandconditions();this.blur();return false;">Terms and Conditions</a></td>
+                        	<td align="center" valign="middle" nowrap width="100%">&nbsp;</td>
+                        </tr>
+                    </table>
+							<script>
+								function ajaxFunction(what) {
+									var xmlHttp;
+									if(window.XMLHttpRequest) {
+										xmlHttp = new XMLHttpRequest();
+									}
+									else if(window.ActiveXObject) {
+										xmlHttp = new ActiveXObject("Microsoft.XMLHTTP");
+									} else if(window.ActiveXObject) {
+										xmlHttp = new ActiveXObject("Msxml2.XMLHTTP");
+									}
+									else {
+										alert("Your browser is not IE 5 or higher, or Firefox or Safari or Opera.");
+									}
+									xmlHttp.onreadystatechange=function() {
+										if(xmlHttp.readyState==4) {
+											if ((xmlHttp.responseText.indexOf("HTTP Error") > 0) || (xmlHttp.responseText == "")) {
+												alert("Error: " + xmlHttp.responseText);
+												return false;
+											}
+											else {
+													if (xmlHttp.responseText.indexOf("Done!!!") > 0) {
+														//eval(xmlHttp.responseText);
+														document.getElementById("tblmain").parentNode.innerHTML = "<table id=tblmain><tr><td cellpadding=0 cellspacing=0>"  + xmlHttp.responseText + "</td></tr></table>";
+														return false;
+													}
+											}
+										}
+										else {
+											return false;
+										}
+									}
+									xmlHttp.open("GET", what, true);
+									xmlHttp.send(null);
+								}
+						  		function showtermsandconditions() {
+									document.getElementById("tblmain").parentNode.innerHTML = "<table id=tblmain><tr><td cellpadding=20>&nbsp;&nbsp;&nbsp;Loading...</td></tr></table>";
+									ajaxFunction("../ownerdirect-sub/TermsConditions");
+									return false;
+								}
+						  </script>
+                </td>
+            </tr>
+            <!--Navigation 2 Ends Here-->
+        </table>
+    </td>
+  </tr>
+  <!--Header Ends Here-->
+  <!--Main Contents Starts Here-->
+  <tr>
+  	<td valign="top" style="padding-top:19px;">
+    	<table cellpadding="0" cellspacing="0" border="0" width="100%"><!--Table for Main Contents-->
+        	<tr>
+            	<!--Content A Starts Here-->
+                <td width="280" valign="top">
+                	<table border="0" width="100%" cellpadding="0" cellspacing="0">
+                    	<tr>
+                        	<!--Featured Property Starts Here-->
+                        	<td align="center">
+										<script language="javascript">
+											if (AC_FL_RunContent == 0) {
+												alert("This page requires AC_RunActiveContent.js.");
+											} else {
+												AC_FL_RunContent(
+													'codebase', 'http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=9,0,0,0',
+													'width', '240',
+													'height', '220',
+													'src', 'slideshow',
+													'quality', 'best',
+													'pluginspage', 'http://www.macromedia.com/go/getflashplayer',
+													'align', 'middle',
+													'play', 'true',
+													'loop', 'true',
+													'scale', 'showall',
+													'wmode', 'window',
+													'devicefont', 'false',
+													'id', 'slideshow',
+													'bgcolor', '#ffffff',
+													'name', 'slideshow',
+													'menu', 'true',
+													'allowFullScreen', 'false',
+													'allowScriptAccess','sameDomain',
+													'movie', 'slideshow',
+													'salign', ''
+													); //end AC code
+											}
+										</script>
+										<noscript>
+											<object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" codebase="../pub/shockwave/cabs/flash/swflash.cab" width="240" height="220" id="slideshow" align="middle">
+											<param name="allowScriptAccess" value="sameDomain"/>
+											<param name="allowFullScreen" value="false"/>
+											<param name="movie" value="slideshow.swf"/><param name="quality" value="best"/><param name="bgcolor" value="#ffffff"/>	<embed src="http://ownerdirect.empadvisers.com/slideshow.swf" quality="best" bgcolor="#ffffff" width="240" height="220" name="slideshow" align="middle" allowscriptaccess="sameDomain" allowfullscreen="false" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/go/getflashplayer"/>
+											</object>
+										</noscript>
+                            </td>
+                            <!--Featured Property Ends Here-->
+                        </tr>
+						<tr><td>&nbsp;</td></tr>
+                        <tr>
+                        	<!--Advertised Listings Starts Here-->
+                        	<td align="center">
+                            	<table cellspacing="0" cellpadding="0" width="241" border="0">
+                                	<tr>
+                                    	<td class="head" style="background-image:url(http://ownerdirect.empadvisers.com/images/bg_title.gif);height:26px;"><div><img style="float:left;" src="http://ownerdirect.empadvisers.com/images/circle.jpg"/>&nbsp;Advertised Listings</div></td>
+                                    </tr>
+                                    <tr>
+                                    	<td valign="top" align="center" style="background-color:#d3cee8;">
+<table border="0" width="207" cellpadding="0" cellspacing="0" style="background-color:#d3cee8;">
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-19974_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->Yishun, singapore<br/>
+	<!--Price--><span style="display:block;margin-top:5px;"></span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-18168_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->Calliope, Queensland, australia<br/>
+	<!--Price--><span style="display:block;margin-top:5px;">Sale Price:<br>AUD       200,000.00
+	</span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-16727_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->Rome, italy<br/>
+	<!--Price--><span style="display:block;margin-top:5px;">Sale Price:<br>GBP        70,000.00
+	</span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-20521_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->Flavigny S/Moselle, france<br/>
+	<!--Price--><span style="display:block;margin-top:5px;">Sale Price:<br>EUR      1,200,000.00
+	</span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+	<tr>
+    	<td style="padding-top:10px;padding-bottom:5px;text-transform:capitalize;">
+        	<div class="alcontainer" style="height:null;padding-bottom:7px;">
+            <div style=" width: 227px; padding: 8px 4px 4px 8px;">
+<a href="/"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-18850_1.jpg" border="0" alt="0" width="76" style="border:1px solid #b4c2c3;float:left;margin-right:5px;"></a>
+	<!--Sub Title-->El Alamillo, spain<br/>
+	<!--Price--><span style="display:block;margin-top:5px;">Sale Price:<br>EUR       245,000.00
+	</span>
+	<br/>
+            </div>
+	</div>
+        </td>
+    </tr>
+</table>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                    	<td align="center" style="font-family:Verdana, Arial, Helvetica, sans-serif; font-size: 9px; color: #9ea9af;background-color:#d3cee8;" valign="top">CLICK LISTINGS FOR MORE DETAILS</td>
+                                    </tr>
+									<tr><td><img src="http://ownerdirect.empadvisers.com/images/bg_tbottom.gif" width="241" height="9" alt="" border="0"></td></tr>
+                                </table>
+                            </td>
+                            <!--Advertised Listings Ends Here-->
+                        </tr>
+						<tr><td>&nbsp;</td></tr>
+                    </table>
+                </td>
+                <!--Content A Ends Here-->
+                <!--Content B Stars Here-->
+                <td width="683" valign="top" align="left">
+                	<table cellpadding="0" cellspacing="0" border="0" width="683" id="tblmain">
+						<tr>
+							<td>
+	<table class="oatitle" style="height:26px;width:664px;margin-left:1px;background-color:#beb4cd;">
+		<tr>
+		<td width="100%" align="left" style="font-family:verdana;font-size:11px;color:white;">&nbsp;Property Search</td>
+		</tr>
+	</table>
+<script>
+function trim12 (str) {
+	var	str = str.replace(/^\s\s*/, ''),
+		ws = /\s/,
+		i = str.length;
+	while (ws.test(str.charAt(--i)));
+	return str.slice(0, i + 1);
+}
+var qCols = [];
+qCols[0] = {aa_continent:"Europe", bb_country:"andorra ", bb_country_count:3};
+qCols[1] = {aa_continent:"North America", bb_country:"antigua and barbuda", bb_country_count:18};
+qCols[2] = {aa_continent:"South America", bb_country:"argentina", bb_country_count:12};
+qCols[3] = {aa_continent:"Asia", bb_country:"armenia", bb_country_count:3};
+qCols[4] = {aa_continent:"North America", bb_country:"aruba", bb_country_count:3};
+qCols[5] = {aa_continent:"Australia", bb_country:"australia", bb_country_count:769};
+qCols[6] = {aa_continent:"Europe", bb_country:"austria", bb_country_count:5};
+qCols[7] = {aa_continent:"North America", bb_country:"bahamas", bb_country_count:10};
+qCols[8] = {aa_continent:"Asia", bb_country:"bahrain", bb_country_count:3};
+qCols[9] = {aa_continent:"North America", bb_country:"barbados", bb_country_count:6};
+qCols[10] = {aa_continent:"Europe", bb_country:"belgium", bb_country_count:7};
+qCols[11] = {aa_continent:"North America", bb_country:"belize", bb_country_count:7};
+qCols[12] = {aa_continent:"South America", bb_country:"bolivia", bb_country_count:1};
+qCols[13] = {aa_continent:"South America", bb_country:"brazil", bb_country_count:58};
+qCols[14] = {aa_continent:"Europe", bb_country:"bulgaria", bb_country_count:124};
+qCols[15] = {aa_continent:"North America", bb_country:"cayman islands", bb_country_count:1};
+qCols[16] = {aa_continent:"South America", bb_country:"chile", bb_country_count:12};
+qCols[17] = {aa_continent:"Asia", bb_country:"china", bb_country_count:3};
+qCols[18] = {aa_continent:"South America", bb_country:"colombia", bb_country_count:3};
+qCols[19] = {aa_continent:"North America", bb_country:"costa rica", bb_country_count:330};
+qCols[20] = {aa_continent:"Europe", bb_country:"croatia", bb_country_count:17};
+qCols[21] = {aa_continent:"North America", bb_country:"cuba", bb_country_count:2};
+qCols[22] = {aa_continent:"Asia", bb_country:"cyprus", bb_country_count:233};
+qCols[23] = {aa_continent:"Europe", bb_country:"czech republic", bb_country_count:6};
+qCols[24] = {aa_continent:"North America", bb_country:"dominica", bb_country_count:2};
+qCols[25] = {aa_continent:"North America", bb_country:"dominican republic", bb_country_count:18};
+qCols[26] = {aa_continent:"South America", bb_country:"ecuador", bb_country_count:2};
+qCols[27] = {aa_continent:"Africa", bb_country:"egypt", bb_country_count:68};
+qCols[28] = {aa_continent:"North America", bb_country:"el salvador", bb_country_count:2};
+qCols[29] = {aa_continent:"Europe", bb_country:"estonia", bb_country_count:4};
+qCols[30] = {aa_continent:"Australia", bb_country:"fiji", bb_country_count:2};
+qCols[31] = {aa_continent:"Europe", bb_country:"finland ", bb_country_count:2};
+qCols[32] = {aa_continent:"Europe", bb_country:"france", bb_country_count:1689};
+qCols[33] = {aa_continent:"Europe", bb_country:"germany", bb_country_count:11};
+qCols[34] = {aa_continent:"Europe", bb_country:"gibraltar", bb_country_count:1};
+qCols[35] = {aa_continent:"Europe", bb_country:"greece", bb_country_count:108};
+qCols[36] = {aa_continent:"North America", bb_country:"grenada", bb_country_count:5};
+qCols[37] = {aa_continent:"North America", bb_country:"guatemala", bb_country_count:3};
+qCols[38] = {aa_continent:"South America", bb_country:"guyana", bb_country_count:1};
+qCols[39] = {aa_continent:"North America", bb_country:"haiti", bb_country_count:2};
+qCols[40] = {aa_continent:"North America", bb_country:"honduras", bb_country_count:2};
+qCols[41] = {aa_continent:"Asia", bb_country:"hong kong", bb_country_count:1};
+qCols[42] = {aa_continent:"Europe", bb_country:"hungary", bb_country_count:42};
+qCols[43] = {aa_continent:"Europe", bb_country:"iceland", bb_country_count:1};
+qCols[44] = {aa_continent:"Asia", bb_country:"india", bb_country_count:41};
+qCols[45] = {aa_continent:"Asia", bb_country:"indonesia", bb_country_count:21};
+qCols[46] = {aa_continent:"Asia", bb_country:"iran, islamic republic of", bb_country_count:1};
+qCols[47] = {aa_continent:"Europe", bb_country:"ireland", bb_country_count:54};
+qCols[48] = {aa_continent:"Asia", bb_country:"israel", bb_country_count:1};
+qCols[49] = {aa_continent:"Europe", bb_country:"italy", bb_country_count:134};
+qCols[50] = {aa_continent:"North America", bb_country:"jamaica", bb_country_count:7};
+qCols[51] = {aa_continent:"Europe", bb_country:"jordan", bb_country_count:5};
+qCols[52] = {aa_continent:"Asia", bb_country:"kenya", bb_country_count:4};
+qCols[53] = {aa_continent:"Asia", bb_country:"korea, republic of", bb_country_count:1};
+qCols[54] = {aa_continent:"Asia", bb_country:"lao people's democratic republic", bb_country_count:2};
+qCols[55] = {aa_continent:"Europe", bb_country:"latvia", bb_country_count:5};
+qCols[56] = {aa_continent:"Asia", bb_country:"lebanon", bb_country_count:1};
+qCols[57] = {aa_continent:"Europe", bb_country:"lithuania", bb_country_count:1};
+qCols[58] = {aa_continent:"Asia", bb_country:"malaysia", bb_country_count:42};
+qCols[59] = {aa_continent:"Europe", bb_country:"malta", bb_country_count:40};
+qCols[60] = {aa_continent:"Africa", bb_country:"mauritius", bb_country_count:1};
+qCols[61] = {aa_continent:"North America", bb_country:"mexico", bb_country_count:48};
+qCols[62] = {aa_continent:"Africa", bb_country:"morocco", bb_country_count:10};
+qCols[63] = {aa_continent:"Asia", bb_country:"nepal", bb_country_count:1};
+qCols[64] = {aa_continent:"Europe", bb_country:"netherlands antilles", bb_country_count:2};
+qCols[65] = {aa_continent:"Australia", bb_country:"new zealand", bb_country_count:45};
+qCols[66] = {aa_continent:"North America", bb_country:"nicaragua", bb_country_count:4};
+qCols[67] = {aa_continent:"Africa", bb_country:"nigeria", bb_country_count:2};
+qCols[68] = {aa_continent:"Europe", bb_country:"norway", bb_country_count:1};
+qCols[69] = {aa_continent:"Asia", bb_country:"pakistan", bb_country_count:4};
+qCols[70] = {aa_continent:"North America", bb_country:"panama", bb_country_count:21};
+qCols[71] = {aa_continent:"Australia", bb_country:"papua new guinea", bb_country_count:1};
+qCols[72] = {aa_continent:"South America", bb_country:"paraguay", bb_country_count:3};
+qCols[73] = {aa_continent:"South America", bb_country:"peru", bb_country_count:2};
+qCols[74] = {aa_continent:"Asia", bb_country:"philippines", bb_country_count:1};
+qCols[75] = {aa_continent:"Europe", bb_country:"poland", bb_country_count:35};
+qCols[76] = {aa_continent:"Europe", bb_country:"portugal", bb_country_count:114};
+qCols[77] = {aa_continent:"North America", bb_country:"puerto rico", bb_country_count:30};
+qCols[78] = {aa_continent:"Europe", bb_country:"romania", bb_country_count:42};
+qCols[79] = {aa_continent:"Europe", bb_country:"russian federation", bb_country_count:5};
+qCols[80] = {aa_continent:"North America", bb_country:"saint kitts and nevis", bb_country_count:1};
+qCols[81] = {aa_continent:"Europe", bb_country:"serbia & montenegro", bb_country_count:9};
+qCols[82] = {aa_continent:"Africa", bb_country:"seychelles", bb_country_count:2};
+qCols[83] = {aa_continent:"Asia", bb_country:"singapore", bb_country_count:15};
+qCols[84] = {aa_continent:"Europe", bb_country:"slovakia", bb_country_count:8};
+qCols[85] = {aa_continent:"Europe", bb_country:"slovenia", bb_country_count:4};
+qCols[86] = {aa_continent:"Africa", bb_country:"south africa", bb_country_count:159};
+qCols[87] = {aa_continent:"Europe", bb_country:"spain", bb_country_count:546};
+qCols[88] = {aa_continent:"Asia", bb_country:"sri lanka", bb_country_count:212};
+qCols[89] = {aa_continent:"Europe", bb_country:"sweden", bb_country_count:2};
+qCols[90] = {aa_continent:"Europe", bb_country:"switzerland", bb_country_count:5};
+qCols[91] = {aa_continent:"Africa", bb_country:"tanzania, united republic of", bb_country_count:1};
+qCols[92] = {aa_continent:"Asia", bb_country:"thailand", bb_country_count:37};
+qCols[93] = {aa_continent:"North America", bb_country:"trinidad and tobago", bb_country_count:7};
+qCols[94] = {aa_continent:"Africa", bb_country:"tunisia", bb_country_count:1};
+qCols[95] = {aa_continent:"Asia", bb_country:"turkey", bb_country_count:116};
+qCols[96] = {aa_continent:"North America", bb_country:"turks and caicos islands", bb_country_count:1};
+qCols[97] = {aa_continent:"Africa", bb_country:"uganda", bb_country_count:1};
+qCols[98] = {aa_continent:"Europe", bb_country:"ukraine", bb_country_count:5};
+qCols[99] = {aa_continent:"Asia", bb_country:"united arab emirates", bb_country_count:16};
+qCols[100] = {aa_continent:"Europe", bb_country:"united kingdom", bb_country_count:1064};
+qCols[101] = {aa_continent:"South America", bb_country:"uruguay", bb_country_count:6};
+qCols[102] = {aa_continent:"Australia", bb_country:"vanuatu", bb_country_count:1};
+qCols[103] = {aa_continent:"South America", bb_country:"venezuela", bb_country_count:2};
+qCols[104] = {aa_continent:"Australia", bb_country:"wallis and futuna", bb_country_count:1};
+qCols[105] = {aa_continent:"Africa", bb_country:"zimbabwe", bb_country_count:5};
+qColsCtr = 106;
+	function qGetColumn(which) {
+		var tmp = [];
+		var qtmp = qColsCtr - 1;
+		for (i=0; i<=qtmp; i++) {
+			tmp[i] = eval("qCols[" + i + "]." + which);
+		}
+		return tmp;
+	}
+	function qGetDistinct(which) {
+		var lasttmp = "";
+		var tmp = [];
+		var ctr = 0;
+		var qtmp = qColsCtr - 1;
+		which.sort();
+		for (i=0; i<=qtmp; i++) {
+			if (which[i] != lasttmp) {
+				tmp[ctr] = which[i];
+				ctr++;
+			}
+			lasttmp = which[i];
+		}
+		return tmp;
+	}
+	function qGetColumnFiltered(which, which2, what) {
+		var tmp = [];
+		var qtmp = qColsCtr - 1;
+		///http://alert(qtmp);
+		for (i=0; i<=qtmp; i++) {
+			///http://alert(eval("qCols[" + i + "]." + which2) + " / " + what + " / " + eval("qCols[" + i + "]." + which));
+			if (eval("qCols[" + i + "]." + which2) == what) {
+				tmp[i] = eval("qCols[" + i + "]." + which);
+			}
+		}
+		return tmp;
+	}
+	function getCount(what) {
+		var qtmp = qColsCtr - 1;
+		for (i=0; i<=qtmp; i++) {
+			if (lastchosen1 != "") {
+				if (eval("qCols[" + i + "].aa_continent") == lastchosen1 && eval("qCols[" + i + "].bb_country") == what) {
+					return parseFloat(eval("qCols[" + i + "].bb_country_count"));
+				}
+			}
+			else {
+				if (eval("qCols[" + i + "].bb_country") == what) {
+					return parseFloat(eval("qCols[" + i + "].bb_country_count"));
+				}
+			}
+		}
+	}
+</script>
+<table width="667" border="0" cellspacing="2" cellpadding="0" height="115" style="margin-top:5px;margin-bottom: 10px;">
+	<tr>
+		<td class="minicolheaderc">Continent</td>
+		<td class="minicolheaderc">Country</td>
+	</tr>
+	<tr>
+		<td width="20%" align="left" valign="top" class="smlrtxt" style="border: 1px solid #f4e8f0;background-color:#f3effe;">
+			<div id="aacol" style="overflow:auto;height:115px;">
+			<a href="##" class="colc" onclick="setMiniCol('bb', 'aa_continent', '', this);return false;" id="anyaa" style="border:1px solid #9c2f80;"><strong>Any</strong></a>
+			<script>
+				for (ii=0; ii<qGetDistinct(qGetColumn("aa_continent")).length; ii++) {
+					document.writeln("<a href='##' class='colc' onclick='setMiniCol(\"bb\", \"aa_continent\", \"" + qGetDistinct(qGetColumn("aa_continent"))[ii] + "\", this);return false;'>" + qGetDistinct(qGetColumn("aa_continent"))[ii] + "</a>");
+				}
+			</script>
+			</div>
+		</td>
+		<td width="80%" align="left" valign="top" class="smlrtxt" style="border: 1px solid #f4e8f0;background-color:#f3effe;">
+			<div id="bbcol" style="text-transform:capitalize;overflow:auto;height:115px;">
+				&nbsp;
+			</div>
+		</td>
+	</tr>
+	<tr>
+		<td align="left" valign="top" id="filterbutton" class="normaltxtSmaller" style="padding-bottom:3px;">
+			<a href="/" class="minisearchc">Advance Search</a>
+		</td>
+		<td align="right" valign="top" id="filterbutton" class="normaltxtSmaller" style="padding-bottom:3px;">
+			<a href="##" class="minisearchc" onclick="gofilter();this.blur();return false;">Show Results &gt;&gt;</a>
+		</td>
+	</tr>
+</table>
+<script>
+var ifie = "";
+if (isIE) {
+	ifie = " onmouseover='this.style.backgroundColor=\"#ffDDff\";' onmouseout='this.style.backgroundColor=\"#f3effe\";'";
+}
+</script>
+<script>
+	function gofilter() {
+		var urlfilter = "";
+		urlfilter = "?country=&aa_continent=" + lastchosen1 + "&bb_country=" + lastchosen2 + "&cc_state=&dd_city=#qlist";
+	}
+	function isdefined(variable) {
+		return (typeof(window[variable]) == "undefined")?  false: true;
+	}
+function IsNumeric(sText) {
+	var ValidChars = "0123456789.";
+	var IsNumber=true;
+	var Char;
+	for (i = 0; i < sText.length && IsNumber == true; i++) { 
+		Char = sText.charAt(i);
+		if (ValidChars.indexOf(Char) == -1) {
+			IsNumber = false;
+		}
+	}
+	return IsNumber;
+}
+	var lastclicked1 = document.getElementById("anyaa");
+	var lastclicked2 = document.getElementById("anyaa");
+	var lastchosen1 = "";
+	var lastchosen2 = "";
+	function setMiniCol(which, which2, what, what2) {
+		///http://alert("which:"+which+" / which2:"+which2+" / what:"+what+" / what2:"+what2);
+		if (which == "bb") {
+			lastchosen1 = what;
+			var tmpbb = "";
+			var tmpbbcount = "";
+			document.getElementById("bbcol").innerHTML = "";
+			document.getElementById(which + "col").innerHTML = "<input type=button class='colcbtn' value='Any' onclick='setMiniCol(\"cc\", \"bb_country\", \"\", this);return false;' id='anybb' style='border:1px solid #9c2f80;font-weight:bold;'>";
+			var ctrtmp = qGetDistinct(qGetColumnFiltered("bb_country",which2,what)).length;
+			if (what == "") ctrtmp = qGetDistinct(qGetColumn("bb_country")).length - 1;
+			for (iii=0; iii<=ctrtmp; iii++) {
+				tmpbb = qGetDistinct(qGetColumnFiltered("bb_country",which2,what))[iii];
+				if (what == "") tmpbb = qGetDistinct(qGetColumn("bb_country"))[iii];
+					tmpbbcount = " (" + getCount(tmpbb) + ")";
+					ifnumeric = trim12(tmpbbcount);
+					ifnumeric = ifnumeric.charAt(1);
+				if (ifnumeric != "u") {
+					document.getElementById(which + "col").innerHTML = document.getElementById(which + "col").innerHTML + "<input type=button class='colcbtn' value='" + tmpbb + tmpbbcount + "' onclick='setMiniCol(\"cc\", \"bb_country\", \"" + tmpbb + "\", this);return false;'" + ifie +">";
+				}
+			}
+			lastclicked1.style.border = "1px solid #f3effe";
+			what2.style.border = "1px solid #9c2f80";
+			lastclicked1 = what2;
+			lastchosen2 = "";
+			lastclicked2 = document.getElementById("anybb");
+		}
+		if (which == "cc") {
+			lastchosen2 = what;
+			lastclicked2.style.border = "1px solid #f3effe";
+			what2.style.border = "1px solid #9c2f80";
+			lastclicked2 = what2;
+			gofilter();
+		}
+		else {
+			document.getElementById(which + "col").style.height = "99px";
+		}
+		what2.blur();
+	}
+	setMiniCol('bb', 'aa_continent', '', lastclicked1);
+</script>	
+							</td>
+						</tr>
+                        <tr>
+                        	<!--Ongoing Auction Starts Here-->
+                        	<td>
+<div style="margin-top:-10px;">
+<script language="JavaScript" type="text/javascript">
+<!--
+if (AC_FL_RunContent == 0 || DetectFlashVer == 0) {
+	alert("This page requires AC_RunActiveContent.js.");
+} else {
+	var hasRightVersion = DetectFlashVer(requiredMajorVersion, requiredMinorVersion, requiredRevision);
+	if(hasRightVersion) {  // if we've detected an acceptable version
+		// embed the flash movie
+		AC_FL_RunContent(
+			'codebase', 'http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=9,0,45,0',
+			'width', '640',
+			'height', '250',
+			'src', 'EM_trade_map',
+			'quality', 'best',
+			'pluginspage', 'http://www.macromedia.com/go/getflashplayer',
+			'align', 'middle',
+			'play', 'true',
+			'loop', 'true',
+			'scale', 'showall',
+			'wmode', 'window',
+			'devicefont', 'false',
+			'id', 'EM_trade_map',
+			'bgcolor', '#ffffff',
+			'name', 'EM_trade_map',
+			'menu', 'true',
+			'allowScriptAccess','sameDomain',
+			'allowFullScreen','false',
+			'movie', 'EM_trade_map',
+			'salign', ''
+			); //end AC code
+	} else {  // flash is too old or we can't detect the plugin
+		var alternateContent = 'Alternate HTML content should be placed here.'
+			+ 'This content requires the Adobe Flash Player.'
+			+ '<a href=http://www.macromedia.com/go/getflash/>Get Flash</a>';
+		document.write(alternateContent);  // insert non-flash content
+	}
+}
+// -->
+</script>
+<noscript>
+	// Provide alternate content for browsers that do not support scripting
+	// or for those that have scripting disabled.
+  	Alternate HTML content should be placed here. This content requires the Adobe Flash Player.
+  	<a href="http://www.macromedia.com/go/getflash/">Get Flash</a>
+</noscript>
+</div>
+<br>
+											<div style="padding-left:20px;padding-right:15px;font-family:tahoma;font-size:12px;">
+											<img src="http://ownerdirect.empadvisers.com/images/istockphoto_8118102-beach-house.jpg" border="1" alt="" align="left" style="margin-right:10px;">
+											All over the world, prime residential, commercial, industrial, and vacation properties are on the market, often at the best prices in years.  All over the world, investors, buyers, and renters are looking for prime assets at reasonable prices.  Owner Direct was designed to provide a new vehicle for dealing in property, one allowing direct contact between parties, without brokers, agents, or commissions.<br/><br/>
+											Today's property deals may include traditional purchases or rentals, or they may embrace any number of alternatives: vacation rentals, fractional ownership, full or partial property swaps.  Owner Direct's worldwide listing system allows you to create a deal that suits your purposes, not those of your property broker.<br/><br/>
+											<strong>Owner Direct: a better way to deal in real estate.</strong>
+											</div>
+                            </td>
+                            <!--Ongoing Auction Ends Here-->
+                        </tr>
+                    </table>
+                </td>
+                <!--Content B Ends Here-->
+            </tr>
+        </table>
+    </td>
+  </tr>
+  <!--Main Contents Ends Here-->
+</table>
+</td>
+<!--Main Table Starts Here-->
+<!--Right Shadow--><td style="background-image:url(http://ownerdirect.empadvisers.com/images/shadow_right.png); background-repeat:repeat-y; width:14px;">&nbsp;</td>
+</tr>
+</table>
+</td></tr>
+<tr>
+<td align="center" style="background-image:url(http://ownerdirect.empadvisers.com/images/bg_bottom.png);background-position: bottom; background-repeat: repeat-x;">
+	<table width="977" border="0" cellspacing="0" cellpadding="0">
+	  <!--Bottom Starts Here-->
+	  <tr>
+	  	<td style="width:11px;">&nbsp;</td>
+	    <td class="bottom">
+	    	<table height="111" width="963" cellpadding="0" cellspacing="0" border="0" style="padding-left: 1px; padding-right: 1px;">
+	        	<tr>
+	            	<td colspan="2" height="35" style="background-color:#56468c; padding-right: 12px;" align="right">
+                		<a class="home2" href="../ownerdirect-sub/index_cfm">Home</a>
+	                	<!-- START COMMENT  END COMMENT -->
+	                </td>
+	            </tr>
+	            <!--Copyrights and Links-->
+	            <tr>
+	            	<td class="ltext" height="76" valign="top" colspan="2" align="left">&copy; Copyrights 2009 EMP Advisers Owner Direct<br/>&nbsp;&nbsp;&nbsp;&nbsp;Powered by&nbsp;<img src="http://ownerdirect.empadvisers.com/images/fuse_icon.jpg"/>&nbsp;Fuseworx</td>
+	                <!-- START COMMENT  END COMMENT -->
+	            </tr>
+	        </table>
+	    </td>
+		<td style="background-image:url(http://ownerdirect.empadvisers.com/images/shadow_right.png); background-repeat:repeat-y; width:14px;">&nbsp;</td>
+	  </tr>
+	  <!--Bottom Ends Here-->
+	</table>
+</td>
+</tr>
+</table>
+</body>
+</html>

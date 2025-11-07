@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<title>Advertise</title>
+	<link rel="canonical" href="https://empadvisers.com/_banner_left_my_iframe_content" />
+<script language="javascript" type="text/javascript" src="http://empadvisers.com/_scripts_js/prototype.js"></script>
+<script language="javascript" type="text/javascript" src="http://empadvisers.com/_scripts_js/scriptaculous.js"></script>
+<script language="javascript" type="text/javascript" src="http://empadvisers.com/_scripts_js/functions_general.js"></script>
+<script language="javascript" type="text/javascript" src="http://empadvisers.com/_scripts_js/functions.js"></script>
+<script language="javascript" type="text/javascript" src="http://empadvisers.com/_scripts_js/iepngfix.js"></script>
+<link href="http://empadvisers.com/_css/styles_iframe.css" rel="stylesheet" type="text/css"/>
+<link href="http://empadvisers.com/_css/bordered.css" rel="stylesheet" type="text/css"/>
+<style type="text/css">
+	img.fix{
+		behavior: url(http://empadvisers.com/_css/iepngfix.htc);
+	}
+	.txtlrheader {
+		font-family: Verdana, Arial; 
+		font-size: 10px;
+		font-weight: bold;
+		color: #ffffff;
+		padding-left:5px;
+	}
+</style>
+</head>
+<body style="padding:0px; margin:0px; background-color:#FFFFFF">
+<table width="189" border="0" cellpadding="0" cellspacing="0" bgcolor="#f2eee2">
+	<tr>
+		<td align="center">
+			<table width="100%" border="0" cellspacing="0" cellpadding="0">
+				<tr>
+					<td style="width:20px; height:36px; background-image:url(images/section_arrow.gif); background-repeat:no-repeat">&nbsp;</td>
+					<td style="height:36px; background-image:url(images/section_repeat.gif); background-repeat:repeat-x" class="txtlrheader" align="left" valign="middle" id="td_title">FAIR MEDIA</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td width="189" align="center"><img src="images/clear.gif" width="189" height="2" alt="" border="0"></td>
+	</tr>
+    <tr>
+    	<td align="center" id="td_content"><a id="a_advert" href="http://www.fairmedia.se/" target="_blank"><img id="img_content" src="http://empadvisers.com/_images/fair_media.jpg" alt="Fair Media" border="0"/></a></td>
+	</tr>
+</table>
+<script language="javascript" type="text/javascript">
+	var abs_url_site = "http://empadvisers.com/" ;	
+	var curr = "fair_media" ;
+	var curr_title = "International Property Exhibitions" ;
+	var curr_content = '<a href="http://www.fairmedia.info/" target="_blank"><img src="' + abs_url_site + '_images/vertical-banner_Fair_Media.jpg" alt="Fair Media" border="0"/></a>' ;
+	function do_advert_slideshow() {
+		var curr_set = false ;
+		//alert (curr_set) ;
+		if ( !curr_set && curr == "fair_media" ) {
+			curr = "dubai" ;
+			curr_set = true ;
+			curr_title = "International Property Exhibitions" ;
+			curr_content = '<a href="http://www.fairmedia.info/" target="_blank"><img src="' + abs_url_site + '_images/vertical-banner_Fair_Media.jpg" alt="International Property Exhibitions" border="0"/></a>' ;
+		}
+		if ( !curr_set && curr == "dubai" ) {
+			curr = "fair_media" ;
+			curr_set = true ;
+			curr_title = "Worldwide Property Show" ;
+			curr_content = '<a href="http://www.dubaishow.com/" target="_blank"><img src="' + abs_url_site + '_images/WWPS_copy.jpg" alt="Worldwide Property Show" border="0"/></a>' ;
+		}
+		$('td_title').update(curr_title) ;
+		$('td_content').update(curr_content) ;
+		//setTimeout("do_advert_slideshow()", 10000) ;
+	}
+	//setTimeout("do_advert_slideshow()", 10000) ;
+</script>
+</body>
+</html>

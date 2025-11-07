@@ -1,0 +1,268 @@
+.left_menu{
+	float:left;
+	width:145px;	
+}
+
+.news_boxes{
+	width:790px;
+	height:280px;
+	float:right;
+}
+
+.box1 {
+	width:385px;
+	#width:380px;
+	height:275px;
+	color:#333;
+	float:left;
+	padding:0;
+	background-color:#ccc;
+	margin-left:10px;
+	-moz-border-radius: 10px;
+-webkit-border-radius: 10px;
+border-radius: 10px; /* future proofing */
+-khtml-border-radius: 10px; /* for old Konqueror browsers */
+}
+.box1 h1 {
+	font-size:16px;
+	color:#2c6e8a;
+	padding-bottom:5px;
+	border-bottom:#d9d9d9 1px solid;
+}
+.box1 h2 {
+	font-size:16px;
+	color:#2c6e8a;
+}
+
+.top_box_purple1 {
+	width:370px;
+	#width:365px;
+	height:20px; 
+	font-family:Arial, Helvetica, sans-serif; 
+	font-size:14px; 
+	color:#2d3d47; 
+	font-weight:normal; 
+	padding:2px 0 0 15px;
+	text-transform:uppercase;
+	background-color:#4b0531;
+	color:#FFF;
+-moz-border-radius: 10px;
+-webkit-border-radius: 10px;
+border-radius: 10px; /* future proofing */
+-khtml-border-radius: 10px; /* for old Konqueror browsers */
+}
+
+.top_box_purple1 a{
+	text-decoration:none;
+	color:#FFF;	
+}
+
+
+.art_desc{
+	font-size:13px;
+	color:#525252;
+	line-height:19px;
+	margin-left:10px;
+}
+
+.art_desc code {
+	font-size:11px;	
+}
+
+.arti_img{
+	width:140px;
+	height:95px;
+	float:left;
+	margin:0;
+	border:#696969 1px solid;
+}
+
+.arti_desc{
+	float:left;
+	padding-left:10px;
+	width:610px;
+	height:100px;
+	margin:0;
+	font-family:Arial, Helvetica, sans-serif;
+	padding:0;
+}
+
+.arti_desc span{
+	font-size:18px; 
+	font-weight:bold; 
+	color:#2b94ad;
+	margin-left:15px;
+}
+
+.arti_desc a{
+	color:#ff6600;
+	text-decoration:none;
+	font-size:11px;
+}
+
+.arti_desc a:hover{
+	text-decoration:underline;	
+}
+
+.arti_main{
+	padding:15px;
+	height:95px;
+}
+
+.art_full_desc p {
+	font-size:12px;
+	font-family:Arial, Helvetica, sans-serif;
+	line-height:18px;
+	color:#666;
+	margin-bottom:10px;
+}
+
+.art_full_desc code{
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:12px;
+	font-style:italic;	
+}
+
+.art_full_desc li {
+	font-size:12px;
+	font-family:Arial, Helvetica, sans-serif;
+}
+
+.article{
+	width:140px; 
+	background-color:#eaeaea; 
+	height:150px;	
+}
+
+.article_title{
+	width:140px; 
+	height:24px; 
+	background-color:#4b0531;
+	text-align:left;	
+}
+
+.article_title h2 {
+	padding:1px 0 0 3px; 
+	color:#FFF; 
+	font-size:13px; 
+	font-weight:normal; 
+	font-family:Arial, Helvetica, sans-serif; 
+	line-height:20px;	
+}
+
+.article_title h2 a {
+	text-decoration:none;
+	color:#FFF;	
+}
+
+.article_title h2 a:hover {
+	text-decoration:underline;
+}
+
+.article_title_cont {
+	margin:3px 5px 5px 5px; 
+	width:130px; 
+	height:20px; 
+	overflow:hidden;
+	text-align:left;
+}
+
+.article_title_cont h3 {
+	margin:0 auto; 
+	color:#49addf; 
+	font-family:Arial, Helvetica, sans-serif; 
+	font-size:12px; 
+	font-weight:bold;	
+}
+
+.article_title_cont a{
+	text-decoration:none;	
+}
+
+.article_title_cont p {
+	margin-top:3px; 
+	font-family:Arial, Helvetica, sans-serif; 
+	font-size:12px; 
+	color:#111111;	
+}
+
+.article_title_cont h3 a{
+	color:#333;
+	font-size:11px;
+	font-weight:normal;
+}
+
+/********** pagination start **********/
+div.pagination {
+	margin-top:20px;
+	font-family:Arial, Helvetica, sans-serif;
+	font-size:10px;
+	text-align:center;
+}
+
+div.pagination a {
+	padding: 6px 9px 6px 9px;
+	margin: 2px;
+	border: 1px solid #000;
+	text-decoration: none; /* no underline */
+	color: #000;
+}
+div.pagination a:hover, div.pagination a:active {
+	border: 1px solid #000099;
+	color: #000;
+}
+div.pagination span.current {
+	padding: 6px 9px 6px 9px;
+	margin: 2px;
+	border: 1px solid #000099;
+	font-weight: bold;
+	background-color: #000;
+	color: #FFF;
+}
+div.pagination span.disabled {
+	padding: 2px 5px 2px 5px;
+	margin: 2px;
+	border: 1px solid #EEE;
+	color: #DDD;
+}
+
+/********** pagination end **********/
+
+/* nav bar */
+
+
+#navigation-block {
+	float:left;
+	display:inline;
+	overflow:hidden;
+}
+#hide {
+	position:absolute;
+	top:-55px;
+	left:-190px;
+}
+ul#sliding-navigation {
+	width:170px;
+	list-style: none;
+	font-size: .75em;
+	padding: 5px 0;
+	margin-left:-15px;
+	border-right:1px solid #FFF;
+}
+ul#sliding-navigation li.sliding-element h3, ul#sliding-navigation li.sliding-element a {
+	display: block;
+	width: 130px;
+	height:25px;
+	padding: 5px 18px;
+}
+
+ul#sliding-navigation li.sliding-element a {
+	color: #FFF;
+	background:url(../images/menu_news/menu_arrow.png) no-repeat right;
+	text-decoration: none;
+}
+ul#sliding-navigation li.sliding-element a:hover {
+	color: #CCCCCC;
+}
+
+/* nav bar end*/

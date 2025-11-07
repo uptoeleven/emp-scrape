@@ -1,0 +1,681 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:spry="http://ns.adobe.com/spry">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<script src="http://maps.google.com/maps?file=api&amp;v=1&amp;key=ABQIAAAAMkJ7DJTTdCy1qS-bR58RoxSaECh6Rmtai6AFuy3kG_riIE4UfxQXtY8oSsrugwzeDLgjhA5NAXlqHQ" type="text/javascript"></script>
+<link rel="stylesheet" type="text/css" href="http://ownerdirect.empadvisers.com/css/gallerystyle.css"/>
+<!-- Do not edit IE conditional style below -->
+<!--[if gte IE 5.5]>
+<style type="text/css">
+#motioncontainer {
+width:expression(Math.min(this.offsetWidth, maxwidth)+'px');
+}
+</style>
+<![endif]-->
+<!-- End Conditional Style -->
+<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/epeks/motiongallery.js">
+/***********************************************
+* CMotion Image Gallery- © Dynamic Drive DHTML code library (www.dynamicdrive.com)
+* Visit http://www.dynamicDrive.com for hundreds of DHTML scripts
+* This notice must stay intact for legal use
+* Modified by Jscheuer1 for autowidth and optional starting positions
+***********************************************/
+</script>
+		<meta scheme="countdown1" name="servertime" content="2011-06-22 19:11:29 GMT-08:00">
+		<meta scheme="countdown1" name="d_unit" content="d">
+		<meta scheme="countdown1" name="d_units" content="d">
+		<meta scheme="countdown1" name="h_mindigits" content="1">
+		<meta scheme="countdown1" name="m_mindigits" content="1">
+		<meta scheme="countdown1" name="s_mindigits" content="1">
+		<meta scheme="countdown1" name="d_mindigits" content="1">
+<title>EMP Advisers Owner Direct</title>
+	<link rel="canonical" href="https://empadvisers.com/ownerdirect-sub/index_fa-ola_esip-en-4408" />
+	<link rel="SHORTCUT ICON" href="http://ownerdirect.empadvisers.com/img/favicon.ico">
+<link rel="stylesheet" type="text/css" href="http://ownerdirect.empadvisers.com/css/styles.css"/>
+<link rel="stylesheet" type="text/css" href="http://ownerdirect.empadvisers.com/css/water.css"/>
+<!-- START COMMENT  END COMMENT -->	
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/overlib/overlib.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/overlib/overlib_fade.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/jsmx/engine.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/myItems.js"></script>
+	<script type="text/javascript" src="http://ownerdirect.empadvisers.com/js/miscFunc.js"></script>
+	<script language="javascript">
+	function logout(){
+		document.cookie = 'tuid=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+		document.cookie = 'unam=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+		document.cookie = 'myItems=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+	}
+	</script>
+	<script language="javascript">AC_FL_RunContent = 0;</script>
+	<script src="http://ownerdirect.empadvisers.com/AC_RunActiveContent.js" language="javascript"></script>
+</head>
+<link rel="stylesheet" type="text/css" href="http://ownerdirect.empadvisers.com/css/style.css"/>
+<!-- START COMMENT  END COMMENT -->
+<body topmargin="0" rightmargin="0" topmargin="0" bottommargin="0" marginheight="0" marginwidth="0">
+<div id="overDiv" style="position:absolute; visibility:hidden; z-index:1000;"></div>
+<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td valign="top" style="background-image:url(http://ownerdirect.empadvisers.com/images/bg_top2.png); background-position: top; background-repeat: repeat-x;">
+<table align="center" cellpadding="0" cellspacing="0" border="0" width="963" height="100%">
+<tr>
+<!--Left Shadow--><td style="background-image:url(http://ownerdirect.empadvisers.com/images/shadow_left.png); background-repeat:repeat-y; width:14px;">&nbsp;</td>
+<!--Main Table Starts Here-->
+<td>
+<table border="0" cellspacing="0" cellpadding="0" align="center" class="main">
+  <!--Header Starts Here-->
+  <tr>
+    <td valign="top" width="96" height="1">
+    	<table cellpadding="0" cellspacing="0" border="0" class="header">
+        	<!--Login and Search Starts Here-->
+        	<tr class="log">	
+            	<td valign="middle" style="padding-left: 6px;width:480px;" width="480" nowrap>
+						<script language="javascript">
+function request_this(showthis){
+	http_abe( "POST" , showthis , fake_callback );
+  }
+ function request_thisThere(showthis, where){
+ 	//alert(showthis);
+	//alert(where);
+	http_thisThere( "POST" , showthis , fake_callback, "", where);
+  }
+function fake_callback(obj){	
+   }
+function authenUser(){
+	//thisFa = 'secu.authenThisUser';
+	//thisParams = "login="+document.getElementById('thisLogin').value+"&pword="+document.getElementById('thisPword').value;
+	//urlDataCallPlusStem	=	urlDataCall+thisFa+'&'+thisParams;
+	//alert(urlDataCallPlusStem);
+	//http("POST",urlDataCallPlusStem, authenUser_cb);
+	var fuseac = "";
+	params = "login="+document.getElementById('thisLogin').value+"&pword="+document.getElementById('thisPword').value;
+	http( "POST" , "/com/security.cfc?method=authenticate" , authenUser_cb, params );
+  }
+function authenUser_cb(obj){
+	//alert(obj.length);
+	if (obj.userid == ""){
+		alert("Login Failed. Please try again.");
+	}
+	else
+	{
+		if (checkCookie()) {
+			var tui = getCookie("tuid");
+			//alert(cookieEx);
+			if (tui == false || tui == undefined) {
+					var cookieName = "tuid";	var cookieValue = obj.userid;
+					var theCookie = cookieName + "=" + cookieValue;
+					document.cookie = theCookie;
+					var acn = "unam";	var acv = obj.fname + " " +obj.lname;
+					var namc = acn + "=" + acv;
+					document.cookie = namc;
+					//
+					alert("Welcome back! "+obj.fname+" "+obj.lname);
+			}else{
+				alert('You are already Logged In.')
+			}
+		} else {	alert('Please enable cookies on your browser inorder to login.');}
+	}
+}
+function authenUserOLA_cb(obj){
+	//alert(obj.length);
+	if (obj.userid == ""){
+		alert("Login Failed. Please try again.");
+	}
+	else
+	{
+		if (checkCookie()) {
+			var tui = getCookie("tuid");
+			//alert(cookieEx);
+			if (tui == false || tui == undefined) {
+					var cookieName = "tuid";	var cookieValue = obj.userid;
+					var theCookie = cookieName + "=" + cookieValue;
+					document.cookie = theCookie;
+					var acn = "unam";	var acv = obj.fname + " " +obj.lname;
+					var namc = acn + "=" + acv;
+					document.cookie = namc;
+					//
+					alert("Welcome back! "+obj.fname+" "+obj.lname);
+			}else{
+				alert('You are already Logged In.')
+			}
+		} else {	alert('Please enable cookies on your browser inorder to login.');}
+	}
+}
+function saveMyList(){
+	if (isLogged()){
+		var myCurrItems = getCookie("myItems");
+		params = "list2save=" + myCurrItems;
+		http( "POST" , "/com/myEquipList.cfc?method=saveMyList" , saveMyList_cb, params );
+	}else{	
+		alert("Please login with your wwauctions.com member account.");
+	}
+ }
+function isLogged(){
+	if (getCookie("unam")){return true}else{return false}
+}  
+function saveMyList_cb(obj){
+	alert("Your list has been saved.");
+}
+//function logout(){
+//	document.cookie = 'tuid=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+//	document.cookie = 'unam=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+//	document.cookie = 'myItems=xxx; expires=Fri, 27 Jul 2001 02:47:11 UTC;';
+//	
+//}
+//====================================================================
+function getUpcomingAucs(){
+	//thisFa = 'secu.authenThisUser';
+	//thisParams = "login="+document.getElementById('thisLogin').value+"&pword="+document.getElementById('thisPword').value;
+	//urlDataCallPlusStem	=	urlDataCall+thisFa+'&'+thisParams;
+	//alert(urlDataCallPlusStem);
+	//http("POST",urlDataCallPlusStem, authenUser_cb);
+	http( "POST" , "/com/auctionListing.cfc?method=getUpcoming" , getUpcomingAucs_cb);
+  }
+function getUpcomingAucs_cb(obj){
+	alert(obj.auctionid.length);
+} 
+//====================================================================
+function checkCookie() {
+var cookieEnabled=(navigator.cookieEnabled)? true : false
+//if not IE4+ nor NS6+
+if (typeof navigator.cookieEnabled=="undefined" && !cookieEnabled){ 
+document.cookie="testcookie"
+cookieEnabled=(document.cookie.indexOf("testcookie")!=-1)? true : false
+}
+	if (cookieEnabled) {
+		return true;
+	} else {
+		return false;
+	}
+}
+function addToList(thisEnum,thisEDesc,sv){
+	if (checkCookie()) {
+		cmelc();
+		//alert(document.cookie);
+		//document.getElementById('melb').innerHTML = thisEnum;
+		params = "en2add="+thisEnum;
+		//http( "POST" , "http://localhost/emtrade/com/myEquipList.cfc?method=addItem" , addToList_cb, params );
+		//http( "POST" , "http://localhost/emtrade/com/myEquipList.cfm", addToList_cb, params );
+		//read en parse cookie
+		var myCurrItems = getCookie("myItems");
+			var iloc = myCurrItems.indexOf(thisEnum);
+			if (iloc == -1){
+				//write cookie back
+				if (myCurrItems == ""){
+					var newCookie = thisEnum;
+				}else{
+					var newCookie = myCurrItems  +  "|" + thisEnum;
+				}
+				var cookieName = "myItems";	var cookieValue = newCookie;
+				var theCookie = cookieName + "=" + cookieValue;
+				document.cookie = theCookie;
+				request_thisThere('/' + sv,'melb');
+				//document.getElementById('melb').innerHTML = newCookie;
+			}else{
+				alert('The equipment already exists in your list.');
+			}	
+	} else {	alert('please enable cookies for this to work.');}
+}
+function addToList_cb(obj){
+	//alert(obj);
+	//document.getElementById('melb').innerHTML = obj;
+} 
+//=============================================================================================================//
+function getCookie(searchName)
+{
+	var nameEQ = searchName + "=";
+	var ca = document.cookie.split(';');
+	for(var i=0;i < ca.length;i++) {
+		var c = ca[i];
+		while (c.charAt(0)==' ') c = c.substring(1,c.length);
+		if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+	}
+	return null;
+  //var cookies = document.cookie.split(";");
+//
+ // for (var i = 0; i < cookies.length; i++)
+  //{
+   // var cookieCrumbs = cookies[i].split("=");
+    //var cookieName = cookieCrumbs[0]; 
+    //var cookieValue = cookieCrumbs[1]; 
+    //if (cookieName == searchName)
+   // {
+    //  return cookieValue;
+   // }
+ // }
+  //return false;
+}
+function clearMyItems(thisCookie)
+{
+	var myCurrItems = getCookie(thisCookie);
+	var newCookie = ""; var cookieName = "myItems";	var cookieValue = newCookie;
+	var theCookie = cookieName + "=" + cookieValue;
+	document.cookie = theCookie;
+	request_thisThere('../ownerdirect-sub/_views/dsp_myItems','melb');
+}
+function removeItem(thisCookie,thisItem,sv,fl)
+{
+	var myCurrItems = getCookie(thisCookie);
+	var irem = myCurrItems.replace(thisItem,"");
+	var nC = irem.replace("||","|");
+	var cookieName = "myItems";	var cookieValue = nC;
+	var theCookie = cookieName + "=" + cookieValue;
+	document.cookie = theCookie;
+	//var newCookie = ""; var cookieName = "myItems";	var cookieValue = newCookie;
+	//var theCookie = cookieName + "=" + cookieValue;
+	//document.cookie = theCookie;
+	if (fl != 0){
+		request_thisThere('/' + sv,'melFullPage');
+	}else{
+		request_thisThere('/' + sv,'melb');
+	}
+}
+function cmelc(){
+		var cookieEx = getCookie("myItems");
+		//alert(cookieEx);
+		if (cookieEx == false || cookieEx == undefined) {
+				var cookieName = "myItems";	var cookieValue = "mel";
+				var theCookie = cookieName + "=" + cookieValue;
+				document.cookie = theCookie;
+		}
+}
+//=============================================================================================================//
+//cmelc();
+</script>
+<form action="" method="post" name="frmlogin" id="frmlogin" style="margin:0;padding:0;">
+<table border="0" cellspacing="0" cellpadding="0"><tr><td valign="middle" class="loginform"><img src="http://ownerdirect.empadvisers.com/images/log_icon.jpg" border="0" alt="" align="top"> Username: <input type="text" id="thisLogin" name="login" value="" size="18" class="loginform"> Password: <input type="password" id="thisPword" name="pword" value="" size="18" class="loginform"> <input type="image" src="http://ownerdirect.empadvisers.com/images/btn_login.jpg" alt="Submit" align="top" width="45" height="18" border="0" onclick="authenUser();return false;"></td></tr></table>
+<input type="Hidden" name="mspage" value="6">
+<input type="Hidden" name="fromLeftNav" value="true">
+<input type="Hidden" name="selind" value="#selind#">
+<input type="Hidden" name="keyword" value="#keyword#">
+<input type="Hidden" name="prevQstring" value="#prevQstring#">
+</form>
+                </td>
+                <td width="330" align="right" valign="middle" style="padding-right: 6px;width:350px;" nowrap>
+                    	<form action="../ownerdirect-sub/index_cfm" name="frmsearchcountrycity" id="frmsearchcountrycity" onsubmit="searchcitycountry();return false;" style="margin:0 0 0 0;padding:0 0 0 0;"><img src="http://ownerdirect.empadvisers.com/images/magni_icon.jpg" align="top"/> Search City or Country: <input type="text" id="searchcountrycity" class="loginform"/> <input type="image" src="http://ownerdirect.empadvisers.com/images/btn_go.jpg" height="18" width="25" border="0" alt="Submit" align="top" onclick="searchcitycountry();return false;"></form>
+								<script>
+								function searchcitycountry() {
+									+ document.getElementById("searchcountrycity").value + "#qlist";
+								}
+							</script>
+                </td>
+            </tr>
+            <!--Login and Search Ends Here-->
+            <!--Navigation 1 Starts Here-->
+            <tr class="nav1" style="height:10px;">
+            	<td class="tag" style="letter-spacing: 1px;font-size:1px;height:10px;"><a name="qlist"></a>&nbsp;</td>
+                <td align="right" style="padding-right: 6px;font-size:1px;height:10px;">&nbsp;</td>
+            </tr>
+            <!--Navigation 1 Ends Here-->
+            <tr>
+            	<td height="172" colspan="2">
+						<script language="javascript">
+							if (AC_FL_RunContent == 0) {
+								alert("This page requires AC_RunActiveContent.js.");
+							} else {
+								AC_FL_RunContent(
+									'codebase', 'http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=9,0,0,0',
+									'width', '961',
+									'height', '172',
+									'src', 'EMP_OwnerDirect_Header',
+									'quality', 'best',
+									'pluginspage', 'http://www.macromedia.com/go/getflashplayer',
+									'align', 'middle',
+									'play', 'true',
+									'loop', 'true',
+									'scale', 'showall',
+									'wmode', 'window',
+									'devicefont', 'false',
+									'id', 'EMP_OwnerDirect_Header',
+									'bgcolor', '#ffffff',
+									'name', 'EMP_OwnerDirect_Header',
+									'menu', 'true',
+									'allowFullScreen', 'false',
+									'allowScriptAccess','sameDomain',
+									'movie', 'EMP_OwnerDirect_Header',
+									'salign', ''
+									); //end AC code
+							}
+						</script>
+						<noscript>
+							<object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" codebase="../pub/shockwave/cabs/flash/swflash.cab" width="961" height="172" id="EMP_OwnerDirect_Header" align="middle">
+							<param name="allowScriptAccess" value="sameDomain"/>
+							<param name="allowFullScreen" value="false"/>
+							<param name="movie" value="EMP_OwnerDirect_Header.swf"/><param name="quality" value="best"/><param name="bgcolor" value="#ffffff"/>	<embed src="http://ownerdirect.empadvisers.com/EMP_OwnerDirect_Header.swf" quality="best" bgcolor="#ffffff" width="961" height="172" name="EMP_OwnerDirect_Header" align="middle" allowscriptaccess="sameDomain" allowfullscreen="false" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/go/getflashplayer"/>
+							</object>
+						</noscript>
+					</td>
+            </tr>
+            <!--Navigation 2 Starts Here-->
+            <tr>
+            	<td colspan="2" bgcolor="#695a9b" height="26">
+                	<table height="26" cellpadding="0" cellspacing="0" border="0" bgcolor="#695a9b" width="100%" background="http://ownerdirect.empadvisers.com/images/nav2.gif">
+                    	<tr>
+                        	<td align="center" valign="middle" nowrap><a href="../ownerdirect-sub/index_cfm" class="navb">Home</a></td>
+                        	<td align="center" valign="middle" nowrap><a href="/" class="navb">List Your Property</a></td>
+                        	<td align="center" valign="middle" nowrap><a href="##" class="navb">The Owner Direct Advantage</a></td>
+                        	<td align="center" valign="middle" nowrap><a href="/" class="navb">Terms and Conditions</a></td>
+                        	<td align="center" valign="middle" nowrap width="100%">&nbsp;</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <!--Navigation 2 Ends Here-->
+        </table>
+    </td>
+  </tr>
+  <!--Header Ends Here-->
+  <!--Main Contents Starts Here-->
+  <tr>
+  	<td valign="top" style="padding-top:20px;">
+    	<table cellpadding="0" cellspacing="0" border="0" width="100%"><!--Table for Main Contents-->
+        	<tr>
+                <!--Content B Stars Here-->
+                <td width="683" valign="top">
+                	<table cellpadding="0" cellspacing="0" border="0" width="683" id="tblmain">
+						<tr>
+							<td>
+										<table width="700" border="0" cellspacing="0" cellpadding="0" style="width:700px;">
+											<tr>
+												<td valign="top" align="left">
+  												<span class="normaltxt" id="mainBodyArea">
+													<span id="gobacklink" style="display:none;margin-bottom:5px;padding-left:15px;"></span>
+														<div style="margin-left: 5px; width:100%;">
+<table style="color:#FFFFFF; background-color:#9c2f80; height:40px; font-weight:bold; border-bottom:1px solid #FFFFFF; width:937px;margin-left:8px;display:block;">
+	<tr>
+	<td width="100%" align="left"><font face="tahoma" color="white" style="font-size:16px;padding-top:5px;padding-bottom:5px;font-style:italic;padding-left:5px;margin-top:2px;display:block;"><b><span id="detailtitle">&nbsp;</span></b></font></td>
+	</tr>
+</table>
+<div id="olamc">
+<br/>
+<div id="qlightbox" style="display:none;position:absolute;" onclick="hideqlightbox();"></div>
+<table border="0" cellspacing="0" cellpadding="0" id="qlightboxtable" style="display:none;position:absolute;" onclick="qlightboxhide();"><tr><td id="qlightboxmain" align="center" valign="middle" width="100%" height="100%"></td></tr></table>
+<script>
+function qlightbox(what) {
+	document.getElementById("qlightbox").style.left = 0;
+	document.getElementById("qlightbox").style.top = 0;
+	if (typeof window.innerWidth != "undefined") document.getElementById("qlightbox").style.width = document.body.clientWidth + "px"; else document.getElementById("qlightbox").style.width = document.documentElement.clientWidth + "px";
+	if (typeof window.innerHeight != "undefined") document.getElementById("qlightbox").style.height = document.body.clientHeight + "px"; else document.getElementById("qlightbox").style.height = document.body.clientHeight;
+	document.getElementById("qlightbox").style.display = "block";
+	document.getElementById("qlightbox").style.zIndex = 99999998;
+	document.getElementById("qlightbox").style.backgroundColor = "black";
+	document.getElementById("qlightbox").style.opacity = 0.8;
+	document.getElementById("qlightbox").style.filter = "alpha(opacity=" + 80 + ")";
+	document.getElementById("qlightboxtable").style.left = 0;
+	document.getElementById("qlightboxtable").style.top = 0;
+	if (typeof window.innerWidth != "undefined") document.getElementById("qlightboxtable").style.width = document.documentElement.clientWidth + "px"; else document.getElementById("qlightboxtable").style.width = document.documentElement.clientWidth + "px";
+	if (typeof window.innerHeight != "undefined") document.getElementById("qlightboxtable").style.height = document.documentElement.clientHeight + "px"; else document.getElementById("qlightboxtable").style.height = document.documentElement.clientHeight + "px";
+	document.getElementById("qlightboxtable").style.display = "block";
+	document.getElementById("qlightboxtable").style.zIndex = 99999999;
+	if (typeof window.innerHeight != "undefined") document.getElementById("qlightboxtable").style.top = window.pageYOffset + "px"; else document.getElementById("qlightboxtable").style.top = 0;
+	document.getElementById("qlightboxmain").style.width = document.documentElement.clientWidth + "px";
+	document.getElementById("qlightboxmain").style.height = document.documentElement.clientHeight + "px";
+	if (typeof window.innerWidth != "undefined") document.getElementById("qlightboxmain").style.display = "headcell";
+	document.getElementById("qlightboxmain").innerHTML = "<table border=0 cellspacing=10 cellpadding=0 bgcolor=white><tr><td align=right><img src='" + what.href + "' border=0><br /><img src='images/closelabel.gif' width=66 height=22 alt= border=0 style='cursor:pointer'></td></tr></table>";
+	return false;
+}
+function qlightboxhide () {
+	document.getElementById("qlightbox").style.display = "none";
+	document.getElementById("qlightboxtable").style.display = "none";
+}
+function hideqlightbox () {
+	document.getElementById("qlightbox").style.display = "none";
+	document.getElementById("qlightboxtable").style.display = "none";
+}
+</script>
+	<table width="680" cellpadding="0" cellspacing="0">
+		<tr>
+			<td>
+				<table width="680" cellpadding="0" cellspacing="0" style="margin-left:9px;" border="0">
+					<tr>
+						<td width="570" align="left" valign="top" style="width:570px;">
+							<table width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td valign="top">
+							<div style="padding-left:10px;float:right;width:670px;position:relative;"><img src="http://ownerdirect.empadvisers.com/images/blank.gif" width="360" height="1" alt="" border="0"><br><div id="sb1"></div>14 P of Bare Land for immediate sale Pita Kotte. <br>
+<br>
+Description<br>
+Available for immediate sale 14.2P of bare land situated at No: 409/13, Senanayaka rd, Pitakotte and 3 km to Parliament, 2 km to Nugegoda, 2 km to Jayawardanepura, 5 km to Maharagama, 1 km to Jubili post. <br>
+<br>
+Land Area, Perches: 14<br>
+<br>
+Additional Features<br>
+Hospitals, Schools, Super Markets, Banks close proximity. / Telephone, Electricity, Pipe borne water available / Just 75 m from Pita Kotte junction. / Good Residential area, calm & peaceful environment for living with excellent neighborhood./ Wide tar road up to the land.<br>
+<br>
+Entire land covered by parapet wall. <br>
+<br>
+Price (Rs.) 800,000/=per perch (Negotiable)<br>
+<br>
+Contact Details<br>
+Rohitha Perera<br>
+0777-683977, 071-9432504, 045-2262694, 045-2262298<br>
+rohithaperera25@yahoo.com &nbsp;<br/>
+                <br/>
+<table cellspacing="0" cellpadding="0" width="241" border="0" style="display:none;">
+<tr>
+<td class="head" style="background-color:#beb4cd;height:26px;"><img src="http://ownerdirect.empadvisers.com/images/circle.jpg" border="0" alt="" align="texttop">&nbsp;Map</td>
+</tr>
+<tr>
+<td valign="top" align="left" style="background-color:#d3cee8;padding:10px;">
+<!-- START COMMENT  END COMMENT -->
+<div id="gmap" style="width: 650px; height: 300px;"></div>
+<script type="text/javascript">
+  //<![CDATA[
+    var map = new GMap(document.getElementById("gmap"));
+		map.addControl(new GSmallMapControl());
+    map.centerAndZoom(new GPoint(, ), 3);
+		var point = new GPoint(, );
+		var marker = new GMarker(point);
+		map.addOverlay(marker);
+  //]]>
+</script>
+</td>
+</tr>
+</table>
+<br/>
+              </div>
+							<div style="padding-left:10px;float:left;width:310px;position:absolute;" id="photoall">
+									<span style="border:1px solid #dddddd;display:block;width:309px;"><a href="photos/webaucitems/OLA14-5345-18066_1.jpg" onclick="qlightbox(this);return false;"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-18066_1.jpg" width="305" border="0" align="top" style="border:2px solid white;" id="bigpic"></a></span><br/>
+									<script>
+										function showbigpic(what) {
+											document.getElementById("bigpic").src = "photos/webaucitems/" + what;
+											document.getElementById("bigpic").parentNode.href = "photos/webaucitems/" + what;
+											setTimeout("resizedesc();", 2000);
+										}
+									</script>
+									<div id="motioncontainer" style="position:relative;overflow:hidden;">
+										<div id="motiongallery" style="position:absolute;left:0;top:0;white-space: nowrap;">
+									<!--Gallery Contents below-->
+											<nobr id="trueContainer"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-18066_1s.jpg" height="55" border="0" onclick="showbigpic('OLA14-5345-18066_1.jpg');" style="cursor:pointer;"><img src="http://ownerdirect.empadvisers.com/photos/webaucitems/OLA14-5345-18066_2s.jpg" height="55" border="0" onclick="showbigpic('OLA14-5345-18066_2.jpg');" style="cursor:pointer;">
+											</nobr>
+									<!--End Gallery Contents-->
+										</div>
+									</div>
+									<br/>
+							</div>
+							<span id="qprices"></span>
+					<!-- START COMMENT  END COMMENT -->
+<div style="width:311px;display:none;">
+				<div align="center" id="tinDone" style=" display:none; background-color:#F8F5ED; border:1px solid #cccccc; ">
+					<br/><br/><br/>
+					Congratulations.<br/>You have successfully purchased this item.<br/><br/>
+					A LSA Sales Representative will contact you regarding the purchase.
+					<br/><br/>
+					<input type="button" value=" OK " onclick="tinDone2('OLAD');" class="diffButton2">
+					<br/><br/><br/>
+				</div>
+				<div id="ibdpbf" style="background-color:#DFDFD6; border-right:1px solid #cccccc; border-bottom:1px solid #cccccc;border-left:1px solid #cccccc;padding:5px 10px 10px 10px;">
+				</div>
+</div>
+						</div>
+						</td></tr></table>
+						</td>
+						<td width="250" align="left" valign="top" class="normaltxt" style="line-height:22px;padding-left:15px;">
+<table cellspacing="0" cellpadding="0" width="241" border="0">
+<tr>
+<td class="head" style="background-color:#beb4cd;height:26px;"><img src="http://ownerdirect.empadvisers.com/images/circle.jpg" border="0" alt="" align="texttop">&nbsp;Property Information</td>
+</tr>
+<tr>
+<td valign="top" align="left" style="background-color:#d3cee8;padding:10px;">
+<b>409/13 Senanayaka rd, Pitakotte, <span style="text-transform: capitalize;">sri lanka</span> </b><br/>
+Sq. Ft.: 0<br/>
+Bedrooms: 0<br/>
+Bathrooms: 0<br/>
+<script>document.getElementById("detailtitle").innerHTML = "14 P of Bare Land for immediate sale Pita Kotte";</script>
+Entire land covered by parapet wall. <br>
+<strong>Location:</strong> Asia<br/>
+</td>
+</tr>
+</table>
+<br>				
+<table cellspacing="0" cellpadding="0" width="241" border="0">
+<tr>
+<td class="head" style="background-color:#beb4cd;height:26px;"><img src="http://ownerdirect.empadvisers.com/images/circle.jpg" border="0" alt="" align="texttop">&nbsp;Rate Details</td>
+</tr>
+<tr>
+<td valign="top" align="left" style="background-color:#d3cee8;padding:10px;">
+		For Lease:<br>
+</td>
+</tr>
+</table>
+<iframe src="about:blank" name="ifr" id="ifr" width="0" height="0" marginwidth="0" marginheight="0" scrolling="yes" style="display:none;"></iframe>
+<br>
+<table cellspacing="0" cellpadding="0" width="241" border="0">
+<tr>
+<td class="head" style="background-color:#beb4cd;height:26px;"><img src="http://ownerdirect.empadvisers.com/images/circle.jpg" border="0" alt="" align="texttop">&nbsp;Owner Information</td>
+</tr>
+<tr>
+<td valign="top" align="left" style="background-color:#d3cee8;padding:10px;">
+NAME: Rohitha Perera<br/>
+CONTACT&nbsp;NUMBER(S):<br/>
+0777683977<br><br><br/>
+<hr noshade="noshade" color="#beb4cd"/>
+SEND MESSAGE TO OWNER:<br/>
+<form action="/" method="post" id="frmsendmessage" target="ifr" style="margin-top:5px;" onsubmit="document.getElementById('sendmessagebutton').innerHTML = 'Sending...';">
+<input name="OWNEREMAIL" id="OWNEREMAIL" type="hidden" value="%3A5%2D%405%40H%2FQOIR9I79%29D%5EN%26I%2E%23%5E7Z%2FSQU%20AFL4%20%0A"/>
+<input name="fldinfo" id="fldinfo" type="hidden" value="4408: 409/13 Senanayaka rd, Pitakotte "/>
+Full Name:<br/>
+<input name="fldfullname" id="fldfullname" maxlength="50" style="width:97%;margin-bottom:5px;"/><br/>
+Email Address:<br/>
+<input name="fldemail" id="fldemail" maxlength="100" style="width:97%;margin-bottom:5px;"/><br/>
+Verify Email Address:<br/>
+<input name="fldemail2" id="fldemail2" maxlength="100" style="width:97%;margin-bottom:5px;"/><br/>
+Home Phone:<br/>
+<input name="fldhomephone" id="fldhomephone" maxlength="50" style="width:97%;margin-bottom:5px;"/><br/>
+Mobile Phone:<br/>
+<input name="fldmobilephone" id="fldmobilephone" maxlength="50" style="width:97%;margin-bottom:5px;"/><br/>
+Desired Arrival Date:<br/>
+<small><em>(Example: Jun 29, 2011)</em></small><br/>
+<input name="fldarrivaldate" id="fldarrivaldate" maxlength="50" style="width:97%;margin-bottom:5px;"/><br/>
+Length of Stay: <small><em>(Nights, Weeks, or Months)</em></small><br/>
+<input name="fldlengthofstay" id="fldlengthofstay" maxlength="50" style="width:97%;margin-bottom:5px;"/><br/>
+Number in Party: <small><em>(# of adults and children)</em></small><br/>
+<input name="fldnumparty" id="fldnumparty" maxlength="50" style="width:97%;margin-bottom:5px;"/><br/>
+Comments and/or Questions:<br/>
+<textarea name="fldcomments" cols="20" rows="4" id="fldcomments" style="width:97%;margin-bottom:5px;" maxlength="50"></textarea><br/>
+<center>
+<span id="sendmessagebutton"><input name="fldsendmessage" type="button" value="Send" onclick="frmsendmessagesubmit();"/></span>
+</center>
+<script>
+function frmsendmessagesubmit() {
+	var sendmessageerror = 0;
+	if (document.getElementById("fldfullname").value == '') {
+		alert("Please put your name on the form. Thank you.");
+		return false;
+	}
+	if (document.getElementById("fldemail").value == '') {
+		alert("Please put your email address on the form. Thank you.");
+		return false;
+	}
+	if (document.getElementById("fldemail").value != document.getElementById("fldemail2").value) {
+		alert("Please verify your email address. Thank you.");
+		return false;
+	}
+	if (document.getElementById("fldhomephone").value == '') {
+		///http://return false;
+	}
+	if (document.getElementById("fldmobilephone").value == '') {
+		///http://return false;
+	}
+	if (document.getElementById("fldarrivaldate").value == '') {
+		///http://return false;
+	}
+	if (document.getElementById("fldlengthofstay").value == '') {
+		///http://return false;
+	}
+	if (document.getElementById("fldnumparty").value == '') {
+		///http://return false;
+	}
+	if (document.getElementById("fldcomments").value == '') {
+		///http://return false;
+	}
+	document.getElementById("sendmessagebutton").innerHTML = "Sending...";
+	document.getElementById("frmsendmessage").submit();
+}
+</script>
+</form>
+</td>
+</tr>
+</table>
+<br/>
+						</td>
+					</tr>
+				</table>	
+			</td>
+		</tr>
+	</table>
+<script>
+function resizedesc() {
+	document.getElementById("sb1").style.height = document.getElementById("photoall").offsetHeight + "px";
+	setTimeout("resizedesc();", 1000);
+}
+resizedesc();
+</script>
+</div>
+</div>
+													</span>
+												</td>
+											</tr>
+										</table>
+							</td>
+						</tr>
+                    </table>
+                </td>
+                <!--Content B Ends Here-->
+            </tr>
+        </table>
+    </td>
+  </tr>
+  <!--Main Contents Ends Here-->
+</table>
+</td>
+<!--Main Table Starts Here-->
+<!--Right Shadow--><td style="background-image:url(http://ownerdirect.empadvisers.com/images/shadow_right.png); background-repeat:repeat-y; width:14px;">&nbsp;</td>
+</tr>
+</table>
+</td></tr>
+<tr>
+<td align="center" style="background-image:url(http://ownerdirect.empadvisers.com/images/bg_bottom.png);background-position: bottom; background-repeat: repeat-x;">
+	<table width="977" border="0" cellspacing="0" cellpadding="0">
+	  <!--Bottom Starts Here-->
+	  <tr>
+	  	<td style="width:11px;">&nbsp;</td>
+	    <td class="bottom">
+	    	<table height="111" width="963" cellpadding="0" cellspacing="0" border="0" style="padding-left: 1px; padding-right: 1px;">
+	        	<tr>
+	            	<td colspan="2" height="35" style="background-color:#56468c; padding-right: 12px;" align="right">
+	                	<a class="home2" href="../ownerdirect-sub/index_cfm">Home</a>
+<!-- START COMMENT  END COMMENT -->
+                  </td>
+	            </tr>
+	            <!--Copyrights and Links-->
+	            <tr>
+	            	<td class="ltext" height="76" valign="top" colspan="2" align="left">&copy; Copyrights 2009 EMP Advisers Owner Direct<br/>&nbsp;&nbsp;&nbsp;&nbsp;Powered by&nbsp;<img src="http://ownerdirect.empadvisers.com/images/fuse_icon.jpg"/>&nbsp;Fuseworx</td>
+	                <!-- START COMMENT  END COMMENT -->
+	            </tr>
+	        </table>
+	    </td>
+		<td style="background-image:url(http://ownerdirect.empadvisers.com/images/shadow_right.png); background-repeat:repeat-y; width:14px;">&nbsp;</td>
+	  </tr>
+	  <!--Bottom Ends Here-->
+	</table>
+</td>
+</tr>
+</table>
+</body>
+</html>
